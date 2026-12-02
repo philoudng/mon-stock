@@ -1,7 +1,7 @@
 {
   "name": "Stock Philou",
   "short_name": "Stock Philou",
-  "description": "Trésorerie, abonnements, achats et ventes de cartes, bilan, et balance pour peser les boosters.",
+  "description": "Trésorerie, abonnements, achats et ventes de cartes, bilan, balance pour peser les boosters et stats des lives Whatnot.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
@@ -32,6 +32,19 @@
       "short_name": "Balance",
       "description": "Peser des boosters",
       "url": "./?vue=balance",
+      "icons": [
+        {
+          "src": "icons/logo-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Whatnot",
+      "short_name": "Whatnot",
+      "description": "Stats des lives",
+      "url": "./?vue=whatnot",
       "icons": [
         {
           "src": "icons/logo-192.png",

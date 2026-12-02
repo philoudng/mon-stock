@@ -136,20 +136,20 @@ img{max-width:100%}
 :root[data-palette="philou"] .goal .gbar.done i{background:var(--good)}
 .pal{align-items:center}
 /* ---- Vues : Stock / Balance ---- */
-.views{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--sunk);border-radius:12px;max-width:420px;width:100%}
+.views{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--sunk);border-radius:12px;max-width:540px;width:100%}
 .views button{font:inherit;font-weight:600;font-size:.92rem;border:0;border-radius:9px;background:none;color:var(--muted);padding:9px 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .views button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .views button[aria-pressed="true"] svg{color:var(--accent)}
-body.view-bal .wrap > :is(.goal,#welcome,#bk-remind,.tiles,.month,.tabs,.panel,.bilan){display:none!important}
+body:is(.view-bal,.view-wn) .wrap > :is(.goal,#welcome,#bk-remind,.tiles,.month,.tabs,.panel,.bilan){display:none!important}
 /* Écran d'ouverture */
 .launch{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow-y:auto;
   padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px)}
 .launch[hidden]{display:none}
-.launch-in{outline:none;width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.launch-in{outline:none;width:min(760px,100%);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .launch-logo{width:76px;height:76px;border-radius:22%;margin-bottom:6px}
 .launch h2{font-family:var(--f-display);font-weight:700;font-size:1.8rem;letter-spacing:-.02em;margin:0}
 .launch p{margin:0 0 14px;color:var(--muted)}
-.launch-ch{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.launch-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
 .launch-ch button{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 16px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color .15s,transform .15s}
 .launch-ch button:hover{border-color:var(--accent)}
@@ -158,7 +158,7 @@ body.view-bal .wrap > :is(.goal,#welcome,#bk-remind,.tiles,.month,.tabs,.panel,.
 .launch-ch b{font-family:var(--f-display);font-weight:700;font-size:1.25rem}
 .launch-ch .t{display:flex;flex-direction:column;align-items:inherit;gap:2px;color:var(--fg)}
 .launch-ch .t > span{font-size:.85rem;color:var(--muted)}
-@media (max-width:420px){ .launch-ch{grid-template-columns:1fr} .launch-ch button{flex-direction:row;justify-content:flex-start;text-align:left;padding:16px;gap:14px} .launch-ch button svg{margin:0;flex:none} .launch-ch .t{align-items:flex-start} }
+@media (max-width:600px){ .launch-ch{grid-template-columns:1fr} .launch-ch button{flex-direction:row;justify-content:flex-start;text-align:left;padding:16px;gap:14px} .launch-ch button svg{margin:0;flex:none} .launch-ch .t{align-items:flex-start} }
 @media (prefers-reduced-motion:reduce){ .launch-ch button{transition:none} }
 /* Balance */
 .bal{display:flex;flex-direction:column;gap:16px}
@@ -202,6 +202,28 @@ ul.bal-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 @media (max-width:560px){ .bal-it{grid-template-columns:2.2em minmax(0,1fr) auto} .bal-ops{grid-column:2 / -1;justify-content:flex-start} }
 .bal-note{font-size:.8rem;color:var(--muted);margin:0;max-width:80ch}
 .bal-empty{color:var(--muted);font-size:.9rem;padding:10px 0;margin:0}
+/* Whatnot : stats des lives */
+.wn .filters{margin:0}
+.wn-stats{margin:0}
+.wn-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wn-row .wn-wide{grid-column:span 3}
+.wn-row .wn-full{grid-column:1 / -1}
+@media (max-width:760px){ .wn-row{grid-template-columns:1fr 1fr} .wn-row .wn-wide{grid-column:1 / -1} }
+.wn-chart{position:relative;min-height:60px}
+.wn-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.wn-chart rect[data-i]{cursor:pointer;outline:none}
+.wn-chart rect[data-i]:focus-visible{stroke:var(--accent);stroke-width:2}
+.wn-chart .bar{transition:opacity .12s}
+.wn-chart.hov .bar{opacity:.4}
+.wn-chart.hov .bar.on{opacity:1}
+.wn-tip{position:absolute;pointer-events:none;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.8rem;box-shadow:0 6px 18px rgba(0,0,0,.18);min-width:160px;max-width:240px;z-index:3}
+.wn-tip[hidden]{display:none}
+.wn-tip b{display:block;font-weight:600;margin-bottom:4px;overflow-wrap:anywhere}
+.wn-tip div{display:flex;justify-content:space-between;gap:14px}
+.wn-tip span{color:var(--muted)}
+.wn-tip i{font-style:normal;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.wn-cap{margin:6px 0 0;font-size:.78rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){ .wn-chart .bar{transition:none} }
 .pal-btn{display:inline-flex;align-items:center;gap:8px}
 .pal-btn .sw{width:18px;height:18px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);box-shadow:0 0 0 1px var(--line)}
 .pal-btn[aria-pressed="true"],.mode-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
@@ -519,6 +541,7 @@ td.zero{color:var(--muted)}
     <div class="launch-ch">
       <button type="button" data-view="stock"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/></svg><span class="t"><b>Stock</b><span>Trésorerie, achats, ventes, bilan</span></span></button>
       <button type="button" data-view="balance"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0z"/><path d="M17 7l-3 7a3 3 0 0 0 6 0z"/></svg><span class="t"><b>Balance</b><span>Peser tes boosters</span></span></button>
+      <button type="button" data-view="whatnot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span class="t"><b>Whatnot</b><span>Stats de tes lives</span></span></button>
     </div>
   </div>
 </div>
@@ -527,9 +550,10 @@ td.zero{color:var(--muted)}
     <h1><img class="logo" src="icons/logo-192.png" alt="" width="40" height="40">Stock Philou</h1>
     <span class="hdr-r"><span class="date" id="today"></span><button type="button" class="mode-btn" id="mode-btn" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button><button type="button" class="sync-chip" id="sync-chip" hidden></button></span>
   </header>
-  <nav class="views" aria-label="Choisir entre le stock et la balance">
+  <nav class="views" aria-label="Choisir entre le stock, la balance et Whatnot">
     <button type="button" data-view="stock" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/></svg>Stock</button>
     <button type="button" data-view="balance" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0z"/><path d="M17 7l-3 7a3 3 0 0 0 6 0z"/></svg>Balance</button>
+    <button type="button" data-view="whatnot" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Whatnot</button>
   </nav>
   <div class="goal" id="goal" aria-label="Objectif financier"></div>
 
@@ -750,6 +774,48 @@ td.zero{color:var(--muted)}
     </div>
     <p class="bal-note">Comment le seuil est calculé : si tu as ouvert au moins un booster avec hit et un sans hit dans le même display, le seuil est placé entre le hit le plus léger et le non-hit le plus lourd. Si les deux se chevauchent, le seuil devient la moyenne des deux groupes et il est marqué peu fiable. Sans données d’ouverture, c’est une simple estimation (médiane + 0,04 g, d’après les écarts observés sur les sets One Piece récents en anglais). Le poids reste une tendance, jamais une garantie.</p>
   </section>
+  <!-- WHATNOT (stats des lives) -->
+  <section class="bal wn" id="wn" hidden aria-labelledby="wn-t">
+    <div class="bal-head">
+      <h2 id="wn-t">Whatnot</h2>
+      <p>Note chaque live (ventes, durée, spectateurs…) pour suivre tes stats. Si tu ne mets pas les frais, ils sont estimés tout seuls.</p>
+    </div>
+    <div class="filters" id="wn-per" role="group" aria-label="Période des statistiques">
+      <button type="button" class="fchip" data-per="all" aria-pressed="true">Tout</button>
+      <button type="button" class="fchip" data-per="year" aria-pressed="false">Cette année</button>
+      <button type="button" class="fchip" data-per="month" aria-pressed="false">Ce mois-ci</button>
+    </div>
+    <div class="stats wn-stats" id="wn-stats"></div>
+    <div class="bal-box" id="wn-chart-box" hidden>
+      <h3>Ventes par live</h3>
+      <div class="wn-chart" id="wn-chart"></div>
+      <p class="wn-cap" id="wn-cap"></p>
+    </div>
+    <form class="bal-box" id="wn-f" novalidate>
+      <h3 id="wn-f-t">Ajouter un live</h3>
+      <div class="wn-row">
+        <label>Date<input id="wn-date" type="date" required></label>
+        <label class="wn-wide">Titre / thème<input id="wn-titre" maxlength="80" autocomplete="off" placeholder="Ex. Pokémon chinois, ouverture Gem Pack"></label>
+        <label>Durée<input id="wn-duree" autocomplete="off" placeholder="1h30 ou 90"></label>
+        <label>Spectateurs (pic)<input id="wn-vues" inputmode="numeric" autocomplete="off" placeholder="45"></label>
+        <label>Nouveaux abonnés<input id="wn-ab" inputmode="numeric" autocomplete="off" placeholder="12"></label>
+        <label>Articles vendus<input id="wn-nb" inputmode="numeric" autocomplete="off" placeholder="25"></label>
+        <label>Ventes (€)<input id="wn-ca" inputmode="decimal" autocomplete="off" placeholder="340 ou 120+80" required></label>
+        <label>Frais Whatnot (€)<input id="wn-frais" inputmode="decimal" autocomplete="off" placeholder="auto"></label>
+        <label>Coût d’achat (€)<input id="wn-cout" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
+        <label>Autres dépenses (€)<input id="wn-dep" inputmode="decimal" autocomplete="off" placeholder="giveaways, envois…"></label>
+        <label class="wn-full">Note<input id="wn-note" maxlength="140" autocomplete="off" placeholder="facultatif"></label>
+      </div>
+      <p class="hint" id="wn-fee-hint"></p>
+      <div class="actions"><button class="btn primary" type="submit" id="wn-submit">Ajouter le live</button><button class="btn" type="button" id="wn-cancel" hidden>Annuler</button></div>
+      <p class="bal-say" id="wn-say" aria-live="polite"></p>
+    </form>
+    <div class="bal-box">
+      <h3>Mes lives <span class="num" id="wn-count" style="font-size:.85rem;color:var(--muted)"></span></h3>
+      <div id="wn-list"></div>
+    </div>
+    <p class="bal-note">Ventes = prix des articles vendus, hors frais de port. Net = ventes − frais Whatnot. Bénéfice = net − coût d’achat − autres dépenses ; il n’est calculé que pour les lives où tu as mis le coût d’achat. Frais estimés (marqués ≈) : 8 % + 2,9 % des ventes + 0,30 € par article vendu, le tarif standard affiché par Whatnot ; il peut être plus bas selon la catégorie, alors mets le montant de ton relevé quand tu l’as. Ces lives ne sont pas ajoutés aux ventes du Stock.</p>
+  </section>
   <footer class="foot">
     <section class="backup" aria-label="Apparence">
       <div class="bk-row"><strong>Apparence</strong><span class="hint">la DA verte d’origine reste disponible</span></div>
@@ -824,8 +890,9 @@ td.zero{color:var(--muted)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 62 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 63 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v63</span><span>Whatnot : 3ᵉ catégorie à l&#x27;ouverture et en haut de page, pour les stats de tes lives (ventes, net après frais, bénéfice, panier moyen, ventes par heure, spectateurs, abonnés), avec graphique des ventes par live et filtre Tout / Cette année / Ce mois-ci.</span></li>
         <li><span class="v">v62</span><span>Balance : à l&#x27;ouverture, choix entre le Stock et la Balance (pesée de boosters, seuil lourd/léger calculé par série, langue et display). Bascule Stock / Balance en haut de page ; les pesées sont sauvegardées et synchronisées avec le reste.</span></li>
         <li><span class="v">v61</span><span>Mode clair ou sombre au choix : bouton soleil/lune en haut de page, ou Auto / Clair / Sombre en bas dans « Apparence » (Auto suit le réglage de l&#x27;appareil). Marche avec les deux DA.</span></li>
         <li><span class="v">v60</span><span>Nouvelle DA « Rouge Philou » aux couleurs du logo (rouge, touches dorées), en clair et en sombre. À choisir en bas de page dans « Couleurs » ; la DA verte d&#x27;origine reste celle par défaut.</span></li>
@@ -1027,6 +1094,7 @@ td.zero{color:var(--muted)}
     if(S.tab==='tcg') renderTcg();
     if(S.tab==='bilan') renderBilan();
     if(S.view==='balance') renderBal();
+    if(S.view==='whatnot') renderWn();
   }
 
   function renderMonth(){
@@ -1849,21 +1917,148 @@ td.zero{color:var(--muted)}
   $('bal-clear-yes').addEventListener('click', async ()=>{ const ids=pesees().map(p=>p._id); $('bal-confirm').hidden=true; await balDelMany(ids); balSay(`${ids.length} pesée${ids.length>1?'s':''} effacée${ids.length>1?'s':''}.`); });
   let balRz=null; window.addEventListener('resize', ()=>{ if(S.view!=='balance') return; clearTimeout(balRz); balRz=setTimeout(renderBal, 150); });
 
-  // ---- Vues : écran d'ouverture (Stock ou Balance) et bascule en haut de page
+  // ---- Whatnot : stats des lives (lignes « whatnot » rangées avec le reste des données)
+  S.wnPer='all'; S.wnEdit=null;
+  const WN_FEE={com:0.08, pay:0.029, fix:0.30};
+  const wnR2 = n => Math.round(n*100)/100;
+  const wnNum = s => { const t=String(s==null?'':s).trim(); if(!t) return null; const parts=t.replace(/€/g,'').split('+').map(x=>x.trim()).filter(Boolean); if(!parts.length) return null;
+    let tot=0; for(const x of parts){ const v=Number(x.replace(/\s/g,'').replace(',','.')); if(!isFinite(v) || v<0) return NaN; tot+=v; } return wnR2(tot); };
+  const wnInt = s => { const t=String(s==null?'':s).trim(); if(!t) return null; const v=Number(t.replace(/\s/g,'')); return isFinite(v) && v>=0 ? Math.round(v) : NaN; };
+  const wnDur = s => { const t=String(s==null?'':s).trim().toLowerCase().replace(/\s/g,''); if(!t) return null; let m;
+    if((m=/^(\d{1,2})(?:h|:)(\d{1,2})?(?:min|mn|m)?$/.exec(t))) return (+m[1])*60+(+(m[2]||0));
+    if((m=/^(\d{1,4})(?:min|mn|m)?$/.exec(t))) return +m[1];
+    return NaN; };
+  const wnFmtDur = m => { const h=Math.floor(m/60), mm=m%60; return h ? `${h} h${mm?' '+String(mm).padStart(2,'0'):''}` : `${mm} min`; };
+  const wnDurIn = m => m ? (m>=60 ? `${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}` : String(m)) : '';
+  const wnNumIn = n => typeof n==='number' ? String(n).replace('.',',') : '';
+  const lives = () => S.raw.filter(e=>e.kind==='whatnot' && typeof e.ca==='number');
+  const wnEstFees = l => wnR2(l.ca*(WN_FEE.com+WN_FEE.pay) + WN_FEE.fix*(l.nb||0));
+  const wnFees = l => typeof l.frais==='number' ? l.frais : wnEstFees(l);
+  const wnNet = l => wnR2(l.ca - wnFees(l));
+  const wnProfit = l => typeof l.cout==='number' ? wnR2(wnNet(l) - l.cout - (l.depenses||0)) : null;
+  const wnEur0 = v => Math.round(v).toLocaleString('fr-FR')+' €';
+  function wnInPer(l){ if(S.wnPer==='all') return true; const k=mkey(l.date); if(k===null) return false; return S.wnPer==='month' ? k===NOWK : Math.floor(k/12)===NOW.getFullYear(); }
+  function wnSay(t, err){ const el=$('wn-say'); el.textContent=t||''; el.classList.toggle('err', !!err); }
+  function wnFeeHint(){ const ca=wnNum($('wn-ca').value), nb=wnInt($('wn-nb').value);
+    if(ca && !isNaN(ca)){ const est=wnEstFees({ca, nb: isNaN(nb)?0:(nb||0)}); $('wn-frais').placeholder='auto ≈ '+eur(est).replace(/\s/g,' ');
+      $('wn-fee-hint').textContent = `Frais laissés vides : environ ${eur(est)} (8 % + 2,9 % des ventes + 0,30 € par article vendu). Mets le montant de ton relevé Whatnot pour un chiffre exact.`; }
+    else { $('wn-frais').placeholder='auto'; $('wn-fee-hint').textContent='Frais laissés vides : estimés à 8 % + 2,9 % des ventes + 0,30 € par article vendu (tarif standard Whatnot).'; } }
+  function wnReset(){ S.wnEdit=null; $('wn-f').reset(); $('wn-date').value=todayISO(); $('wn-f-t').textContent='Ajouter un live'; $('wn-submit').textContent='Ajouter le live'; $('wn-cancel').hidden=true; wnFeeHint(); }
+  function wnFill(l){ S.wnEdit=l._id; $('wn-date').value=l.date||''; $('wn-titre').value=l.titre||''; $('wn-duree').value=wnDurIn(l.duree);
+    $('wn-vues').value=typeof l.vues==='number'?l.vues:''; $('wn-ab').value=typeof l.abonnes==='number'?l.abonnes:''; $('wn-nb').value=typeof l.nb==='number'?l.nb:'';
+    $('wn-ca').value=wnNumIn(l.ca); $('wn-frais').value=wnNumIn(l.frais); $('wn-cout').value=wnNumIn(l.cout); $('wn-dep').value=wnNumIn(l.depenses); $('wn-note').value=l.note||'';
+    $('wn-f-t').textContent='Modifier le live'; $('wn-submit').textContent='Enregistrer'; $('wn-cancel').hidden=false; wnFeeHint(); wnSay('');
+    $('wn-f').scrollIntoView({behavior:'smooth', block:'start'}); }
+  ['wn-ca','wn-nb'].forEach(id=>$(id).addEventListener('input', wnFeeHint));
+  $('wn-cancel').addEventListener('click', ()=>{ wnReset(); wnSay(''); });
+  $('wn-f').addEventListener('submit', async e=>{ e.preventDefault();
+    const date=$('wn-date').value; if(!date){ wnSay('Indique la date du live.', true); $('wn-date').focus(); return; }
+    const ca=wnNum($('wn-ca').value); if(ca===null || isNaN(ca)){ wnSay('Indique le total des ventes, par exemple 340 ou 120+80.', true); $('wn-ca').focus(); return; }
+    const f={duree:[wnDur($('wn-duree').value),'la durée (ex. 1h30 ou 90)','wn-duree'], vues:[wnInt($('wn-vues').value),'les spectateurs','wn-vues'], abonnes:[wnInt($('wn-ab').value),'les abonnés','wn-ab'],
+      nb:[wnInt($('wn-nb').value),'les articles vendus','wn-nb'], frais:[wnNum($('wn-frais').value),'les frais','wn-frais'], cout:[wnNum($('wn-cout').value),'le coût d’achat','wn-cout'], depenses:[wnNum($('wn-dep').value),'les autres dépenses','wn-dep']};
+    for(const k in f){ if(Number.isNaN(f[k][0])){ wnSay(`Je n’arrive pas à lire ${f[k][1]}.`, true); $(f[k][2]).focus(); return; } }
+    if(!S.col){ wnSay('L’enregistrement n’est pas disponible dans ce navigateur.', true); return; }
+    const prev = S.wnEdit ? S.raw.find(x=>x._id===S.wnEdit) : null;
+    const d={kind:'whatnot', date, titre:$('wn-titre').value.trim(), ca, note:$('wn-note').value.trim(), t: prev && prev.t ? prev.t : Date.now()};
+    for(const k in f) if(f[k][0]!==null) d[k]=f[k][0];
+    const id = S.wnEdit || ('wn-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+    try{ await S.col.doc(id).set(d); }catch(err){ wnSay(errText(err), true); return; }
+    wnReset(); wnSay(prev ? 'Live modifié.' : 'Live ajouté.');
+  });
+  $('wn-per').addEventListener('click', e=>{ const b=e.target.closest('button[data-per]'); if(!b) return; S.wnPer=b.dataset.per; renderWn(); });
+  $('wn-list').addEventListener('click', async e=>{
+    const ed=e.target.closest('[data-wn-edit]'); if(ed){ const l=S.raw.find(x=>x._id===ed.dataset.wnEdit); if(l) wnFill(l); return; }
+    const del=e.target.closest('[data-wn-del]'); if(!del) return;
+    if(del.dataset.armed!=='1'){ del.dataset.armed='1'; del.textContent='Confirmer ?'; setTimeout(()=>{ if(del.isConnected){ del.dataset.armed=''; del.textContent='Suppr.'; } }, 3500); return; }
+    const id=del.dataset.wnDel; try{ await S.col.doc(id).delete(); if(S.wnEdit===id) wnReset(); wnSay('Live supprimé.'); }catch(err){ wnSay(errText(err), true); }
+  });
+  // Graphique : ventes par live (une série, couleur d'accent ; infobulle au survol ou au clavier)
+  let wnChartData=[];
+  function wnNice(x){ const p=Math.pow(10, Math.floor(Math.log10(x))), f=x/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
+  function wnChart(list){
+    wnChartData=list;
+    const box=$('wn-chart'), W=Math.max(300, Math.min(1100, box.clientWidth||700)), H=210, L=52, R=6, T=24, B=30;
+    const max=Math.max(...list.map(l=>l.ca), 1), step=wnNice(max/3), top=Math.max(step, Math.ceil(max/step)*step);
+    const y=v=>T+(H-T-B)*(1-v/top), y0=y(0), n=list.length, slot=(W-L-R)/n, bw=Math.max(6, Math.min(48, slot*0.62));
+    let g='';
+    for(let v=0; v<=top+1e-9; v+=step){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)" ${v?'stroke-dasharray="2 4"':''}/><text x="${L-8}" y="${(y(v)+4).toFixed(1)}" font-size="11" text-anchor="end" style="fill:var(--muted)">${wnEur0(v)}</text>`; }
+    const iMax=list.reduce((b,l,i)=>l.ca>list[b].ca?i:b,0), every = slot<34 ? Math.ceil(34/slot) : 1;
+    let bars='', labs='', hits='';
+    list.forEach((l,i)=>{ const x=L+slot*i+(slot-bw)/2, yt=y(l.ca), h=y0-yt, r=Math.min(4, h, bw/2);
+      bars += h>0.5 ? `<path class="bar" data-b="${i}" d="M${x.toFixed(1)},${y0.toFixed(1)}V${(yt+r).toFixed(1)}Q${x.toFixed(1)},${yt.toFixed(1)} ${(x+r).toFixed(1)},${yt.toFixed(1)}H${(x+bw-r).toFixed(1)}Q${(x+bw).toFixed(1)},${yt.toFixed(1)} ${(x+bw).toFixed(1)},${(yt+r).toFixed(1)}V${y0.toFixed(1)}Z" style="fill:var(--accent)"/>` : '';
+      if(i===iMax || (i===n-1 && n>1)) labs+=`<text x="${(x+bw/2).toFixed(1)}" y="${(yt-6).toFixed(1)}" font-size="11" font-weight="600" text-anchor="middle" style="fill:var(--fg)">${wnEur0(l.ca)}</text>`;
+      if((n-1-i)%every===0){ const d=/^(\d{4})-(\d{2})-(\d{2})/.exec(l.date||''); labs+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-10}" font-size="11" text-anchor="middle" style="fill:var(--muted)">${d?`${+d[3]}/${+d[2]}`:''}</text>`; }
+      hits+=`<rect data-i="${i}" x="${(L+slot*i).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${(H-T-B+8).toFixed(1)}" style="fill:transparent" tabindex="0" role="img" aria-label="${balEsc(fdate(l.date)+(l.titre?' · '+l.titre:'')+' : '+eur(l.ca)+' de ventes')}"/>`; });
+    return `<svg viewBox="0 0 ${W} ${H}" aria-label="Ventes par live">${g}${bars}${labs}${hits}</svg><div class="wn-tip" id="wn-tip" hidden></div>`;
+  }
+  function wnTip(i){ const box=$('wn-chart'), tip=$('wn-tip'); if(!tip) return;
+    box.classList.toggle('hov', i!=null); box.querySelectorAll('.bar').forEach(b=>b.classList.toggle('on', b.dataset.b===String(i)));
+    if(i==null){ tip.hidden=true; return; }
+    const l=wnChartData[i]; if(!l){ tip.hidden=true; return; } const p=wnProfit(l);
+    tip.innerHTML=`<b>${balEsc(fdate(l.date))}${l.titre?' · '+balEsc(l.titre):''}</b><div><span>Ventes</span><i>${eur(l.ca)}</i></div><div><span>Net${typeof l.frais==='number'?'':' ≈'}</span><i>${eur(wnNet(l))}</i></div>`+
+      (p!==null?`<div><span>Bénéfice</span><i>${sgn(p)}</i></div>`:'')+(typeof l.nb==='number'?`<div><span>Articles</span><i>${l.nb}</i></div>`:'')+(l.duree?`<div><span>Durée</span><i>${wnFmtDur(l.duree)}</i></div>`:'');
+    tip.hidden=false;
+    const r=box.querySelector(`rect[data-i="${i}"]`), bb=box.getBoundingClientRect(), rb=r.getBoundingClientRect();
+    let left=rb.left-bb.left+rb.width/2-tip.offsetWidth/2; left=Math.max(0, Math.min(bb.width-tip.offsetWidth, left));
+    tip.style.left=left+'px'; tip.style.top=Math.max(0, rb.top-bb.top-tip.offsetHeight+18)+'px'; }
+  $('wn-chart').addEventListener('pointerover', e=>{ const r=e.target.closest('rect[data-i]'); if(r) wnTip(+r.dataset.i); });
+  $('wn-chart').addEventListener('pointerleave', ()=>wnTip(null));
+  $('wn-chart').addEventListener('focusin', e=>{ const r=e.target.closest('rect[data-i]'); if(r) wnTip(+r.dataset.i); });
+  $('wn-chart').addEventListener('focusout', ()=>wnTip(null));
+  function renderWn(){
+    if(!$('wn')) return;
+    document.querySelectorAll('#wn-per button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.per===S.wnPer)));
+    const all=lives(), L=all.filter(wnInPer).sort((a,b)=>(a.date||'').localeCompare(b.date||'') || (a.t||0)-(b.t||0));
+    const sum=(arr,f)=>arr.reduce((s,x)=>s+(f(x)||0),0), pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+    const ca=sum(L,l=>l.ca), nbL=L.filter(l=>typeof l.nb==='number'), nb=sum(nbL,l=>l.nb);
+    const fees=sum(L,wnFees), est=L.some(l=>typeof l.frais!=='number'), net=ca-fees;
+    const wc=L.filter(l=>typeof l.cout==='number'), profit=sum(wc,wnProfit);
+    const dL=L.filter(l=>l.duree>0), mins=sum(dL,l=>l.duree), vL=L.filter(l=>typeof l.vues==='number'), aL=L.filter(l=>typeof l.abonnes==='number'), ab=sum(aL,l=>l.abonnes);
+    const tiles = [
+      ['Lives', String(L.length), mins ? `${wnFmtDur(mins)} de live` : 'durée non renseignée'],
+      ['Ventes', eur(ca), nbL.length ? `${pl(nb,'article')} vendu${nb>1?'s':''}` : 'articles non renseignés'],
+      ['Net après frais', (est?'≈ ':'')+eur(net), `${est?'≈ ':''}${eur(fees)} de frais`],
+      ['Bénéfice', wc.length ? sgn(profit) : '—', wc.length ? (wc.length===L.length ? 'après coût d’achat et dépenses' : `sur ${pl(wc.length,'live')} avec coût`) : 'ajoute le coût d’achat', wc.length ? (profit>=0?'pos':'neg') : ''],
+      ['Panier moyen', nb ? eur(sum(nbL,l=>l.ca)/nb) : '—', 'ventes ÷ articles'],
+      ['Ventes par heure', mins ? eur(sum(dL,l=>l.ca)/(mins/60)) : '—', 'sur les lives chronométrés'],
+      ['Spectateurs', vL.length ? String(Math.round(sum(vL,l=>l.vues)/vL.length)) : '—', vL.length ? `pic moyen · record ${Math.max(...vL.map(l=>l.vues))}` : 'pic non renseigné'],
+      ['Abonnés gagnés', aL.length ? '+'+ab : '—', aL.length ? `${String(Math.round(ab/aL.length*10)/10).replace('.',',')} par live` : 'non renseigné'],
+    ];
+    $('wn-stats').innerHTML = L.length ? tiles.map(([l,v,s,c])=>`<div class="stat"><div class="lbl">${l}</div><div class="v${c?' '+c:''}">${v}</div><div class="s">${s}</div></div>`).join('') : '';
+    $('wn-stats').hidden = !L.length;
+    const shown=L.slice(-12);
+    $('wn-chart-box').hidden = !L.length;
+    if(L.length){ $('wn-chart').innerHTML=wnChart(shown); $('wn-cap').textContent = L.length>12 ? `Les 12 derniers lives de la période (sur ${L.length}).` : 'Survole ou touche une barre pour le détail.'; }
+    const rows=[...L].reverse();
+    $('wn-count').textContent = L.length ? `· ${L.length}` : '';
+    $('wn-list').innerHTML = rows.length ? `<ul class="items">${rows.map(l=>{ const p=wnProfit(l);
+        const meta=[l.duree?wnFmtDur(l.duree):'', typeof l.vues==='number'?pl(l.vues,'spectateur'):'', typeof l.abonnes==='number'?`+${pl(l.abonnes,'abonné')}`:'', typeof l.nb==='number'?pl(l.nb,'article'):''].filter(Boolean);
+        return `<li class="item"><span class="name">${balEsc(l.titre||'Live Whatnot')}</span><span class="meta"><span>${fdate(l.date)}</span>${meta.map(m=>`<span>· ${m}</span>`).join('')}${l.note?`<span>· ${balEsc(l.note)}</span>`:''}</span>
+          <span class="amt">${eur(l.ca)}<small>net ${typeof l.frais==='number'?'':'≈ '}${eur(wnNet(l))}</small>${p!==null?`<small class="${p>=0?'pos':'neg'}">bénéf. ${sgn(p)}</small>`:''}</span>
+          <span class="ops"><button class="ico" type="button" data-wn-edit="${balEsc(l._id)}">Modifier</button><button class="ico danger" type="button" data-wn-del="${balEsc(l._id)}">Suppr.</button></span></li>`; }).join('')}</ul>`
+      : (all.length ? '<div class="empty">Aucun live sur cette période.</div>' : '<div class="empty"><strong>Aucun live pour l’instant</strong>Note ton premier live avec le formulaire.</div>');
+  }
+  let wnRz=null; window.addEventListener('resize', ()=>{ if(S.view!=='whatnot') return; clearTimeout(wnRz); wnRz=setTimeout(renderWn, 150); });
+  wnReset();
+
+  // ---- Vues : écran d'ouverture (Stock, Balance ou Whatnot) et bascule en haut de page
   function setView(v){
-    S.view = v==='balance' ? 'balance' : 'stock';
+    S.view = (v==='balance' || v==='whatnot') ? v : 'stock';
     document.body.classList.toggle('view-bal', S.view==='balance');
+    document.body.classList.toggle('view-wn', S.view==='whatnot');
     $('bal').hidden = S.view!=='balance';
+    $('wn').hidden = S.view!=='whatnot';
     document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.view===S.view)));
     $('launch').hidden = true;
     if(S.view==='balance') renderBal();
+    if(S.view==='whatnot') renderWn();
     window.scrollTo(0,0);
   }
   document.querySelectorAll('.views button, .launch-ch button').forEach(b=>b.addEventListener('click', ()=>setView(b.dataset.view)));
   { const lg=document.querySelector('h1 .logo'); if(lg) $('launch-logo').src=lg.src; else $('launch-logo').hidden=true; }
   balDefaults();
   { let q=''; try{ q=new URLSearchParams(location.search).get('vue')||''; }catch(e){}
-    if(q==='balance' || q==='stock') setView(q);
+    if(q==='balance' || q==='stock' || q==='whatnot') setView(q);
     else { $('launch').hidden=false; try{ document.querySelector('.launch-in').focus({preventScroll:true}); }catch(e){} } }
 
   // ---- Démarrage
