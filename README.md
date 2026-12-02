@@ -24,3 +24,14 @@ Les cartes et illustrations restent la propriété de leurs ayants droit (The Po
 
 - `supabase/functions/discord/index.ts` : Edge Function Supabase qui reçoit les commandes Discord (`/tresorerie`, `/mois`, `/carte`, `/objectifs`, `/reglage`), vérifie la signature Ed25519 de Discord et calcule les chiffres comme le site à partir de `stock_entries`.
 - Réglages dans la table `bot_config` (lue seulement côté serveur) ; jeton du bot dans le secret `DISCORD_BOT_TOKEN`. Un seul serveur autorisé (celui du premier `/reglage`), bot privé.
+
+## Import Whatnot (facultatif)
+
+L'onglet Whatnot peut récupérer tes lives terminés grâce à l'API vendeur de Whatnot (bêta), via la fonction Supabase `supabase/functions/whatnot`.
+
+1. Sur Whatnot, crée un token d'accès personnel en lecture seule (shows + rapports), dans le tableau de bord développeur.
+2. Dans Supabase → Edge Functions → Secrets, ajoute `WHATNOT_TOKEN` avec ce token. Il reste côté serveur.
+3. Déploie la fonction `whatnot` avec « Verify JWT » désactivé : elle vérifie elle-même ta session et n'accepte que le propriétaire (`owner_user_id` dans `bot_config`).
+4. Sur le site, connecté à ton compte : onglet Whatnot → « Importer ».
+
+Pour chaque live : ventes, frais (ventes − gains estimés), durée, pic de spectateurs, commandes, acheteurs et giveaways. Le coût d'achat, les abonnés et les notes ne sont jamais écrasés.

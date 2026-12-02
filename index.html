@@ -224,6 +224,11 @@ ul.bal-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .wn-tip i{font-style:normal;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .wn-cap{margin:6px 0 0;font-size:.78rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){ .wn-chart .bar{transition:none} }
+.wn-imp-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+.wn-imp-row > div{flex:1 1 260px}
+.wn-imp-row h3{margin-bottom:4px}
+.wn-imp-row .hint{margin:0}
+#wn-imp-diag textarea{font:inherit;font-family:var(--f-mono);font-size:.78rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}
 .pal-btn{display:inline-flex;align-items:center;gap:8px}
 .pal-btn .sw{width:18px;height:18px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);box-shadow:0 0 0 1px var(--line)}
 .pal-btn[aria-pressed="true"],.mode-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
@@ -780,6 +785,14 @@ td.zero{color:var(--muted)}
       <h2 id="wn-t">Whatnot</h2>
       <p>Note chaque live (ventes, durée, spectateurs…) pour suivre tes stats. Si tu ne mets pas les frais, ils sont estimés tout seuls.</p>
     </div>
+    <div class="bal-box" id="wn-imp">
+      <div class="wn-imp-row">
+        <div><h3>Importer depuis Whatnot</h3><p class="hint" id="wn-imp-hint">Récupère tes lives terminés : ventes, frais, durée, pic de spectateurs, commandes, acheteurs et giveaways. Le coût d’achat, les abonnés et tes notes restent ceux que tu as mis.</p></div>
+        <button class="btn primary" type="button" id="wn-imp-go">Importer</button>
+      </div>
+      <p class="bal-say" id="wn-imp-say" aria-live="polite"></p>
+      <details class="bal-more" id="wn-imp-diag" hidden><summary>Détails techniques</summary><textarea id="wn-imp-diag-t" rows="5" readonly></textarea></details>
+    </div>
     <div class="filters" id="wn-per" role="group" aria-label="Période des statistiques">
       <button type="button" class="fchip" data-per="all" aria-pressed="true">Tout</button>
       <button type="button" class="fchip" data-per="year" aria-pressed="false">Cette année</button>
@@ -814,7 +827,7 @@ td.zero{color:var(--muted)}
       <h3>Mes lives <span class="num" id="wn-count" style="font-size:.85rem;color:var(--muted)"></span></h3>
       <div id="wn-list"></div>
     </div>
-    <p class="bal-note">Ventes = prix des articles vendus, hors frais de port. Net = ventes − frais Whatnot. Bénéfice = net − coût d’achat − autres dépenses ; il n’est calculé que pour les lives où tu as mis le coût d’achat. Frais estimés (marqués ≈) : 8 % + 2,9 % des ventes + 0,30 € par article vendu, le tarif standard affiché par Whatnot ; il peut être plus bas selon la catégorie, alors mets le montant de ton relevé quand tu l’as. Ces lives ne sont pas ajoutés aux ventes du Stock.</p>
+    <p class="bal-note">Ventes = prix des articles vendus, hors frais de port. Net = ventes − frais Whatnot. Bénéfice = net − coût d’achat − autres dépenses − giveaways ; il n’est calculé que pour les lives où tu as mis le coût d’achat. Frais estimés (marqués ≈) : 8 % + 2,9 % des ventes + 0,30 € par article vendu, le tarif standard affiché par Whatnot ; il peut être plus bas selon la catégorie, alors mets le montant de ton relevé quand tu l’as. Ces lives ne sont pas ajoutés aux ventes du Stock.</p>
   </section>
   <footer class="foot">
     <section class="backup" aria-label="Apparence">
@@ -890,8 +903,9 @@ td.zero{color:var(--muted)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 63 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 64 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v64</span><span>Whatnot : bouton « Importer depuis Whatnot » qui récupère tes lives terminés avec l&#x27;API vendeur (ventes, frais réels, durée, pic de spectateurs, commandes, acheteurs, giveaways). Les giveaways sont déduits du bénéfice.</span></li>
         <li><span class="v">v63</span><span>Whatnot : 3ᵉ catégorie à l&#x27;ouverture et en haut de page, pour les stats de tes lives (ventes, net après frais, bénéfice, panier moyen, ventes par heure, spectateurs, abonnés), avec graphique des ventes par live et filtre Tout / Cette année / Ce mois-ci.</span></li>
         <li><span class="v">v62</span><span>Balance : à l&#x27;ouverture, choix entre le Stock et la Balance (pesée de boosters, seuil lourd/léger calculé par série, langue et display). Bascule Stock / Balance en haut de page ; les pesées sont sauvegardées et synchronisées avec le reste.</span></li>
         <li><span class="v">v61</span><span>Mode clair ou sombre au choix : bouton soleil/lune en haut de page, ou Auto / Clair / Sombre en bas dans « Apparence » (Auto suit le réglage de l&#x27;appareil). Marche avec les deux DA.</span></li>
@@ -1935,7 +1949,7 @@ td.zero{color:var(--muted)}
   const wnEstFees = l => wnR2(l.ca*(WN_FEE.com+WN_FEE.pay) + WN_FEE.fix*(l.nb||0));
   const wnFees = l => typeof l.frais==='number' ? l.frais : wnEstFees(l);
   const wnNet = l => wnR2(l.ca - wnFees(l));
-  const wnProfit = l => typeof l.cout==='number' ? wnR2(wnNet(l) - l.cout - (l.depenses||0)) : null;
+  const wnProfit = l => typeof l.cout==='number' ? wnR2(wnNet(l) - l.cout - (l.depenses||0) - (l.giveaways||0)) : null;
   const wnEur0 = v => Math.round(v).toLocaleString('fr-FR')+' €';
   function wnInPer(l){ if(S.wnPer==='all') return true; const k=mkey(l.date); if(k===null) return false; return S.wnPer==='month' ? k===NOWK : Math.floor(k/12)===NOW.getFullYear(); }
   function wnSay(t, err){ const el=$('wn-say'); el.textContent=t||''; el.classList.toggle('err', !!err); }
@@ -2024,6 +2038,9 @@ td.zero{color:var(--muted)}
       ['Spectateurs', vL.length ? String(Math.round(sum(vL,l=>l.vues)/vL.length)) : '—', vL.length ? `pic moyen · record ${Math.max(...vL.map(l=>l.vues))}` : 'pic non renseigné'],
       ['Abonnés gagnés', aL.length ? '+'+ab : '—', aL.length ? `${String(Math.round(ab/aL.length*10)/10).replace('.',',')} par live` : 'non renseigné'],
     ];
+    const bL=L.filter(l=>typeof l.acheteurs==='number'), gv=sum(L,l=>l.giveaways);
+    if(bL.length){ const nbB=sum(bL,l=>l.acheteurs), nw=sum(bL.filter(l=>typeof l.nouveauxAcheteurs==='number'),l=>l.nouveauxAcheteurs); tiles.push(['Acheteurs', String(nbB), nw?`dont ${nw} nouveau${nw>1?'x':''}`:'sur les lives importés']); }
+    if(gv) tiles.push(['Giveaways', eur(gv), 'déduits du bénéfice']);
     $('wn-stats').innerHTML = L.length ? tiles.map(([l,v,s,c])=>`<div class="stat"><div class="lbl">${l}</div><div class="v${c?' '+c:''}">${v}</div><div class="s">${s}</div></div>`).join('') : '';
     $('wn-stats').hidden = !L.length;
     const shown=L.slice(-12);
@@ -2032,7 +2049,7 @@ td.zero{color:var(--muted)}
     const rows=[...L].reverse();
     $('wn-count').textContent = L.length ? `· ${L.length}` : '';
     $('wn-list').innerHTML = rows.length ? `<ul class="items">${rows.map(l=>{ const p=wnProfit(l);
-        const meta=[l.duree?wnFmtDur(l.duree):'', typeof l.vues==='number'?pl(l.vues,'spectateur'):'', typeof l.abonnes==='number'?`+${pl(l.abonnes,'abonné')}`:'', typeof l.nb==='number'?pl(l.nb,'article'):''].filter(Boolean);
+        const meta=[l.duree?wnFmtDur(l.duree):'', typeof l.vues==='number'?pl(l.vues,'spectateur'):'', typeof l.abonnes==='number'?`+${pl(l.abonnes,'abonné')}`:'', typeof l.nb==='number'?pl(l.nb,'article'):'', typeof l.acheteurs==='number'?pl(l.acheteurs,'acheteur'):'', l.giveaways?`giveaways ${eur(l.giveaways)}`:'', l.showId?'importé de Whatnot':''].filter(Boolean);
         return `<li class="item"><span class="name">${balEsc(l.titre||'Live Whatnot')}</span><span class="meta"><span>${fdate(l.date)}</span>${meta.map(m=>`<span>· ${m}</span>`).join('')}${l.note?`<span>· ${balEsc(l.note)}</span>`:''}</span>
           <span class="amt">${eur(l.ca)}<small>net ${typeof l.frais==='number'?'':'≈ '}${eur(wnNet(l))}</small>${p!==null?`<small class="${p>=0?'pos':'neg'}">bénéf. ${sgn(p)}</small>`:''}</span>
           <span class="ops"><button class="ico" type="button" data-wn-edit="${balEsc(l._id)}">Modifier</button><button class="ico danger" type="button" data-wn-del="${balEsc(l._id)}">Suppr.</button></span></li>`; }).join('')}</ul>`
@@ -2937,6 +2954,66 @@ td.zero{color:var(--muted)}
   $('mode-btn').addEventListener('click',()=>setLook('stock-mode','mode', $('mode-btn').dataset.now==='dark'?'light':'dark'));
   if(MQ_DARK){ if(MQ_DARK.addEventListener) MQ_DARK.addEventListener('change',syncLook); else if(MQ_DARK.addListener) MQ_DARK.addListener(syncLook); }
   syncLook();
+  // ---- Whatnot : import automatique (API vendeur Whatnot, via la fonction Supabase « whatnot » qui garde le jeton)
+  const WN_LAST='wn-last-import';
+  function wnImpSay(t, err){ const el=$('wn-imp-say'); el.textContent=t||''; el.classList.toggle('err', !!err); }
+  function wnImpDiag(o){ const d=$('wn-imp-diag'); if(!o){ d.hidden=true; return; } d.hidden=false; $('wn-imp-diag-t').value=typeof o==='string'?o:JSON.stringify(o,null,1).slice(0,6000); }
+  function wnLocalDate(iso){ const d=new Date(iso); if(isNaN(d)) return null; return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+  function wnImpLast(){ let t=0; try{ t=+localStorage.getItem(WN_LAST)||0; }catch(e){}
+    if(t){ const d=new Date(t); wnImpSay(`Dernier import : ${d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} à ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}.`); } }
+  async function wnImport(){
+    const btn=$('wn-imp-go'); wnImpDiag(null);
+    if(!isIn()){ wnImpSay('Connecte-toi d’abord à ton compte en ligne (en bas de page), puis réessaie.', true); return; }
+    if(!S.col){ wnImpSay('L’enregistrement n’est pas disponible dans ce navigateur.', true); return; }
+    btn.disabled=true; btn.textContent='Import…'; wnImpSay('Je récupère tes lives sur Whatnot… (ça peut prendre une minute)');
+    try{
+      const j=await sbApi('/functions/v1/whatnot?max=120',{timeout:150000});
+      const got=Array.isArray(j&&j.lives)?j.lives:[];
+      const map={}; let add=0, upd=0, wait=0, same=0; const cur=new Set(); let k=0;
+      for(const x of got){
+        if(!x || !x.show_id) continue;
+        if(x.sales==null){ wait++; continue; }               // chiffres pas encore calculés par Whatnot
+        const id='wn-api-'+x.show_id, date=wnLocalDate(x.date);
+        let prev=S.raw.find(e=>e._id===id) || S.raw.find(e=>e.kind==='whatnot' && e.showId===x.show_id);
+        if(!prev && date){ const m=lives().filter(l=>!l.showId && l.date===date); if(m.length===1) prev=m[0]; } // live déjà noté à la main ce jour-là
+        const base={...(prev||{})}; delete base._id;
+        base.kind='whatnot'; base.showId=x.show_id; base.src='whatnot';
+        if(date) base.date=date; else if(!base.date) base.date=todayISO();
+        if(!base.titre) base.titre=x.title||'Live Whatnot';
+        base.ca=x.sales;
+        if(x.earnings!=null) base.frais=wnR2(Math.max(0, x.sales-x.earnings));
+        if(x.minutes!=null) base.duree=x.minutes;
+        if(x.peak!=null) base.vues=x.peak;
+        if(x.orders!=null) base.nb=x.orders;
+        if(x.buyers!=null) base.acheteurs=x.buyers;
+        if(x.newBuyers!=null) base.nouveauxAcheteurs=x.newBuyers;
+        if(x.giveaway!=null) base.giveaways=x.giveaway;
+        if(x.views!=null) base.vuesTotales=x.views;
+        if(x.currency) base.devise=x.currency;
+        if(!base.t) base.t=Date.now()+(k++)/100;
+        if(x.currency && x.currency!=='EUR') cur.add(x.currency);
+        if(prev){ const p={...prev}; delete p._id; if(JSON.stringify(p)===JSON.stringify(base)){ same++; continue; } }
+        map[prev?prev._id:id]=base; prev?upd++:add++;
+      }
+      if(Object.keys(map).length){ if(S.col.setMany) await S.col.setMany(map); else for(const id of Object.keys(map)) await S.col.doc(id).set(map[id]); }
+      try{ localStorage.setItem(WN_LAST, String(Date.now())); }catch(e){}
+      const parts=[];
+      if(add) parts.push(`${add} live${add>1?'s':''} ajouté${add>1?'s':''}`);
+      if(upd) parts.push(`${upd} mis à jour`);
+      if(same) parts.push(`${same} déjà à jour`);
+      if(wait) parts.push(`${wait} pas encore calculé${wait>1?'s':''} par Whatnot (réessaie plus tard)`);
+      if(!got.length){ wnImpSay('Aucun live terminé trouvé sur ton compte Whatnot.'); wnImpDiag({statuts_essayes:j&&j.tried}); }
+      else wnImpSay((parts.join(', ')||'Rien de nouveau')+'.'+(cur.size?` Attention : montants en ${[...cur].join(', ')}, pas en euros.`:''));
+      if(!$('wn-per').querySelector('[data-per="all"][aria-pressed="true"]') && (add||upd)){ S.wnPer='all'; }
+      renderWn();
+    }catch(e){
+      const m = e && e.msg ? e.msg : errText(e);
+      wnImpSay(m || 'L’import n’a pas marché.', true);
+      if(e && e.kind==='http' && e.status===404) wnImpSay('La fonction d’import n’est pas encore installée sur Supabase.', true);
+    }finally{ btn.disabled=false; btn.textContent='Importer'; }
+  }
+  $('wn-imp-go').addEventListener('click', wnImport);
+  wnImpLast();
   const siteUrl=()=>location.origin+location.pathname;
   async function afterLogin(msg){
     SY.err=''; lastShownErr=''; acMsg(msg||''); $('ac-pass').value=''; pwHideAll(); renderAcct();
