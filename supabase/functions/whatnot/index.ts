@@ -111,6 +111,7 @@ const money = (o: any) => {
   return isFinite(n) ? Math.round(n * 100) / 100 : null;
 };
 const int = (v: any) => (v == null || v === '' || !isFinite(Number(v))) ? null : Math.round(Number(v));
+const num = (v: any) => (v == null || v === '' || !isFinite(Number(v))) ? null : Number(v);
 
 function normalize(show: any, a: any) {
   const src = a || {};
@@ -132,7 +133,14 @@ function normalize(show: any, a: any) {
     peak: int(src.max_concurrent_viewers),
     views: int(src.total_views),
     uniques: int(src.distinct_viewers_count),
-    rating: src.average_rating != null && isFinite(Number(src.average_rating)) ? Number(src.average_rating) : null,
+    rating: num(src.average_rating),
+    returningBuyers: int(src.returning_buyers_count),
+    winners: int(src.giveaway_winners_count),
+    winnersNew: int(src.first_time_giveaway_winners_count),
+    winnersReturning: int(src.returning_giveaway_winners_count),
+    shares: int(src.buyer_shares_count),
+    impressions: num(src.show_impression_count),
+    ctr: num(src.show_clickthrough_rate),
     currency: cur,
   };
 }

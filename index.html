@@ -223,6 +223,26 @@ ul.bal-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .wn-tip span{color:var(--muted)}
 .wn-tip i{font-style:normal;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .wn-cap{margin:6px 0 0;font-size:.78rem;color:var(--muted)}
+.wn-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.wn-sub{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--sunk);border-radius:12px;width:100%;max-width:340px}
+.wn-sub button{font:inherit;font-weight:600;font-size:.9rem;border:0;border-radius:9px;background:none;color:var(--muted);padding:8px 10px;cursor:pointer}
+.wn-sub button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.wn-grp{margin:0 0 14px}
+.wn-grp h4{margin:0 0 8px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.wn-grp .stats{margin:0}
+.stat .d{font-size:.72rem;font-weight:600;margin-top:2px;color:var(--muted)}
+.stat .d.pos{color:var(--good)} .stat .d.neg{color:var(--bad)}
+.wn-ch-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.wn-ch-m{flex-direction:row;align-items:center;gap:8px}
+.wn-ch-m select{width:auto}
+.wn-det{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 18px;margin-top:6px}
+.wn-det div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.wn-det dt{margin:0;color:var(--muted);font-size:.85rem}
+.wn-det dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.wn-det small{grid-column:1 / -1;font-size:.72rem;font-weight:600;color:var(--muted)}
+.wn-det small.pos{color:var(--good)} .wn-det small.neg{color:var(--bad)}
+.wn-det-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin-top:12px}
+.wn-det-h b{font-family:var(--f-display);font-weight:500;font-size:1.1rem}
 @media (prefers-reduced-motion:reduce){ .wn-chart .bar{transition:none} }
 .wn-imp-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
 .wn-imp-row > div{flex:1 1 260px}
@@ -793,16 +813,38 @@ td.zero{color:var(--muted)}
       <p class="bal-say" id="wn-imp-say" aria-live="polite"></p>
       <details class="bal-more" id="wn-imp-diag" hidden><summary>Détails techniques</summary><textarea id="wn-imp-diag-t" rows="5" readonly></textarea></details>
     </div>
-    <div class="filters" id="wn-per" role="group" aria-label="Période des statistiques">
-      <button type="button" class="fchip" data-per="all" aria-pressed="true">Tout</button>
-      <button type="button" class="fchip" data-per="year" aria-pressed="false">Cette année</button>
-      <button type="button" class="fchip" data-per="month" aria-pressed="false">Ce mois-ci</button>
+    <div class="wn-bar">
+      <div class="wn-sub" role="group" aria-label="Type de statistiques">
+        <button type="button" data-wsub="over" aria-pressed="true">Vue d’ensemble</button>
+        <button type="button" data-wsub="live" aria-pressed="false">Par live</button>
+      </div>
+      <div class="filters" id="wn-per" role="group" aria-label="Période des statistiques">
+        <button type="button" class="fchip" data-per="7" aria-pressed="false">7 jours</button>
+        <button type="button" class="fchip" data-per="30" aria-pressed="false">30 jours</button>
+        <button type="button" class="fchip" data-per="90" aria-pressed="false">90 jours</button>
+        <button type="button" class="fchip" data-per="year" aria-pressed="false">Cette année</button>
+        <button type="button" class="fchip" data-per="all" aria-pressed="true">Tout</button>
+      </div>
     </div>
-    <div class="stats wn-stats" id="wn-stats"></div>
-    <div class="bal-box" id="wn-chart-box" hidden>
-      <h3>Ventes par live</h3>
-      <div class="wn-chart" id="wn-chart"></div>
-      <p class="wn-cap" id="wn-cap"></p>
+    <div id="wn-over">
+      <div id="wn-kpis"></div>
+      <div class="bal-box" id="wn-chart-box" hidden>
+        <div class="wn-ch-head">
+          <h3 id="wn-ch-t">Ventes par live</h3>
+          <label class="wn-ch-m">Afficher<select id="wn-metric">
+            <option value="ca">Ventes</option><option value="net">Gains</option><option value="nb">Commandes</option>
+            <option value="acheteurs">Acheteurs</option><option value="duree">Temps de diffusion</option><option value="vues">Pic de spectateurs</option>
+          </select></label>
+        </div>
+        <div class="wn-chart" id="wn-chart"></div>
+        <p class="wn-cap" id="wn-cap"></p>
+      </div>
+    </div>
+    <div id="wn-live" hidden>
+      <div class="bal-box">
+        <label>Live<select id="wn-pick"></select></label>
+        <div id="wn-detail"></div>
+      </div>
     </div>
     <form class="bal-box" id="wn-f" novalidate>
       <h3 id="wn-f-t">Ajouter un live</h3>
@@ -903,8 +945,9 @@ td.zero{color:var(--muted)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 64 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 65 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v65</span><span>Whatnot : statistiques comme le tableau de bord vendeur de Whatnot. Vue d&#x27;ensemble (ventes, gains, commandes, panier moyen, giveaways, acheteurs nouveaux/fidèles, conversion, partages, note, lives, temps de diffusion, pic et spectateurs uniques, impressions et taux de clic) sur 7 j, 30 j, 90 j, cette année ou tout, comparée à la période précédente ; graphique au choix ; onglet « Par live » avec chaque chiffre comparé à ta moyenne.</span></li>
         <li><span class="v">v64</span><span>Whatnot : bouton « Importer depuis Whatnot » qui récupère tes lives terminés avec l&#x27;API vendeur (ventes, frais réels, durée, pic de spectateurs, commandes, acheteurs, giveaways). Les giveaways sont déduits du bénéfice.</span></li>
         <li><span class="v">v63</span><span>Whatnot : 3ᵉ catégorie à l&#x27;ouverture et en haut de page, pour les stats de tes lives (ventes, net après frais, bénéfice, panier moyen, ventes par heure, spectateurs, abonnés), avec graphique des ventes par live et filtre Tout / Cette année / Ce mois-ci.</span></li>
         <li><span class="v">v62</span><span>Balance : à l&#x27;ouverture, choix entre le Stock et la Balance (pesée de boosters, seuil lourd/léger calculé par série, langue et display). Bascule Stock / Balance en haut de page ; les pesées sont sauvegardées et synchronisées avec le reste.</span></li>
@@ -1932,7 +1975,7 @@ td.zero{color:var(--muted)}
   let balRz=null; window.addEventListener('resize', ()=>{ if(S.view!=='balance') return; clearTimeout(balRz); balRz=setTimeout(renderBal, 150); });
 
   // ---- Whatnot : stats des lives (lignes « whatnot » rangées avec le reste des données)
-  S.wnPer='all'; S.wnEdit=null;
+  S.wnEdit=null;
   const WN_FEE={com:0.08, pay:0.029, fix:0.30};
   const wnR2 = n => Math.round(n*100)/100;
   const wnNum = s => { const t=String(s==null?'':s).trim(); if(!t) return null; const parts=t.replace(/€/g,'').split('+').map(x=>x.trim()).filter(Boolean); if(!parts.length) return null;
@@ -1951,7 +1994,6 @@ td.zero{color:var(--muted)}
   const wnNet = l => wnR2(l.ca - wnFees(l));
   const wnProfit = l => typeof l.cout==='number' ? wnR2(wnNet(l) - l.cout - (l.depenses||0) - (l.giveaways||0)) : null;
   const wnEur0 = v => Math.round(v).toLocaleString('fr-FR')+' €';
-  function wnInPer(l){ if(S.wnPer==='all') return true; const k=mkey(l.date); if(k===null) return false; return S.wnPer==='month' ? k===NOWK : Math.floor(k/12)===NOW.getFullYear(); }
   function wnSay(t, err){ const el=$('wn-say'); el.textContent=t||''; el.classList.toggle('err', !!err); }
   function wnFeeHint(){ const ca=wnNum($('wn-ca').value), nb=wnInt($('wn-nb').value);
     if(ca && !isNaN(ca)){ const est=wnEstFees({ca, nb: isNaN(nb)?0:(nb||0)}); $('wn-frais').placeholder='auto ≈ '+eur(est).replace(/\s/g,' ');
@@ -1979,38 +2021,78 @@ td.zero{color:var(--muted)}
     try{ await S.col.doc(id).set(d); }catch(err){ wnSay(errText(err), true); return; }
     wnReset(); wnSay(prev ? 'Live modifié.' : 'Live ajouté.');
   });
-  $('wn-per').addEventListener('click', e=>{ const b=e.target.closest('button[data-per]'); if(!b) return; S.wnPer=b.dataset.per; renderWn(); });
+  $('wn-per').addEventListener('click', e=>{ const b=e.target.closest('button[data-per]'); if(!b) return; S.wnPer=b.dataset.per; wnSave(); renderWn(); });
   $('wn-list').addEventListener('click', async e=>{
     const ed=e.target.closest('[data-wn-edit]'); if(ed){ const l=S.raw.find(x=>x._id===ed.dataset.wnEdit); if(l) wnFill(l); return; }
     const del=e.target.closest('[data-wn-del]'); if(!del) return;
     if(del.dataset.armed!=='1'){ del.dataset.armed='1'; del.textContent='Confirmer ?'; setTimeout(()=>{ if(del.isConnected){ del.dataset.armed=''; del.textContent='Suppr.'; } }, 3500); return; }
     const id=del.dataset.wnDel; try{ await S.col.doc(id).delete(); if(S.wnEdit===id) wnReset(); wnSay('Live supprimé.'); }catch(err){ wnSay(errText(err), true); }
   });
-  // Graphique : ventes par live (une série, couleur d'accent ; infobulle au survol ou au clavier)
+  // ---- Statistiques (comme « Seller Analytics » de Whatnot) : vue d'ensemble avec comparaison à la période précédente, et détail par live
+  const WN_PER_LBL={'7':'7 jours','30':'30 jours','90':'90 jours','year':'cette année','all':'tout'};
+  function wnIso(d){ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+  function wnRange(per, prev){
+    if(per==='all') return null;
+    const t=todayISO(), d0=new Date(t+'T12:00:00');
+    if(per==='year'){ const y=d0.getFullYear(); return prev ? [`${y-1}-01-01`, `${y-1}-${t.slice(5)}`] : [`${y}-01-01`, t]; }
+    const n=+per, back=k=>{ const z=new Date(d0); z.setDate(z.getDate()-k); return wnIso(z); };
+    return prev ? [back(2*n-1), back(n)] : [back(n-1), t];
+  }
+  function wnInPer(l, prev){ const r=wnRange(S.wnPer, prev); return !r || (!!l.date && l.date>=r[0] && l.date<=r[1]); }
+  const wnPct = v => v==null ? '—' : (v<=1 ? v*100 : v).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %';
+  const wnInt0 = v => v==null ? '—' : Math.round(v).toLocaleString('fr-FR');
+  function wnAgg(L){
+    const has=k=>L.filter(l=>typeof l[k]==='number'), tot=(arr,f)=>arr.reduce((s,l)=>s+(typeof f==='function'?f(l):(l[f]||0)),0), sumN=k=>{ const x=has(k); return x.length?tot(x,k):null; };
+    const a={n:L.length, ca:tot(L,'ca'), fees:tot(L,wnFees), feesEst:L.some(l=>typeof l.frais!=='number')};
+    a.net=a.ca-a.fees;
+    const nbL=has('nb'); a.nb=nbL.length?tot(nbL,'nb'):null; a.aov=a.nb?tot(nbL,'ca')/a.nb:null;
+    const dL=L.filter(l=>l.duree>0); a.min=dL.length?tot(dL,'duree'):null; a.perH=a.min?tot(dL,'ca')/(a.min/60):null;
+    const wc=has('cout'); a.profit=wc.length?tot(wc,wnProfit):null; a.profitN=wc.length;
+    a.buyers=sumN('acheteurs'); a.newB=sumN('nouveauxAcheteurs'); a.retB=sumN('acheteursRecurrents');
+    a.gwN=sumN('commandesGiveaway'); a.gw=sumN('giveaways'); a.win=sumN('gagnants');
+    a.shares=sumN('partages'); a.follows=sumN('abonnes');
+    const vL=has('vues'); a.peak=vL.length?Math.max(...vL.map(l=>l.vues)):null; a.peakAvg=vL.length?tot(vL,'vues')/vL.length:null;
+    a.uniq=sumN('vuesUniques'); a.views=sumN('vuesTotales'); a.impr=sumN('impressions');
+    const cL=L.filter(l=>typeof l.ctr==='number' && l.impressions>0); a.ctr=cL.length ? tot(cL,l=>l.ctr*l.impressions)/tot(cL,'impressions') : null;
+    const cv=L.filter(l=>typeof l.acheteurs==='number' && l.vuesUniques>0); a.conv=cv.length ? tot(cv,'acheteurs')/tot(cv,'vuesUniques') : null;
+    const rL=has('noteMoyenne'); a.rating=rL.length?tot(rL,'noteMoyenne')/rL.length:null;
+    return a;
+  }
+  function wnDelta(cur, prev){ if(cur==null || prev==null || !prev) return ''; const p=(cur-prev)/Math.abs(prev); if(!isFinite(p)) return '';
+    const r=Math.round(Math.abs(p)*100), vs = S.wnPer==='year' ? 'vs l’an dernier' : `vs les ${S.wnPer} j d’avant`; return { t:`${p>=0?'▲':'▼'} ${r} % ${vs}`, c: r===0 ? '' : (p>0?'pos':'neg') }; }
+  const WN_METRICS={
+    ca:{t:'Ventes par live', get:l=>l.ca, fmt:v=>eur(v), ax:v=>wnEur0(v)},
+    net:{t:'Gains par live (après frais)', get:l=>wnNet(l), fmt:v=>eur(v), ax:v=>wnEur0(v)},
+    nb:{t:'Commandes par live', get:l=>typeof l.nb==='number'?l.nb:null, fmt:v=>wnInt0(v), ax:v=>wnInt0(v)},
+    acheteurs:{t:'Acheteurs par live', get:l=>typeof l.acheteurs==='number'?l.acheteurs:null, fmt:v=>wnInt0(v), ax:v=>wnInt0(v)},
+    duree:{t:'Temps de diffusion par live', get:l=>l.duree>0?l.duree:null, fmt:v=>wnFmtDur(Math.round(v)), ax:v=>v?wnFmtDur(Math.round(v)):'0', step:m=>[15,30,60,120,240].find(x=>m/3<=x)||480},
+    vues:{t:'Pic de spectateurs par live', get:l=>typeof l.vues==='number'?l.vues:null, fmt:v=>wnInt0(v), ax:v=>wnInt0(v)},
+  };
+  // Graphique : une série, couleur d'accent ; infobulle au survol ou au clavier
   let wnChartData=[];
   function wnNice(x){ const p=Math.pow(10, Math.floor(Math.log10(x))), f=x/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
-  function wnChart(list){
+  function wnChart(list, M){
     wnChartData=list;
-    const box=$('wn-chart'), W=Math.max(300, Math.min(1100, box.clientWidth||700)), H=210, L=52, R=6, T=24, B=30;
-    const max=Math.max(...list.map(l=>l.ca), 1), step=wnNice(max/3), top=Math.max(step, Math.ceil(max/step)*step);
+    const box=$('wn-chart'), W=Math.max(300, Math.min(1100, box.clientWidth||700)), H=210, L=56, R=6, T=24, B=30;
+    const vals=list.map(M.get), max=Math.max(...vals, 1), step=M.step?M.step(max):wnNice(max/3), top=Math.max(step, Math.ceil(max/step)*step);
     const y=v=>T+(H-T-B)*(1-v/top), y0=y(0), n=list.length, slot=(W-L-R)/n, bw=Math.max(6, Math.min(48, slot*0.62));
     let g='';
-    for(let v=0; v<=top+1e-9; v+=step){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)" ${v?'stroke-dasharray="2 4"':''}/><text x="${L-8}" y="${(y(v)+4).toFixed(1)}" font-size="11" text-anchor="end" style="fill:var(--muted)">${wnEur0(v)}</text>`; }
-    const iMax=list.reduce((b,l,i)=>l.ca>list[b].ca?i:b,0), every = slot<34 ? Math.ceil(34/slot) : 1;
+    for(let v=0; v<=top+1e-9; v+=step){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)" ${v?'stroke-dasharray="2 4"':''}/><text x="${L-8}" y="${(y(v)+4).toFixed(1)}" font-size="11" text-anchor="end" style="fill:var(--muted)">${M.ax(v)}</text>`; }
+    const iMax=vals.reduce((b,v,i)=>v>vals[b]?i:b,0), every = slot<34 ? Math.ceil(34/slot) : 1;
     let bars='', labs='', hits='';
-    list.forEach((l,i)=>{ const x=L+slot*i+(slot-bw)/2, yt=y(l.ca), h=y0-yt, r=Math.min(4, h, bw/2);
+    list.forEach((l,i)=>{ const v=vals[i], x=L+slot*i+(slot-bw)/2, yt=y(v), h=y0-yt, r=Math.min(4, h, bw/2);
       bars += h>0.5 ? `<path class="bar" data-b="${i}" d="M${x.toFixed(1)},${y0.toFixed(1)}V${(yt+r).toFixed(1)}Q${x.toFixed(1)},${yt.toFixed(1)} ${(x+r).toFixed(1)},${yt.toFixed(1)}H${(x+bw-r).toFixed(1)}Q${(x+bw).toFixed(1)},${yt.toFixed(1)} ${(x+bw).toFixed(1)},${(yt+r).toFixed(1)}V${y0.toFixed(1)}Z" style="fill:var(--accent)"/>` : '';
-      if(i===iMax || (i===n-1 && n>1)) labs+=`<text x="${(x+bw/2).toFixed(1)}" y="${(yt-6).toFixed(1)}" font-size="11" font-weight="600" text-anchor="middle" style="fill:var(--fg)">${wnEur0(l.ca)}</text>`;
+      if(i===iMax || (i===n-1 && n>1)) labs+=`<text x="${(x+bw/2).toFixed(1)}" y="${(yt-6).toFixed(1)}" font-size="11" font-weight="600" text-anchor="middle" style="fill:var(--fg)">${M.ax(v)}</text>`;
       if((n-1-i)%every===0){ const d=/^(\d{4})-(\d{2})-(\d{2})/.exec(l.date||''); labs+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-10}" font-size="11" text-anchor="middle" style="fill:var(--muted)">${d?`${+d[3]}/${+d[2]}`:''}</text>`; }
-      hits+=`<rect data-i="${i}" x="${(L+slot*i).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${(H-T-B+8).toFixed(1)}" style="fill:transparent" tabindex="0" role="img" aria-label="${balEsc(fdate(l.date)+(l.titre?' · '+l.titre:'')+' : '+eur(l.ca)+' de ventes')}"/>`; });
-    return `<svg viewBox="0 0 ${W} ${H}" aria-label="Ventes par live">${g}${bars}${labs}${hits}</svg><div class="wn-tip" id="wn-tip" hidden></div>`;
+      hits+=`<rect data-i="${i}" x="${(L+slot*i).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${(H-T-B+8).toFixed(1)}" style="fill:transparent" tabindex="0" role="img" aria-label="${balEsc(fdate(l.date)+(l.titre?' · '+l.titre:'')+' : '+M.fmt(v))}"/>`; });
+    return `<svg viewBox="0 0 ${W} ${H}" aria-label="${balEsc(M.t)}">${g}${bars}${labs}${hits}</svg><div class="wn-tip" id="wn-tip" hidden></div>`;
   }
   function wnTip(i){ const box=$('wn-chart'), tip=$('wn-tip'); if(!tip) return;
     box.classList.toggle('hov', i!=null); box.querySelectorAll('.bar').forEach(b=>b.classList.toggle('on', b.dataset.b===String(i)));
     if(i==null){ tip.hidden=true; return; }
     const l=wnChartData[i]; if(!l){ tip.hidden=true; return; } const p=wnProfit(l);
-    tip.innerHTML=`<b>${balEsc(fdate(l.date))}${l.titre?' · '+balEsc(l.titre):''}</b><div><span>Ventes</span><i>${eur(l.ca)}</i></div><div><span>Net${typeof l.frais==='number'?'':' ≈'}</span><i>${eur(wnNet(l))}</i></div>`+
-      (p!==null?`<div><span>Bénéfice</span><i>${sgn(p)}</i></div>`:'')+(typeof l.nb==='number'?`<div><span>Articles</span><i>${l.nb}</i></div>`:'')+(l.duree?`<div><span>Durée</span><i>${wnFmtDur(l.duree)}</i></div>`:'');
+    tip.innerHTML=`<b>${balEsc(fdate(l.date))}${l.titre?' · '+balEsc(l.titre):''}</b><div><span>Ventes</span><i>${eur(l.ca)}</i></div><div><span>Gains${typeof l.frais==='number'?'':' ≈'}</span><i>${eur(wnNet(l))}</i></div>`+
+      (p!==null?`<div><span>Bénéfice</span><i>${sgn(p)}</i></div>`:'')+(typeof l.nb==='number'?`<div><span>Commandes</span><i>${l.nb}</i></div>`:'')+(typeof l.acheteurs==='number'?`<div><span>Acheteurs</span><i>${l.acheteurs}</i></div>`:'')+(l.duree?`<div><span>Durée</span><i>${wnFmtDur(l.duree)}</i></div>`:'')+(typeof l.vues==='number'?`<div><span>Pic</span><i>${l.vues}</i></div>`:'');
     tip.hidden=false;
     const r=box.querySelector(`rect[data-i="${i}"]`), bb=box.getBoundingClientRect(), rb=r.getBoundingClientRect();
     let left=rb.left-bb.left+rb.width/2-tip.offsetWidth/2; left=Math.max(0, Math.min(bb.width-tip.offsetWidth, left));
@@ -2019,41 +2101,94 @@ td.zero{color:var(--muted)}
   $('wn-chart').addEventListener('pointerleave', ()=>wnTip(null));
   $('wn-chart').addEventListener('focusin', e=>{ const r=e.target.closest('rect[data-i]'); if(r) wnTip(+r.dataset.i); });
   $('wn-chart').addEventListener('focusout', ()=>wnTip(null));
+  function wnSave(){ try{ localStorage.setItem('wn-view', JSON.stringify({per:S.wnPer, sub:S.wnSub, metric:S.wnMetric})); }catch(e){} }
+  { let v={}; try{ v=JSON.parse(localStorage.getItem('wn-view')||'{}')||{}; }catch(e){}
+    S.wnPer = WN_PER_LBL[v.per] ? v.per : 'all'; S.wnSub = v.sub==='live' ? 'live' : 'over'; S.wnMetric = WN_METRICS[v.metric] ? v.metric : 'ca'; S.wnPick=null; }
+  document.querySelectorAll('.wn-sub button').forEach(b=>b.addEventListener('click', ()=>{ S.wnSub=b.dataset.wsub; wnSave(); renderWn(); }));
+  $('wn-metric').addEventListener('change', ()=>{ S.wnMetric=$('wn-metric').value; wnSave(); renderWn(); });
+  $('wn-pick').addEventListener('change', ()=>{ S.wnPick=$('wn-pick').value; renderWn(); });
+  function wnTile(l, v, s, extra){ extra=extra||{}; const d=extra.d;
+    return `<div class="stat"><div class="lbl">${l}</div><div class="v${extra.c?' '+extra.c:''}">${v}</div>${s?`<div class="s">${s}</div>`:''}${d?`<div class="d ${d.c}">${d.t}</div>`:''}</div>`; }
+  function wnKpis(L, P){
+    const a=wnAgg(L), b=P?wnAgg(P):null, D=k=>b?wnDelta(a[k], b[k]):'', pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+    const sales=[
+      wnTile('Ventes', eur(a.ca), a.nb!=null?pl(a.nb,'commande'):'', {d:D('ca')}),
+      wnTile('Gains', (a.feesEst?'≈ ':'')+eur(a.net), `après ${a.feesEst?'≈ ':''}${eur(a.fees)} de frais`, {d:D('net')}),
+      a.profit!=null ? wnTile('Bénéfice', sgn(a.profit), a.profitN===a.n?'après coût d’achat':`sur ${pl(a.profitN,'live')} avec coût`, {c:a.profit>=0?'pos':'neg'}) : '',
+      a.aov!=null ? wnTile('Panier moyen', eur(a.aov), 'ventes ÷ commandes', {d:D('aov')}) : '',
+      a.gwN!=null || a.gw!=null ? wnTile('Giveaways', a.gwN!=null?pl(a.gwN,'giveaway'):'—', a.gw!=null?`${eur(a.gw)} de frais d’envoi`:'', {}) : '',
+    ];
+    const buyers=[
+      a.buyers!=null ? wnTile('Acheteurs', wnInt0(a.buyers), (a.newB!=null||a.retB!=null)?`${a.newB!=null?wnInt0(a.newB)+' nouveaux':''}${a.newB!=null&&a.retB!=null?' · ':''}${a.retB!=null?wnInt0(a.retB)+' fidèles':''}`:'', {d:D('buyers')}) : '',
+      a.conv!=null ? wnTile('Conversion', wnPct(a.conv), 'acheteurs ÷ spectateurs uniques', {d:D('conv')}) : '',
+      a.follows!=null ? wnTile('Abonnés gagnés', '+'+wnInt0(a.follows), 'notés à la main', {d:D('follows')}) : '',
+      a.shares!=null ? wnTile('Partages', wnInt0(a.shares), 'shows partagés par tes acheteurs', {}) : '',
+      a.win!=null ? wnTile('Gagnants de giveaways', wnInt0(a.win), '', {}) : '',
+      a.rating!=null ? wnTile('Note moyenne', a.rating.toLocaleString('fr-FR',{maximumFractionDigits:2})+' / 5', '', {}) : '',
+    ];
+    const live=[
+      wnTile('Lives', String(a.n), a.min!=null?`${wnFmtDur(a.min)} de diffusion`:'durée non renseignée', {d:D('n')}),
+      a.perH!=null ? wnTile('Ventes par heure', eur(a.perH), 'sur les lives chronométrés', {d:D('perH')}) : '',
+      a.peak!=null ? wnTile('Pic de spectateurs', wnInt0(a.peak), `record de la période · moyenne ${wnInt0(a.peakAvg)}`, {}) : '',
+      a.uniq!=null ? wnTile('Spectateurs uniques', wnInt0(a.uniq), a.views!=null?`${wnInt0(a.views)} vues au total`:'', {d:D('uniq')}) : '',
+      a.impr!=null ? wnTile('Impressions', wnInt0(a.impr), a.ctr!=null?`taux de clic ${wnPct(a.ctr)}`:'', {d:D('impr')}) : '',
+    ];
+    const grp=(t,arr)=>{ const x=arr.filter(Boolean); return x.length?`<section class="wn-grp"><h4>${t}</h4><div class="stats">${x.join('')}</div></section>`:''; };
+    return grp('Ventes', sales)+grp('Acheteurs', buyers)+grp('Diffusion', live);
+  }
+  function wnDetail(l, L){
+    if(!l) return '<p class="bal-empty">Aucun live sur cette période.</p>';
+    const avg=f=>{ const v=L.map(f).filter(x=>x!=null && isFinite(x)); return v.length>1 ? v.reduce((s,x)=>s+x,0)/v.length : null; };
+    const num=k=>x=>typeof x[k]==='number'?x[k]:null;
+    const rows=[
+      ['Ventes', x=>x.ca, eur], ['Gains', x=>wnNet(x), v=>(typeof l.frais==='number'?'':'≈ ')+eur(v)], ['Frais', x=>wnFees(x), eur, true],
+      ['Bénéfice', x=>wnProfit(x), sgn], ['Commandes', num('nb'), wnInt0], ['Panier moyen', x=>typeof x.nb==='number'&&x.nb?x.ca/x.nb:null, eur],
+      ['Acheteurs', num('acheteurs'), wnInt0], ['Nouveaux acheteurs', num('nouveauxAcheteurs'), wnInt0], ['Acheteurs fidèles', num('acheteursRecurrents'), wnInt0],
+      ['Giveaways', num('commandesGiveaway'), wnInt0], ['Frais d’envoi giveaways', num('giveaways'), eur, true], ['Gagnants de giveaways', num('gagnants'), wnInt0],
+      ['Temps de diffusion', x=>x.duree>0?x.duree:null, v=>wnFmtDur(Math.round(v))], ['Ventes par heure', x=>x.duree>0?x.ca/(x.duree/60):null, eur],
+      ['Pic de spectateurs', num('vues'), wnInt0], ['Spectateurs uniques', num('vuesUniques'), wnInt0], ['Vues totales', num('vuesTotales'), wnInt0],
+      ['Conversion', x=>typeof x.acheteurs==='number'&&x.vuesUniques>0?x.acheteurs/x.vuesUniques:null, wnPct],
+      ['Impressions', num('impressions'), wnInt0], ['Taux de clic', num('ctr'), wnPct], ['Partages', num('partages'), wnInt0],
+      ['Abonnés gagnés', num('abonnes'), v=>'+'+wnInt0(v)], ['Note moyenne', num('noteMoyenne'), v=>v.toLocaleString('fr-FR',{maximumFractionDigits:2})+' / 5'],
+    ];
+    const cells=rows.map(([t,f,fmt,lowGood])=>{ const v=f(l); if(v==null || !isFinite(v)) return '';
+      const m=avg(f); let cmp='';
+      if(m){ const p=(v-m)/Math.abs(m), r=Math.round(Math.abs(p)*100); cmp = r===0 ? '<small>dans ta moyenne</small>' : `<small class="${(p>0)!==!!lowGood?'pos':'neg'}">${p>0?'▲':'▼'} ${r} % vs ta moyenne</small>`; }
+      return `<div><dt>${t}</dt><dd>${fmt(v)}</dd>${cmp}</div>`; }).join('');
+    return `<div class="wn-det-h"><b>${balEsc(l.titre||'Live Whatnot')}</b><span class="hint">${fdate(l.date)}${l.showId?' · importé de Whatnot':''}</span></div><dl class="wn-det">${cells}</dl>
+      <div class="actions" style="margin-top:12px"><button class="btn" type="button" data-wn-edit="${balEsc(l._id)}">Modifier ce live</button></div>`;
+  }
+  $('wn-detail').addEventListener('click', e=>{ const b=e.target.closest('[data-wn-edit]'); if(!b) return; const l=S.raw.find(x=>x._id===b.dataset.wnEdit); if(l) wnFill(l); });
   function renderWn(){
     if(!$('wn')) return;
     document.querySelectorAll('#wn-per button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.per===S.wnPer)));
-    const all=lives(), L=all.filter(wnInPer).sort((a,b)=>(a.date||'').localeCompare(b.date||'') || (a.t||0)-(b.t||0));
-    const sum=(arr,f)=>arr.reduce((s,x)=>s+(f(x)||0),0), pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
-    const ca=sum(L,l=>l.ca), nbL=L.filter(l=>typeof l.nb==='number'), nb=sum(nbL,l=>l.nb);
-    const fees=sum(L,wnFees), est=L.some(l=>typeof l.frais!=='number'), net=ca-fees;
-    const wc=L.filter(l=>typeof l.cout==='number'), profit=sum(wc,wnProfit);
-    const dL=L.filter(l=>l.duree>0), mins=sum(dL,l=>l.duree), vL=L.filter(l=>typeof l.vues==='number'), aL=L.filter(l=>typeof l.abonnes==='number'), ab=sum(aL,l=>l.abonnes);
-    const tiles = [
-      ['Lives', String(L.length), mins ? `${wnFmtDur(mins)} de live` : 'durée non renseignée'],
-      ['Ventes', eur(ca), nbL.length ? `${pl(nb,'article')} vendu${nb>1?'s':''}` : 'articles non renseignés'],
-      ['Net après frais', (est?'≈ ':'')+eur(net), `${est?'≈ ':''}${eur(fees)} de frais`],
-      ['Bénéfice', wc.length ? sgn(profit) : '—', wc.length ? (wc.length===L.length ? 'après coût d’achat et dépenses' : `sur ${pl(wc.length,'live')} avec coût`) : 'ajoute le coût d’achat', wc.length ? (profit>=0?'pos':'neg') : ''],
-      ['Panier moyen', nb ? eur(sum(nbL,l=>l.ca)/nb) : '—', 'ventes ÷ articles'],
-      ['Ventes par heure', mins ? eur(sum(dL,l=>l.ca)/(mins/60)) : '—', 'sur les lives chronométrés'],
-      ['Spectateurs', vL.length ? String(Math.round(sum(vL,l=>l.vues)/vL.length)) : '—', vL.length ? `pic moyen · record ${Math.max(...vL.map(l=>l.vues))}` : 'pic non renseigné'],
-      ['Abonnés gagnés', aL.length ? '+'+ab : '—', aL.length ? `${String(Math.round(ab/aL.length*10)/10).replace('.',',')} par live` : 'non renseigné'],
-    ];
-    const bL=L.filter(l=>typeof l.acheteurs==='number'), gv=sum(L,l=>l.giveaways);
-    if(bL.length){ const nbB=sum(bL,l=>l.acheteurs), nw=sum(bL.filter(l=>typeof l.nouveauxAcheteurs==='number'),l=>l.nouveauxAcheteurs); tiles.push(['Acheteurs', String(nbB), nw?`dont ${nw} nouveau${nw>1?'x':''}`:'sur les lives importés']); }
-    if(gv) tiles.push(['Giveaways', eur(gv), 'déduits du bénéfice']);
-    $('wn-stats').innerHTML = L.length ? tiles.map(([l,v,s,c])=>`<div class="stat"><div class="lbl">${l}</div><div class="v${c?' '+c:''}">${v}</div><div class="s">${s}</div></div>`).join('') : '';
-    $('wn-stats').hidden = !L.length;
-    const shown=L.slice(-12);
+    document.querySelectorAll('.wn-sub button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.wsub===S.wnSub)));
+    $('wn-over').hidden = S.wnSub!=='over'; $('wn-live').hidden = S.wnSub!=='live';
+    const byDate=(a,b)=>(a.date||'').localeCompare(b.date||'') || (a.t||0)-(b.t||0);
+    const all=lives(), L=all.filter(l=>wnInPer(l,false)).sort(byDate), P=S.wnPer==='all' ? null : all.filter(l=>wnInPer(l,true));
+    const pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+    // Vue d'ensemble
+    $('wn-kpis').innerHTML = L.length ? wnKpis(L, P && P.length ? P : null) : '';
+    const M=WN_METRICS[S.wnMetric]; $('wn-metric').value=S.wnMetric; $('wn-ch-t').textContent=M.t;
+    const pts=L.filter(l=>M.get(l)!=null), shown=pts.slice(-12);
     $('wn-chart-box').hidden = !L.length;
-    if(L.length){ $('wn-chart').innerHTML=wnChart(shown); $('wn-cap').textContent = L.length>12 ? `Les 12 derniers lives de la période (sur ${L.length}).` : 'Survole ou touche une barre pour le détail.'; }
+    if(L.length){ $('wn-chart').innerHTML = shown.length ? wnChart(shown, M) : '<p class="bal-empty">Pas encore de chiffre pour cet indicateur sur cette période.</p>';
+      $('wn-cap').textContent = pts.length>12 ? `Les 12 derniers lives de la période (sur ${pts.length}).` : (P && P.length ? 'Survole ou touche une barre pour le détail. Les flèches des chiffres comparent à la période juste avant, de même durée.' : 'Survole ou touche une barre pour le détail.'); }
+    // Par live
+    const opts=[...L].reverse();
+    if(!opts.some(l=>l._id===S.wnPick)) S.wnPick = opts.length ? opts[0]._id : null;
+    $('wn-pick').innerHTML = opts.map(l=>`<option value="${balEsc(l._id)}"${l._id===S.wnPick?' selected':''}>${balEsc(fdate(l.date)+' · '+(l.titre||'Live Whatnot'))}</option>`).join('');
+    $('wn-pick').disabled = !opts.length;
+    $('wn-detail').innerHTML = wnDetail(opts.find(l=>l._id===S.wnPick), L);
+    // Liste
     const rows=[...L].reverse();
     $('wn-count').textContent = L.length ? `· ${L.length}` : '';
     $('wn-list').innerHTML = rows.length ? `<ul class="items">${rows.map(l=>{ const p=wnProfit(l);
-        const meta=[l.duree?wnFmtDur(l.duree):'', typeof l.vues==='number'?pl(l.vues,'spectateur'):'', typeof l.abonnes==='number'?`+${pl(l.abonnes,'abonné')}`:'', typeof l.nb==='number'?pl(l.nb,'article'):'', typeof l.acheteurs==='number'?pl(l.acheteurs,'acheteur'):'', l.giveaways?`giveaways ${eur(l.giveaways)}`:'', l.showId?'importé de Whatnot':''].filter(Boolean);
+        const meta=[l.duree?wnFmtDur(l.duree):'', typeof l.vues==='number'?`pic ${pl(l.vues,'spectateur')}`:'', typeof l.abonnes==='number'?`+${pl(l.abonnes,'abonné')}`:'', typeof l.nb==='number'?pl(l.nb,'commande'):'', typeof l.acheteurs==='number'?pl(l.acheteurs,'acheteur'):'', l.giveaways?`giveaways ${eur(l.giveaways)}`:'', l.showId?'importé de Whatnot':''].filter(Boolean);
         return `<li class="item"><span class="name">${balEsc(l.titre||'Live Whatnot')}</span><span class="meta"><span>${fdate(l.date)}</span>${meta.map(m=>`<span>· ${m}</span>`).join('')}${l.note?`<span>· ${balEsc(l.note)}</span>`:''}</span>
-          <span class="amt">${eur(l.ca)}<small>net ${typeof l.frais==='number'?'':'≈ '}${eur(wnNet(l))}</small>${p!==null?`<small class="${p>=0?'pos':'neg'}">bénéf. ${sgn(p)}</small>`:''}</span>
+          <span class="amt">${eur(l.ca)}<small>gains ${typeof l.frais==='number'?'':'≈ '}${eur(wnNet(l))}</small>${p!==null?`<small class="${p>=0?'pos':'neg'}">bénéf. ${sgn(p)}</small>`:''}</span>
           <span class="ops"><button class="ico" type="button" data-wn-edit="${balEsc(l._id)}">Modifier</button><button class="ico danger" type="button" data-wn-del="${balEsc(l._id)}">Suppr.</button></span></li>`; }).join('')}</ul>`
-      : (all.length ? '<div class="empty">Aucun live sur cette période.</div>' : '<div class="empty"><strong>Aucun live pour l’instant</strong>Note ton premier live avec le formulaire.</div>');
+      : (all.length ? '<div class="empty">Aucun live sur cette période.</div>' : '<div class="empty"><strong>Aucun live pour l’instant</strong>Importe-les depuis Whatnot ou note ton premier live avec le formulaire.</div>');
   }
   let wnRz=null; window.addEventListener('resize', ()=>{ if(S.view!=='whatnot') return; clearTimeout(wnRz); wnRz=setTimeout(renderWn, 150); });
   wnReset();
@@ -2989,6 +3124,14 @@ td.zero{color:var(--muted)}
         if(x.newBuyers!=null) base.nouveauxAcheteurs=x.newBuyers;
         if(x.giveaway!=null) base.giveaways=x.giveaway;
         if(x.views!=null) base.vuesTotales=x.views;
+        if(x.uniques!=null) base.vuesUniques=x.uniques;
+        if(x.returningBuyers!=null) base.acheteursRecurrents=x.returningBuyers;
+        if(x.giveawayOrders!=null) base.commandesGiveaway=x.giveawayOrders;
+        if(x.winners!=null) base.gagnants=x.winners;
+        if(x.shares!=null) base.partages=x.shares;
+        if(x.impressions!=null) base.impressions=x.impressions;
+        if(x.ctr!=null) base.ctr=x.ctr;
+        if(x.rating!=null) base.noteMoyenne=x.rating;
         if(x.currency) base.devise=x.currency;
         if(!base.t) base.t=Date.now()+(k++)/100;
         if(x.currency && x.currency!=='EUR') cur.add(x.currency);
@@ -3004,8 +3147,7 @@ td.zero{color:var(--muted)}
       if(wait) parts.push(`${wait} pas encore calculé${wait>1?'s':''} par Whatnot (réessaie plus tard)`);
       if(!got.length){ wnImpSay('Aucun live terminé trouvé sur ton compte Whatnot.'); wnImpDiag({statuts_essayes:j&&j.tried}); }
       else wnImpSay((parts.join(', ')||'Rien de nouveau')+'.'+(cur.size?` Attention : montants en ${[...cur].join(', ')}, pas en euros.`:''));
-      if(!$('wn-per').querySelector('[data-per="all"][aria-pressed="true"]') && (add||upd)){ S.wnPer='all'; }
-      renderWn();
+            renderWn();
     }catch(e){
       const m = e && e.msg ? e.msg : errText(e);
       wnImpSay(m || 'L’import n’a pas marché.', true);
