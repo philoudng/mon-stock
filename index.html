@@ -935,8 +935,6 @@ td.zero{color:var(--muted)}
         <label>Statut<select id="vt-st"><option value="enligne">En ligne</option><option value="reserve">Réservé</option><option value="vendu">Vendu</option></select></label>
         <label id="vt-pv-w" hidden>Prix de vente (€)<input id="vt-pv" inputmode="decimal" autocomplete="off" placeholder="prix accepté"></label>
         <label id="vt-dv-w" hidden>Vendu le<input id="vt-dv" type="date"></label>
-        <label>Vues<input id="vt-vues" inputmode="numeric" autocomplete="off" placeholder="facultatif"></label>
-        <label>Favoris<input id="vt-fav" inputmode="numeric" autocomplete="off" placeholder="facultatif"></label>
         <label class="wn-full">Note<input id="vt-note" maxlength="140" autocomplete="off" placeholder="facultatif"></label>
       </div>
       <div class="actions"><button class="btn primary" type="submit" id="vt-submit">Ajouter l’annonce</button><button class="btn" type="button" id="vt-cancel" hidden>Annuler</button></div>
@@ -1029,8 +1027,9 @@ td.zero{color:var(--muted)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 68 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 69 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v69</span><span>Vinted : vues et favoris retirés (Vinted ne permet pas de les récupérer automatiquement).</span></li>
         <li><span class="v">v68</span><span>Vinted : champ « Grade » (A+, A, B, C) à côté de l&#x27;état, affiché dans la liste, et classement « Par grade » dans « Ce qui se vend le mieux ».</span></li>
         <li><span class="v">v67</span><span>Vinted recentré sur les vêtements : catégories de vêtements, marque (proposée pendant la saisie), taille et état, et un bloc « Ce qui se vend le mieux » par marque et par catégorie (ventes, nombre, délai de vente).</span></li>
         <li><span class="v">v66</span><span>Vinted : 4ᵉ catégorie à l&#x27;ouverture et en haut de page. Tes annonces (en ligne, réservées, vendues) avec un bouton « Vendu », et les stats : ventes, bénéfice et marge, panier moyen, remise moyenne, boosts, annonces en ligne, taux et délai de vente, vues et favoris, graphique par mois.</span></li>
@@ -2298,7 +2297,7 @@ td.zero{color:var(--muted)}
   function vtReset(){ S.vtEdit=null; $('vt-f').reset(); $('vt-date').value=todayISO(); $('vt-f-t').textContent='Ajouter une annonce'; $('vt-submit').textContent='Ajouter l’annonce'; $('vt-cancel').hidden=true; vtStatusUI(); }
   function vtFill(a, sell){ S.vtEdit=a._id; $('vt-titre').value=a.titre||''; vtCatOpt(a.cat); $('vt-cat').value=a.cat||'Autre'; $('vt-marque').value=a.marque||''; $('vt-taille').value=a.taille||''; $('vt-etat').value=a.etat||''; $('vt-grade').value=a.grade||''; $('vt-prix').value=wnNumIn(a.prix); $('vt-date').value=a.date||'';
     $('vt-cout').value=wnNumIn(a.cout); $('vt-frais').value=wnNumIn(a.frais); $('vt-st').value=sell?'vendu':(a.statut||'enligne');
-    $('vt-pv').value=wnNumIn(a.pv); $('vt-dv').value=a.dv||''; $('vt-vues').value=typeof a.vues==='number'?a.vues:''; $('vt-fav').value=typeof a.fav==='number'?a.fav:''; $('vt-note').value=a.note||'';
+    $('vt-pv').value=wnNumIn(a.pv); $('vt-dv').value=a.dv||''; $('vt-note').value=a.note||'';
     vtStatusUI(); $('vt-f-t').textContent= sell ? 'Marquer comme vendu' : 'Modifier l’annonce'; $('vt-submit').textContent='Enregistrer'; $('vt-cancel').hidden=false; vtSay('');
     $('vt-f').scrollIntoView({behavior:'smooth', block:'start'}); if(sell) setTimeout(()=>{ try{ $('vt-pv').focus({preventScroll:true}); $('vt-pv').select(); }catch(e){} }, 350); }
   // une ancienne annonce peut avoir une catégorie hors liste : on l'ajoute pour ne pas la perdre
@@ -2310,7 +2309,7 @@ td.zero{color:var(--muted)}
     const prix=wnNum($('vt-prix').value); if(prix===null || isNaN(prix)){ vtSay('Indique le prix affiché, par exemple 25.', true); $('vt-prix').focus(); return; }
     const date=$('vt-date').value; if(!date){ vtSay('Indique la date de mise en ligne.', true); $('vt-date').focus(); return; }
     const st=$('vt-st').value;
-    const f={cout:[wnNum($('vt-cout').value),'le coût d’achat','vt-cout'], frais:[wnNum($('vt-frais').value),'les boosts','vt-frais'], vues:[wnInt($('vt-vues').value),'les vues','vt-vues'], fav:[wnInt($('vt-fav').value),'les favoris','vt-fav']};
+    const f={cout:[wnNum($('vt-cout').value),'le coût d’achat','vt-cout'], frais:[wnNum($('vt-frais').value),'les boosts','vt-frais']};
     if(st==='vendu') f.pv=[wnNum($('vt-pv').value),'le prix de vente','vt-pv'];
     for(const k in f){ if(Number.isNaN(f[k][0])){ vtSay(`Je n’arrive pas à lire ${f[k][1]}.`, true); $(f[k][2]).focus(); return; } }
     if(st==='vendu' && f.pv[0]===null){ vtSay('Indique le prix de vente.', true); $('vt-pv').focus(); return; }
@@ -2388,7 +2387,6 @@ td.zero{color:var(--muted)}
     const vs = S.vtPer==='year' ? 'vs l’an dernier' : `vs les ${S.vtPer} j d’avant`;
     const D=(k)=>{ if(!p || a[k]==null || p[k]==null || !p[k]) return null; const q=(a[k]-p[k])/Math.abs(p[k]); if(!isFinite(q)) return null; const n=Math.round(Math.abs(q)*100); return {t:`${q>=0?'▲':'▼'} ${n} % ${vs}`, c: n===0?'':(q>0?'pos':'neg')}; };
     const on=all.filter(x=>x.statut!=='vendu'), onL=on.filter(x=>x.statut!=='reserve'), res=on.filter(x=>x.statut==='reserve');
-    const vL=all.filter(x=>typeof x.vues==='number'), fL=all.filter(x=>typeof x.fav==='number');
     const grp=(t,arr)=>{ const x=arr.filter(Boolean); return x.length?`<section class="wn-grp"><h4>${t}</h4><div class="stats">${x.join('')}</div></section>`:''; };
     $('vt-kpis').innerHTML = all.length ? grp('Ventes', [
         wnTile('Ventes', eur(a.ca), pl(a.n,'article')+' vendu'+(a.n>1?'s':''), {d:D('ca')}),
@@ -2402,7 +2400,6 @@ td.zero{color:var(--muted)}
         wnTile('Mises en ligne', String(a.listed), 'sur la période', {d:D('listed')}),
         a.rate!=null ? wnTile('Taux de vente', wnPct(a.rate), 'annonces de la période déjà vendues', {}) : '',
         a.delai!=null ? wnTile('Délai de vente', `${String(Math.round(a.delai*10)/10).replace('.',',')} j`, 'en moyenne, de la mise en ligne à la vente', {}) : '',
-        vL.length ? wnTile('Vues', wnInt0(vL.reduce((s,x)=>s+x.vues,0)/vL.length), 'en moyenne par annonce'+(fL.length?` · ${String(Math.round(fL.reduce((s,x)=>s+x.fav,0)/fL.length*10)/10).replace('.',',')} favoris`:''), {}) : '',
       ]) : '';
     // graphique par mois
     const sold=all.filter(x=>vtSold(x) && vtIn(x.dv, r));
@@ -2436,7 +2433,7 @@ td.zero{color:var(--muted)}
     $('vt-list').innerHTML = L.length ? `<ul class="items">${L.map(x=>{ const pr=vtProfit(x), sold=x.statut==='vendu';
         const st = sold ? '<span class="vt-st sold">Vendu</span>' : x.statut==='reserve' ? '<span class="vt-st res">Réservé</span>' : '<span class="vt-st on">En ligne</span>';
         const dd = sold ? `vendu le ${fdate(x.dv)}${vtDays(x.date,x.dv)!=null?` en ${pl(vtDays(x.date,x.dv),'jour')}`:''}` : `en ligne depuis ${pl(vtDays(x.date,today)||0,'jour')}`;
-        const meta=[[x.marque,x.taille?'taille '+x.taille:''].filter(Boolean).map(balEsc).join(' · '), x.cat||'', [x.etat, x.grade].filter(Boolean).join(' · '), dd, typeof x.vues==='number'?pl(x.vues,'vue'):'', typeof x.fav==='number'?pl(x.fav,'favori'):'', x.frais?`boosts ${eur(x.frais)}`:'', x.note?balEsc(x.note):''].filter(Boolean);
+        const meta=[[x.marque,x.taille?'taille '+x.taille:''].filter(Boolean).map(balEsc).join(' · '), x.cat||'', [x.etat, x.grade].filter(Boolean).join(' · '), dd, x.frais?`boosts ${eur(x.frais)}`:'', x.note?balEsc(x.note):''].filter(Boolean);
         return `<li class="item"><span class="name">${balEsc(x.titre)}</span><span class="meta">${st}${meta.map(m=>`<span>· ${m}</span>`).join('')}</span>
           <span class="amt">${eur(sold?x.pv:x.prix)}${sold && x.pv!==x.prix?`<small>affiché ${eur(x.prix)}</small>`:''}${pr!=null?`<small class="${pr>=0?'pos':'neg'}">bénéf. ${sgn(pr)}</small>`:''}</span>
           <span class="ops">${sold?'':`<button class="ico" type="button" data-vt-sell="${balEsc(x._id)}">Vendu</button>`}<button class="ico" type="button" data-vt-edit="${balEsc(x._id)}">Modifier</button><button class="ico danger" type="button" data-vt-del="${balEsc(x._id)}">Suppr.</button></span></li>`; }).join('')}</ul>`
