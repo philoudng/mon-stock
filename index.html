@@ -924,10 +924,11 @@ td.zero{color:var(--muted)}
       <div class="wn-row">
         <label class="wn-wide">Article<input id="vt-titre" maxlength="80" autocomplete="off" placeholder="Ex. Sweat Nike vintage, Jean Levi’s 501…" required></label>
         <label>Catégorie<select id="vt-cat"><option>T-shirts et hauts</option><option>Pulls et sweats</option><option>Vestes et manteaux</option><option>Pantalons et jeans</option><option>Shorts et jupes</option><option>Robes et ensembles</option><option>Chaussures</option><option>Sacs et accessoires</option><option>Sport</option><option>Autre</option></select></label>
-        <label>Marque<input id="vt-marque" list="vt-marques" maxlength="40" autocomplete="off" placeholder="Ex. Nike, Zara, Carhartt"><datalist id="vt-marques"></datalist></label>
+        <label>Marque<select id="vt-marque-sel"></select></label>
+        <label id="vt-marque-w" hidden>Autre marque<input id="vt-marque" maxlength="40" autocomplete="off" placeholder="Tape la marque"></label>
         <label>Taille<input id="vt-taille" maxlength="20" autocomplete="off" placeholder="Ex. M, 42, 38/40"></label>
         <label>État<select id="vt-etat"><option value="">—</option><option>Neuf avec étiquette</option><option>Neuf sans étiquette</option><option>Très bon état</option><option>Bon état</option><option>Satisfaisant</option></select></label>
-        <label>Grade<select id="vt-grade"><option value="">—</option><option>Grade A+</option><option>Grade A</option><option>Grade B</option><option>Grade C</option></select></label>
+        <label>Grade<select id="vt-grade"><option value="">—</option><option>Grade A</option><option>Grade B</option></select></label>
         <label>Prix affiché (€)<input id="vt-prix" inputmode="decimal" autocomplete="off" placeholder="25" required></label>
         <label>Mis en ligne le<input id="vt-date" type="date" required></label>
         <label>Coût d’achat (€)<input id="vt-cout" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
@@ -1027,8 +1028,9 @@ td.zero{color:var(--muted)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 69 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 70 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v70</span><span>Vinted : grade A ou B seulement, et la marque se choisit dans une liste déroulante (marques courantes, puis tes propres marques ; « Autre marque… » pour en taper une nouvelle).</span></li>
         <li><span class="v">v69</span><span>Vinted : vues et favoris retirés (Vinted ne permet pas de les récupérer automatiquement).</span></li>
         <li><span class="v">v68</span><span>Vinted : champ « Grade » (A+, A, B, C) à côté de l&#x27;état, affiché dans la liste, et classement « Par grade » dans « Ce qui se vend le mieux ».</span></li>
         <li><span class="v">v67</span><span>Vinted recentré sur les vêtements : catégories de vêtements, marque (proposée pendant la saisie), taille et état, et un bloc « Ce qui se vend le mieux » par marque et par catégorie (ventes, nombre, délai de vente).</span></li>
@@ -2294,13 +2296,30 @@ td.zero{color:var(--muted)}
   function vtSay(t, err){ const el=$('vt-say'); el.textContent=t||''; el.classList.toggle('err', !!err); }
   function vtStatusUI(){ const sold=$('vt-st').value==='vendu'; $('vt-pv-w').hidden=!sold; $('vt-dv-w').hidden=!sold;
     if(sold){ if(!$('vt-pv').value) $('vt-pv').value=$('vt-prix').value; if(!$('vt-dv').value) $('vt-dv').value=todayISO(); } }
-  function vtReset(){ S.vtEdit=null; $('vt-f').reset(); $('vt-date').value=todayISO(); $('vt-f-t').textContent='Ajouter une annonce'; $('vt-submit').textContent='Ajouter l’annonce'; $('vt-cancel').hidden=true; vtStatusUI(); }
-  function vtFill(a, sell){ S.vtEdit=a._id; $('vt-titre').value=a.titre||''; vtCatOpt(a.cat); $('vt-cat').value=a.cat||'Autre'; $('vt-marque').value=a.marque||''; $('vt-taille').value=a.taille||''; $('vt-etat').value=a.etat||''; $('vt-grade').value=a.grade||''; $('vt-prix').value=wnNumIn(a.prix); $('vt-date').value=a.date||'';
+  function vtReset(){ S.vtEdit=null; $('vt-f').reset(); vtSetBrand(''); $('vt-date').value=todayISO(); $('vt-f-t').textContent='Ajouter une annonce'; $('vt-submit').textContent='Ajouter l’annonce'; $('vt-cancel').hidden=true; vtStatusUI(); }
+  function vtFill(a, sell){ S.vtEdit=a._id; $('vt-titre').value=a.titre||''; vtCatOpt(a.cat); $('vt-cat').value=a.cat||'Autre'; vtSetBrand(a.marque); $('vt-taille').value=a.taille||''; $('vt-etat').value=a.etat||''; vtOpt('vt-grade', a.grade); $('vt-grade').value=a.grade||''; $('vt-prix').value=wnNumIn(a.prix); $('vt-date').value=a.date||'';
     $('vt-cout').value=wnNumIn(a.cout); $('vt-frais').value=wnNumIn(a.frais); $('vt-st').value=sell?'vendu':(a.statut||'enligne');
     $('vt-pv').value=wnNumIn(a.pv); $('vt-dv').value=a.dv||''; $('vt-note').value=a.note||'';
     vtStatusUI(); $('vt-f-t').textContent= sell ? 'Marquer comme vendu' : 'Modifier l’annonce'; $('vt-submit').textContent='Enregistrer'; $('vt-cancel').hidden=false; vtSay('');
     $('vt-f').scrollIntoView({behavior:'smooth', block:'start'}); if(sell) setTimeout(()=>{ try{ $('vt-pv').focus({preventScroll:true}); $('vt-pv').select(); }catch(e){} }, 350); }
   // une ancienne annonce peut avoir une catégorie hors liste : on l'ajoute pour ne pas la perdre
+  // Marques proposées dans la liste déroulante (les tiennes s'ajoutent toutes seules)
+  const VT_BRANDS=["Adidas", "Alpha Industries", "Arc'teryx", "Asics", "Avirex", "Barbour", "Belstaff", "Billabong", "Burberry", "Calvin Klein", "Canada Goose", "Carhartt", "Champion", "Columbia", "Converse", "Diesel", "Dickies", "Ellesse", "Evisu", "Fila", "Fred Perry", "Gap", "Guess", "H&M", "Harley-Davidson", "Helly Hansen", "Hugo Boss", "Jordan", "Kappa", "Kenzo", "Lacoste", "Lee", "Levi's", "Lyle & Scott", "Moncler", "Napapijri", "Nautica", "New Balance", "Nike", "Patagonia", "Puma", "Quiksilver", "Ralph Lauren", "Reebok", "Salomon", "Schott", "Sergio Tacchini", "Stone Island", "Stüssy", "Supreme", "The North Face", "Timberland", "Tommy Hilfiger", "Umbro", "Vans", "Von Dutch", "Wrangler", "Zara"];
+  function vtBrandOpts(){ const sel=$('vt-marque-sel'), cur=sel.value; const base=new Set(VT_BRANDS.map(b=>b.toLowerCase()));
+    const mine=new Map(); vtItems().forEach(x=>{ const m=(x.marque||'').trim(); if(m && !base.has(m.toLowerCase()) && !mine.has(m.toLowerCase())) mine.set(m.toLowerCase(), m); });
+    const opt=v=>`<option value="${balEsc(v)}">${balEsc(v)}</option>`;
+    sel.innerHTML='<option value="">—</option>'+(mine.size?`<optgroup label="Tes autres marques">${[...mine.values()].sort((p,q)=>p.localeCompare(q,'fr')).map(opt).join('')}</optgroup>`:'')
+      +`<optgroup label="Marques">${VT_BRANDS.map(opt).join('')}</optgroup>`+'<option value="__autre">Autre marque…</option>';
+    if([...sel.options].some(o=>o.value===cur)) sel.value=cur; }
+  function vtBrandUI(){ const other=$('vt-marque-sel').value==='__autre'; $('vt-marque-w').hidden=!other; if(other) try{ $('vt-marque').focus({preventScroll:true}); }catch(e){} }
+  function vtBrand(){ const v=$('vt-marque-sel').value; return v==='__autre' ? $('vt-marque').value.trim() : v; }
+  function vtSetBrand(m){ vtBrandOpts(); const sel=$('vt-marque-sel'); m=(m||'').trim();
+    const hit=m ? [...sel.options].find(o=>o.value.toLowerCase()===m.toLowerCase() && o.value!=='__autre') : null;
+    if(!m){ sel.value=''; $('vt-marque').value=''; } else if(hit){ sel.value=hit.value; $('vt-marque').value=''; } else { sel.value='__autre'; $('vt-marque').value=m; }
+    $('vt-marque-w').hidden = sel.value!=='__autre'; }
+  $('vt-marque-sel').addEventListener('change', vtBrandUI);
+  // une valeur ancienne hors liste (catégorie, grade) est ajoutée pour ne pas la perdre
+  function vtOpt(id, v){ const sel=$(id); if(v && ![...sel.options].some(o=>o.value===v)){ const o=document.createElement('option'); o.textContent=v; sel.append(o); } }
   function vtCatOpt(c){ const sel=$('vt-cat'); if(c && ![...sel.options].some(o=>o.value===c)){ const o=document.createElement('option'); o.textContent=c; sel.append(o); } }
   $('vt-st').addEventListener('change', vtStatusUI);
   $('vt-cancel').addEventListener('click', ()=>{ vtReset(); vtSay(''); });
@@ -2318,7 +2337,7 @@ td.zero{color:var(--muted)}
     if(!S.col){ vtSay('L’enregistrement n’est pas disponible dans ce navigateur.', true); return; }
     const prev = S.vtEdit ? S.raw.find(x=>x._id===S.vtEdit) : null;
     const d={kind:'vinted', titre, cat:$('vt-cat').value, prix, date, statut:st, note:$('vt-note').value.trim(), t: prev && prev.t ? prev.t : Date.now()};
-    const marque=$('vt-marque').value.trim(), taille=$('vt-taille').value.trim(), etat=$('vt-etat').value; if(marque) d.marque=marque; if(taille) d.taille=taille; if(etat) d.etat=etat; const grade=$('vt-grade').value; if(grade) d.grade=grade;
+    const marque=vtBrand(), taille=$('vt-taille').value.trim(), etat=$('vt-etat').value; if(marque) d.marque=marque; if(taille) d.taille=taille; if(etat) d.etat=etat; const grade=$('vt-grade').value; if(grade) d.grade=grade;
     for(const k in f) if(f[k][0]!==null) d[k]=f[k][0];
     if(dv) d.dv=dv;
     const id = S.vtEdit || ('vt-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
@@ -2422,9 +2441,8 @@ td.zero{color:var(--muted)}
     $('vt-top-box').hidden = !sold.length;
     const tg=topOf(x=>x.grade||''); $('vt-top-g-w').hidden=!tg.length; if(tg.length) $('vt-top-g').innerHTML=topHtml(tg);
     if(sold.length){ $('vt-top-m').innerHTML = tm.length ? topHtml(tm) : '<p class="bal-empty">Ajoute la marque à tes annonces pour voir lesquelles se vendent le mieux.</p>'; $('vt-top-c').innerHTML = topHtml(tc); }
-    // marques déjà utilisées, proposées pendant la saisie
-    { const seen=new Map(); all.forEach(x=>{ const m=(x.marque||'').trim(); if(m && !seen.has(m.toLowerCase())) seen.set(m.toLowerCase(), m); });
-      $('vt-marques').innerHTML=[...seen.values()].sort((p,q)=>p.localeCompare(q,'fr')).map(m=>`<option value="${balEsc(m)}"></option>`).join(''); }
+    // marques : liste déroulante à jour (les tiennes en premier)
+    vtBrandOpts();
     // liste
     const L = all.filter(x => S.vtShow==='all' ? true : S.vtShow==='vendu' ? x.statut==='vendu' : x.statut!=='vendu')
       .sort((x,z)=> (z.statut==='vendu'?z.dv||'':z.date||'').localeCompare(x.statut==='vendu'?x.dv||'':x.date||'') || (z.t||0)-(x.t||0));
