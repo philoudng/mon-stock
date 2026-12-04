@@ -35,3 +35,14 @@ L'onglet Whatnot peut récupérer tes lives terminés grâce à l'API vendeur de
 4. Sur le site, connecté à ton compte : onglet Whatnot → « Importer ».
 
 Pour chaque live : ventes, frais (ventes − gains estimés), durée, pic de spectateurs, commandes, acheteurs et giveaways. Le coût d'achat, les abonnés et les notes ne sont jamais écrasés.
+
+## Ventes Stripe (facultatif)
+
+Les paiements reçus par lien de paiement Stripe deviennent des ventes dans Stock Philou, via la fonction `supabase/functions/stripe` (webhook).
+
+1. Stripe → clés API → clé restreinte avec la lecture des Checkout Sessions et des Products → secret Supabase `STRIPE_API_KEY`.
+2. Déploie la fonction `stripe` avec « Verify JWT » désactivé.
+3. Stripe → webhooks → nouvelle destination `https://xeptwyjpeidmfxqvbpay.supabase.co/functions/v1/stripe`, événements `checkout.session.completed` et `checkout.session.async_payment_succeeded` → secret de signature (`whsec_…`) dans le secret Supabase `STRIPE_WEBHOOK_SECRET`.
+4. Sur chaque produit Stripe, ajoute les métadonnées `jeu` (pokemon, onepiece, lorcana, riftbound, babaticket, divers), et si tu veux `categorie` et `cout` (prix d'achat unitaire).
+
+Chaque article payé crée une vente (plateforme « Stripe ») dans le registre du jeu, une seule fois même si Stripe renvoie l'événement.
