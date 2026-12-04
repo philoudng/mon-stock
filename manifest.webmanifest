@@ -1,7 +1,7 @@
 {
   "name": "Stock Philou",
   "short_name": "Stock Philou",
-  "description": "Trésorerie, abonnements, achats et ventes de cartes, bilan, balance pour peser les boosters et stats des lives Whatnot.",
+  "description": "Trésorerie, abonnements, achats et ventes de cartes, bilan, balance pour peser les boosters, stats Whatnot et Vinted.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
@@ -45,6 +45,19 @@
       "short_name": "Whatnot",
       "description": "Stats des lives",
       "url": "./?vue=whatnot",
+      "icons": [
+        {
+          "src": "icons/logo-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Vinted",
+      "short_name": "Vinted",
+      "description": "Annonces et ventes Vinted",
+      "url": "./?vue=vinted",
       "icons": [
         {
           "src": "icons/logo-192.png",

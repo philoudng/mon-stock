@@ -136,20 +136,20 @@ img{max-width:100%}
 :root[data-palette="philou"] .goal .gbar.done i{background:var(--good)}
 .pal{align-items:center}
 /* ---- Vues : Stock / Balance ---- */
-.views{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--sunk);border-radius:12px;max-width:540px;width:100%}
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:var(--sunk);border-radius:12px;max-width:680px;width:100%}
 .views button{font:inherit;font-weight:600;font-size:.92rem;border:0;border-radius:9px;background:none;color:var(--muted);padding:9px 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .views button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .views button[aria-pressed="true"] svg{color:var(--accent)}
-body:is(.view-bal,.view-wn) .wrap > :is(.goal,#welcome,#bk-remind,.tiles,.month,.tabs,.panel,.bilan){display:none!important}
+body:is(.view-bal,.view-wn,.view-vt) .wrap > :is(.goal,#welcome,#bk-remind,.tiles,.month,.tabs,.panel,.bilan){display:none!important}
 /* Écran d'ouverture */
 .launch{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow-y:auto;
   padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px)}
 .launch[hidden]{display:none}
-.launch-in{outline:none;width:min(760px,100%);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.launch-in{outline:none;width:min(620px,100%);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .launch-logo{width:76px;height:76px;border-radius:22%;margin-bottom:6px}
 .launch h2{font-family:var(--f-display);font-weight:700;font-size:1.8rem;letter-spacing:-.02em;margin:0}
 .launch p{margin:0 0 14px;color:var(--muted)}
-.launch-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.launch-ch{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%}
 .launch-ch button{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 16px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color .15s,transform .15s}
 .launch-ch button:hover{border-color:var(--accent)}
@@ -243,6 +243,16 @@ ul.bal-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .wn-det small.pos{color:var(--good)} .wn-det small.neg{color:var(--bad)}
 .wn-det-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin-top:12px}
 .wn-det-h b{font-family:var(--f-display);font-weight:500;font-size:1.1rem}
+/* Vinted : annonces et ventes */
+.vt .wn-bar{justify-content:flex-end}
+.vt-list-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.vt-list-h .filters{margin:0}
+.vt-st{font-size:.68rem;font-weight:600;padding:1px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.vt-st.on{background:var(--accent-soft);color:var(--accent)}
+.vt-st.res{background:var(--sunk);color:var(--warn)}
+.vt-st.sold{background:var(--sunk);color:var(--good)}
+.vt .wn-row label[hidden]{display:none}
+@media (max-width:480px){ .views button{flex-direction:column;gap:2px;font-size:.76rem;padding:7px 2px} }
 @media (prefers-reduced-motion:reduce){ .wn-chart .bar{transition:none} }
 .wn-imp-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
 .wn-imp-row > div{flex:1 1 260px}
@@ -567,6 +577,7 @@ td.zero{color:var(--muted)}
       <button type="button" data-view="stock"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/></svg><span class="t"><b>Stock</b><span>Trésorerie, achats, ventes, bilan</span></span></button>
       <button type="button" data-view="balance"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0z"/><path d="M17 7l-3 7a3 3 0 0 0 6 0z"/></svg><span class="t"><b>Balance</b><span>Peser tes boosters</span></span></button>
       <button type="button" data-view="whatnot"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg><span class="t"><b>Whatnot</b><span>Stats de tes lives</span></span></button>
+      <button type="button" data-view="vinted"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="t"><b>Vinted</b><span>Annonces et ventes</span></span></button>
     </div>
   </div>
 </div>
@@ -575,10 +586,11 @@ td.zero{color:var(--muted)}
     <h1><img class="logo" src="icons/logo-192.png" alt="" width="40" height="40">Stock Philou</h1>
     <span class="hdr-r"><span class="date" id="today"></span><button type="button" class="mode-btn" id="mode-btn" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button><button type="button" class="sync-chip" id="sync-chip" hidden></button></span>
   </header>
-  <nav class="views" aria-label="Choisir entre le stock, la balance et Whatnot">
+  <nav class="views" aria-label="Choisir entre le stock, la balance, Whatnot et Vinted">
     <button type="button" data-view="stock" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/></svg>Stock</button>
     <button type="button" data-view="balance" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0z"/><path d="M17 7l-3 7a3 3 0 0 0 6 0z"/></svg>Balance</button>
     <button type="button" data-view="whatnot" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Whatnot</button>
+    <button type="button" data-view="vinted" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Vinted</button>
   </nav>
   <div class="goal" id="goal" aria-label="Objectif financier"></div>
 
@@ -871,6 +883,62 @@ td.zero{color:var(--muted)}
     </div>
     <p class="bal-note">Ventes = prix des articles vendus, hors frais de port. Net = ventes − frais Whatnot. Bénéfice = net − coût d’achat − autres dépenses − giveaways ; il n’est calculé que pour les lives où tu as mis le coût d’achat. Frais estimés (marqués ≈) : 8 % + 2,9 % des ventes + 0,30 € par article vendu, le tarif standard affiché par Whatnot ; il peut être plus bas selon la catégorie, alors mets le montant de ton relevé quand tu l’as. Ces lives ne sont pas ajoutés aux ventes du Stock.</p>
   </section>
+  <!-- VINTED (annonces et ventes) -->
+  <section class="bal wn vt" id="vt" hidden aria-labelledby="vt-t">
+    <div class="bal-head">
+      <h2 id="vt-t">Vinted</h2>
+      <p>Note tes annonces et tes ventes Vinted : ce qui est en ligne, ce qui part vite et ce que tu gagnes vraiment.</p>
+    </div>
+    <div class="wn-bar">
+      <div class="filters" id="vt-per" role="group" aria-label="Période des statistiques">
+        <button type="button" class="fchip" data-per="7" aria-pressed="false">7 jours</button>
+        <button type="button" class="fchip" data-per="30" aria-pressed="false">30 jours</button>
+        <button type="button" class="fchip" data-per="90" aria-pressed="false">90 jours</button>
+        <button type="button" class="fchip" data-per="year" aria-pressed="false">Cette année</button>
+        <button type="button" class="fchip" data-per="all" aria-pressed="true">Tout</button>
+      </div>
+    </div>
+    <div id="vt-kpis"></div>
+    <div class="bal-box" id="vt-chart-box" hidden>
+      <div class="wn-ch-head">
+        <h3 id="vt-ch-t">Ventes par mois</h3>
+        <label class="wn-ch-m">Afficher<select id="vt-metric"><option value="ca">Ventes (€)</option><option value="benef">Bénéfice</option><option value="n">Nombre de ventes</option></select></label>
+      </div>
+      <div class="wn-chart" id="vt-chart"></div>
+      <p class="wn-cap" id="vt-cap"></p>
+    </div>
+    <form class="bal-box" id="vt-f" novalidate>
+      <h3 id="vt-f-t">Ajouter une annonce</h3>
+      <div class="wn-row">
+        <label class="wn-wide">Article<input id="vt-titre" maxlength="80" autocomplete="off" placeholder="Ex. Display Gem Pack Vol. 7, Dracaufeu ex…" required></label>
+        <label>Catégorie<select id="vt-cat"><option>Pokémon</option><option>One Piece</option><option>Lorcana</option><option>Riftbound</option><option>Billets</option><option>Vêtements</option><option>Autre</option></select></label>
+        <label>Prix affiché (€)<input id="vt-prix" inputmode="decimal" autocomplete="off" placeholder="25" required></label>
+        <label>Mis en ligne le<input id="vt-date" type="date" required></label>
+        <label>Coût d’achat (€)<input id="vt-cout" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
+        <label>Boosts / vitrine (€)<input id="vt-frais" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
+        <label>Statut<select id="vt-st"><option value="enligne">En ligne</option><option value="reserve">Réservé</option><option value="vendu">Vendu</option></select></label>
+        <label id="vt-pv-w" hidden>Prix de vente (€)<input id="vt-pv" inputmode="decimal" autocomplete="off" placeholder="prix accepté"></label>
+        <label id="vt-dv-w" hidden>Vendu le<input id="vt-dv" type="date"></label>
+        <label>Vues<input id="vt-vues" inputmode="numeric" autocomplete="off" placeholder="facultatif"></label>
+        <label>Favoris<input id="vt-fav" inputmode="numeric" autocomplete="off" placeholder="facultatif"></label>
+        <label class="wn-full">Note<input id="vt-note" maxlength="140" autocomplete="off" placeholder="facultatif"></label>
+      </div>
+      <div class="actions"><button class="btn primary" type="submit" id="vt-submit">Ajouter l’annonce</button><button class="btn" type="button" id="vt-cancel" hidden>Annuler</button></div>
+      <p class="bal-say" id="vt-say" aria-live="polite"></p>
+    </form>
+    <div class="bal-box">
+      <div class="vt-list-h">
+        <h3>Mes annonces <span class="num" id="vt-count" style="font-size:.85rem;color:var(--muted)"></span></h3>
+        <div class="filters" id="vt-show" role="group" aria-label="Annonces à afficher">
+          <button type="button" class="fchip" data-show="enligne" aria-pressed="true">En ligne</button>
+          <button type="button" class="fchip" data-show="vendu" aria-pressed="false">Vendues</button>
+          <button type="button" class="fchip" data-show="all" aria-pressed="false">Toutes</button>
+        </div>
+      </div>
+      <div id="vt-list"></div>
+    </div>
+    <p class="bal-note">Vinted ne prend aucune commission aux vendeurs : l’acheteur paie les frais Vinted et le port. Tu touches donc le prix de vente ; seuls les boosts et la vitrine sont des dépenses. Bénéfice = prix de vente − coût d’achat − boosts, calculé pour les ventes où tu as mis le coût d’achat. Les ventes sont comptées à leur date de vente, les annonces à leur date de mise en ligne. Ces ventes ne sont pas ajoutées aux ventes du Stock.</p>
+  </section>
   <footer class="foot">
     <section class="backup" aria-label="Apparence">
       <div class="bk-row"><strong>Apparence</strong><span class="hint">la DA verte d’origine reste disponible</span></div>
@@ -945,8 +1013,9 @@ td.zero{color:var(--muted)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 65 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 66 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v66</span><span>Vinted : 4ᵉ catégorie à l&#x27;ouverture et en haut de page. Tes annonces (en ligne, réservées, vendues) avec un bouton « Vendu », et les stats : ventes, bénéfice et marge, panier moyen, remise moyenne, boosts, annonces en ligne, taux et délai de vente, vues et favoris, graphique par mois.</span></li>
         <li><span class="v">v65</span><span>Whatnot : statistiques comme le tableau de bord vendeur de Whatnot. Vue d&#x27;ensemble (ventes, gains, commandes, panier moyen, giveaways, acheteurs nouveaux/fidèles, conversion, partages, note, lives, temps de diffusion, pic et spectateurs uniques, impressions et taux de clic) sur 7 j, 30 j, 90 j, cette année ou tout, comparée à la période précédente ; graphique au choix ; onglet « Par live » avec chaque chiffre comparé à ta moyenne.</span></li>
         <li><span class="v">v64</span><span>Whatnot : bouton « Importer depuis Whatnot » qui récupère tes lives terminés avec l&#x27;API vendeur (ventes, frais réels, durée, pic de spectateurs, commandes, acheteurs, giveaways). Les giveaways sont déduits du bénéfice.</span></li>
         <li><span class="v">v63</span><span>Whatnot : 3ᵉ catégorie à l&#x27;ouverture et en haut de page, pour les stats de tes lives (ventes, net après frais, bénéfice, panier moyen, ventes par heure, spectateurs, abonnés), avec graphique des ventes par live et filtre Tout / Cette année / Ce mois-ci.</span></li>
@@ -1152,6 +1221,7 @@ td.zero{color:var(--muted)}
     if(S.tab==='bilan') renderBilan();
     if(S.view==='balance') renderBal();
     if(S.view==='whatnot') renderWn();
+    if(S.view==='vinted') renderVt();
   }
 
   function renderMonth(){
@@ -2193,24 +2263,176 @@ td.zero{color:var(--muted)}
   let wnRz=null; window.addEventListener('resize', ()=>{ if(S.view!=='whatnot') return; clearTimeout(wnRz); wnRz=setTimeout(renderWn, 150); });
   wnReset();
 
-  // ---- Vues : écran d'ouverture (Stock, Balance ou Whatnot) et bascule en haut de page
+  // ---- Vinted : annonces et ventes (lignes « vinted » rangées avec le reste des données)
+  S.vtEdit=null;
+  const vtItems = () => S.raw.filter(e=>e.kind==='vinted' && typeof e.prix==='number');
+  const vtSold = a => a.statut==='vendu' && typeof a.pv==='number';
+  const vtProfit = a => vtSold(a) && typeof a.cout==='number' ? wnR2(a.pv - a.cout - (a.frais||0)) : null;
+  const vtDays = (a,b) => (a && b) ? Math.max(0, Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)) : null;
+  const vtIn = (d, r) => !r || (!!d && d>=r[0] && d<=r[1]);
+  const VT_PER={'7':1,'30':1,'90':1,'year':1,'all':1}, VT_SHOW={enligne:1,vendu:1,all:1};
+  { let v={}; try{ v=JSON.parse(localStorage.getItem('vt-view')||'{}')||{}; }catch(e){}
+    S.vtPer = VT_PER[v.per] ? v.per : 'all'; S.vtShow = VT_SHOW[v.show] ? v.show : 'enligne'; S.vtMetric = ['ca','benef','n'].includes(v.metric) ? v.metric : 'ca'; }
+  function vtSave(){ try{ localStorage.setItem('vt-view', JSON.stringify({per:S.vtPer, show:S.vtShow, metric:S.vtMetric})); }catch(e){} }
+  function vtSay(t, err){ const el=$('vt-say'); el.textContent=t||''; el.classList.toggle('err', !!err); }
+  function vtStatusUI(){ const sold=$('vt-st').value==='vendu'; $('vt-pv-w').hidden=!sold; $('vt-dv-w').hidden=!sold;
+    if(sold){ if(!$('vt-pv').value) $('vt-pv').value=$('vt-prix').value; if(!$('vt-dv').value) $('vt-dv').value=todayISO(); } }
+  function vtReset(){ S.vtEdit=null; $('vt-f').reset(); $('vt-date').value=todayISO(); $('vt-f-t').textContent='Ajouter une annonce'; $('vt-submit').textContent='Ajouter l’annonce'; $('vt-cancel').hidden=true; vtStatusUI(); }
+  function vtFill(a, sell){ S.vtEdit=a._id; $('vt-titre').value=a.titre||''; $('vt-cat').value=a.cat||'Autre'; $('vt-prix').value=wnNumIn(a.prix); $('vt-date').value=a.date||'';
+    $('vt-cout').value=wnNumIn(a.cout); $('vt-frais').value=wnNumIn(a.frais); $('vt-st').value=sell?'vendu':(a.statut||'enligne');
+    $('vt-pv').value=wnNumIn(a.pv); $('vt-dv').value=a.dv||''; $('vt-vues').value=typeof a.vues==='number'?a.vues:''; $('vt-fav').value=typeof a.fav==='number'?a.fav:''; $('vt-note').value=a.note||'';
+    vtStatusUI(); $('vt-f-t').textContent= sell ? 'Marquer comme vendu' : 'Modifier l’annonce'; $('vt-submit').textContent='Enregistrer'; $('vt-cancel').hidden=false; vtSay('');
+    $('vt-f').scrollIntoView({behavior:'smooth', block:'start'}); if(sell) setTimeout(()=>{ try{ $('vt-pv').focus({preventScroll:true}); $('vt-pv').select(); }catch(e){} }, 350); }
+  $('vt-st').addEventListener('change', vtStatusUI);
+  $('vt-cancel').addEventListener('click', ()=>{ vtReset(); vtSay(''); });
+  $('vt-f').addEventListener('submit', async e=>{ e.preventDefault();
+    const titre=$('vt-titre').value.trim(); if(!titre){ vtSay('Indique l’article.', true); $('vt-titre').focus(); return; }
+    const prix=wnNum($('vt-prix').value); if(prix===null || isNaN(prix)){ vtSay('Indique le prix affiché, par exemple 25.', true); $('vt-prix').focus(); return; }
+    const date=$('vt-date').value; if(!date){ vtSay('Indique la date de mise en ligne.', true); $('vt-date').focus(); return; }
+    const st=$('vt-st').value;
+    const f={cout:[wnNum($('vt-cout').value),'le coût d’achat','vt-cout'], frais:[wnNum($('vt-frais').value),'les boosts','vt-frais'], vues:[wnInt($('vt-vues').value),'les vues','vt-vues'], fav:[wnInt($('vt-fav').value),'les favoris','vt-fav']};
+    if(st==='vendu') f.pv=[wnNum($('vt-pv').value),'le prix de vente','vt-pv'];
+    for(const k in f){ if(Number.isNaN(f[k][0])){ vtSay(`Je n’arrive pas à lire ${f[k][1]}.`, true); $(f[k][2]).focus(); return; } }
+    if(st==='vendu' && f.pv[0]===null){ vtSay('Indique le prix de vente.', true); $('vt-pv').focus(); return; }
+    const dv = st==='vendu' ? ($('vt-dv').value || todayISO()) : '';
+    if(dv && dv<date){ vtSay('La date de vente est avant la mise en ligne : vérifie les dates.', true); $('vt-dv').focus(); return; }
+    if(!S.col){ vtSay('L’enregistrement n’est pas disponible dans ce navigateur.', true); return; }
+    const prev = S.vtEdit ? S.raw.find(x=>x._id===S.vtEdit) : null;
+    const d={kind:'vinted', titre, cat:$('vt-cat').value, prix, date, statut:st, note:$('vt-note').value.trim(), t: prev && prev.t ? prev.t : Date.now()};
+    for(const k in f) if(f[k][0]!==null) d[k]=f[k][0];
+    if(dv) d.dv=dv;
+    const id = S.vtEdit || ('vt-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+    try{ await S.col.doc(id).set(d); }catch(err){ vtSay(errText(err), true); return; }
+    vtReset(); vtSay(prev ? (st==='vendu' && prev.statut!=='vendu' ? 'Vente enregistrée.' : 'Annonce modifiée.') : (st==='vendu' ? 'Vente enregistrée.' : 'Annonce ajoutée.'));
+  });
+  $('vt-per').addEventListener('click', e=>{ const b=e.target.closest('button[data-per]'); if(!b) return; S.vtPer=b.dataset.per; vtSave(); renderVt(); });
+  $('vt-show').addEventListener('click', e=>{ const b=e.target.closest('button[data-show]'); if(!b) return; S.vtShow=b.dataset.show; vtSave(); renderVt(); });
+  $('vt-metric').addEventListener('change', ()=>{ S.vtMetric=$('vt-metric').value; vtSave(); renderVt(); });
+  $('vt-list').addEventListener('click', async e=>{
+    const sell=e.target.closest('[data-vt-sell]'); if(sell){ const a=S.raw.find(x=>x._id===sell.dataset.vtSell); if(a) vtFill(a, true); return; }
+    const ed=e.target.closest('[data-vt-edit]'); if(ed){ const a=S.raw.find(x=>x._id===ed.dataset.vtEdit); if(a) vtFill(a, false); return; }
+    const del=e.target.closest('[data-vt-del]'); if(!del) return;
+    if(del.dataset.armed!=='1'){ del.dataset.armed='1'; del.textContent='Confirmer ?'; setTimeout(()=>{ if(del.isConnected){ del.dataset.armed=''; del.textContent='Suppr.'; } }, 3500); return; }
+    const id=del.dataset.vtDel; try{ await S.col.doc(id).delete(); if(S.vtEdit===id) vtReset(); vtSay('Annonce supprimée.'); }catch(err){ vtSay(errText(err), true); }
+  });
+  // Graphique : ventes par mois (une série)
+  const VT_M={ ca:{t:'Ventes par mois', ax:v=>wnEur0(v), fmt:v=>eur(v)}, benef:{t:'Bénéfice par mois', ax:v=>wnEur0(v), fmt:v=>sgn(v)}, n:{t:'Nombre de ventes par mois', ax:v=>wnInt0(v), fmt:v=>wnInt0(v)} };
+  let vtBuckets=[];
+  function vtChart(B, key){
+    vtBuckets=B; const M=VT_M[key];
+    const box=$('vt-chart'), W=Math.max(300, Math.min(1100, box.clientWidth||700)), H=210, L=56, R=6, T=24, Bm=30;
+    const vals=B.map(b=>b[key]||0), max=Math.max(...vals, 1), min=Math.min(0, ...vals), step=wnNice(Math.max(max, -min)/3);
+    const top=Math.max(step, Math.ceil(max/step)*step), bot=min<0 ? Math.floor(min/step)*step : 0;
+    const y=v=>T+(H-T-Bm)*((top-v)/(top-bot)), y0=y(0), n=B.length, slot=(W-L-R)/n, bw=Math.max(6, Math.min(48, slot*0.62));
+    let g='';
+    for(let v=bot; v<=top+1e-9; v+=step){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)" ${v?'stroke-dasharray="2 4"':''}/><text x="${L-8}" y="${(y(v)+4).toFixed(1)}" font-size="11" text-anchor="end" style="fill:var(--muted)">${M.ax(v)}</text>`; }
+    const iMax=vals.reduce((b,v,i)=>v>vals[b]?i:b,0), every = slot<34 ? Math.ceil(34/slot) : 1;
+    let bars='', labs='', hits='';
+    B.forEach((b,i)=>{ const v=vals[i], x=L+slot*i+(slot-bw)/2, ya=y(Math.max(v,0)), yb=y(Math.min(v,0)), h=yb-ya, r=Math.min(4, h/2, bw/2);
+      if(h>0.5){ bars += v>=0
+        ? `<path class="bar" data-b="${i}" d="M${x.toFixed(1)},${yb.toFixed(1)}V${(ya+r).toFixed(1)}Q${x.toFixed(1)},${ya.toFixed(1)} ${(x+r).toFixed(1)},${ya.toFixed(1)}H${(x+bw-r).toFixed(1)}Q${(x+bw).toFixed(1)},${ya.toFixed(1)} ${(x+bw).toFixed(1)},${(ya+r).toFixed(1)}V${yb.toFixed(1)}Z" style="fill:var(--accent)"/>`
+        : `<path class="bar" data-b="${i}" d="M${x.toFixed(1)},${ya.toFixed(1)}V${(yb-r).toFixed(1)}Q${x.toFixed(1)},${yb.toFixed(1)} ${(x+r).toFixed(1)},${yb.toFixed(1)}H${(x+bw-r).toFixed(1)}Q${(x+bw).toFixed(1)},${yb.toFixed(1)} ${(x+bw).toFixed(1)},${(yb-r).toFixed(1)}V${ya.toFixed(1)}Z" style="fill:var(--bad)"/>`; }
+      if(v && (i===iMax || (i===n-1 && n>1))) labs+=`<text x="${(x+bw/2).toFixed(1)}" y="${(v>=0?ya-6:yb+14).toFixed(1)}" font-size="11" font-weight="600" text-anchor="middle" style="fill:var(--fg)">${M.ax(v)}</text>`;
+      if((n-1-i)%every===0) labs+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-10}" font-size="11" text-anchor="middle" style="fill:var(--muted)">${b.lbl}</text>`;
+      hits+=`<rect data-i="${i}" x="${(L+slot*i).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${(H-T-Bm+8).toFixed(1)}" style="fill:transparent" tabindex="0" role="img" aria-label="${balEsc(b.full+' : '+M.fmt(v))}"/>`; });
+    return `<svg viewBox="0 0 ${W} ${H}" aria-label="${balEsc(M.t)}">${g}${bars}${labs}${hits}</svg><div class="wn-tip" id="vt-tip" hidden></div>`;
+  }
+  function vtTip(i){ const box=$('vt-chart'), tip=$('vt-tip'); if(!tip) return;
+    box.classList.toggle('hov', i!=null); box.querySelectorAll('.bar').forEach(b=>b.classList.toggle('on', b.dataset.b===String(i)));
+    if(i==null){ tip.hidden=true; return; } const b=vtBuckets[i]; if(!b){ tip.hidden=true; return; }
+    tip.innerHTML=`<b>${balEsc(b.full)}</b><div><span>Ventes</span><i>${eur(b.ca)}</i></div><div><span>Nombre</span><i>${b.n}</i></div>`+(b.nb?`<div><span>Bénéfice</span><i>${sgn(b.benef)}</i></div>`:'');
+    tip.hidden=false;
+    const r=box.querySelector(`rect[data-i="${i}"]`), bb=box.getBoundingClientRect(), rb=r.getBoundingClientRect();
+    let left=rb.left-bb.left+rb.width/2-tip.offsetWidth/2; left=Math.max(0, Math.min(bb.width-tip.offsetWidth, left));
+    tip.style.left=left+'px'; tip.style.top=Math.max(0, rb.top-bb.top-tip.offsetHeight+18)+'px'; }
+  $('vt-chart').addEventListener('pointerover', e=>{ const r=e.target.closest('rect[data-i]'); if(r) vtTip(+r.dataset.i); });
+  $('vt-chart').addEventListener('pointerleave', ()=>vtTip(null));
+  $('vt-chart').addEventListener('focusin', e=>{ const r=e.target.closest('rect[data-i]'); if(r) vtTip(+r.dataset.i); });
+  $('vt-chart').addEventListener('focusout', ()=>vtTip(null));
+  function vtAgg(all, r){
+    const sold=all.filter(a=>vtSold(a) && vtIn(a.dv, r)), listed=all.filter(a=>vtIn(a.date, r));
+    const ca=sold.reduce((s,a)=>s+a.pv,0), wc=sold.filter(a=>typeof a.cout==='number');
+    const profit=wc.length ? wc.reduce((s,a)=>s+vtProfit(a),0) : null, base=wc.reduce((s,a)=>s+a.pv,0);
+    const disc=sold.filter(a=>a.prix>0), d=sold.map(a=>vtDays(a.date,a.dv)).filter(x=>x!=null);
+    return { n:sold.length, ca, aov: sold.length ? ca/sold.length : null, profit, profitN:wc.length, marge: profit!=null && base ? profit/base : null,
+      remise: disc.length ? disc.reduce((s,a)=>s+Math.max(0, 1-a.pv/a.prix),0)/disc.length : null, delai: d.length ? d.reduce((s,x)=>s+x,0)/d.length : null,
+      listed:listed.length, rate: listed.length ? listed.filter(vtSold).length/listed.length : null, frais: listed.reduce((s,a)=>s+(a.frais||0),0) };
+  }
+  function renderVt(){
+    if(!$('vt')) return;
+    document.querySelectorAll('#vt-per button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.per===S.vtPer)));
+    document.querySelectorAll('#vt-show button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.show===S.vtShow)));
+    const all=vtItems(), r=wnRange(S.vtPer,false), rp=S.vtPer==='all'?null:wnRange(S.vtPer,true);
+    const a=vtAgg(all, r), p=rp ? vtAgg(all, rp) : null, pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+    const vs = S.vtPer==='year' ? 'vs l’an dernier' : `vs les ${S.vtPer} j d’avant`;
+    const D=(k)=>{ if(!p || a[k]==null || p[k]==null || !p[k]) return null; const q=(a[k]-p[k])/Math.abs(p[k]); if(!isFinite(q)) return null; const n=Math.round(Math.abs(q)*100); return {t:`${q>=0?'▲':'▼'} ${n} % ${vs}`, c: n===0?'':(q>0?'pos':'neg')}; };
+    const on=all.filter(x=>x.statut!=='vendu'), onL=on.filter(x=>x.statut!=='reserve'), res=on.filter(x=>x.statut==='reserve');
+    const vL=all.filter(x=>typeof x.vues==='number'), fL=all.filter(x=>typeof x.fav==='number');
+    const grp=(t,arr)=>{ const x=arr.filter(Boolean); return x.length?`<section class="wn-grp"><h4>${t}</h4><div class="stats">${x.join('')}</div></section>`:''; };
+    $('vt-kpis').innerHTML = all.length ? grp('Ventes', [
+        wnTile('Ventes', eur(a.ca), pl(a.n,'article')+' vendu'+(a.n>1?'s':''), {d:D('ca')}),
+        a.profit!=null ? wnTile('Bénéfice', sgn(a.profit), (a.marge!=null?`marge ${wnPct(a.marge)}`:'')+(a.profitN<a.n?` · sur ${pl(a.profitN,'vente')} avec coût`:''), {c:a.profit>=0?'pos':'neg', d:D('profit')}) : '',
+        a.aov!=null ? wnTile('Panier moyen', eur(a.aov), 'par article vendu', {d:D('aov')}) : '',
+        a.remise!=null ? wnTile('Remise moyenne', wnPct(Math.max(0,a.remise)), 'prix de vente vs prix affiché', {}) : '',
+        a.frais ? wnTile('Boosts / vitrine', eur(a.frais), 'sur les annonces de la période', {}) : '',
+      ]) + grp('Annonces', [
+        wnTile('En ligne', String(onL.length), onL.length?`${eur(onL.reduce((s,x)=>s+x.prix,0))} affichés`:'aucune annonce en cours', {}),
+        res.length ? wnTile('Réservées', String(res.length), eur(res.reduce((s,x)=>s+x.prix,0)), {}) : '',
+        wnTile('Mises en ligne', String(a.listed), 'sur la période', {d:D('listed')}),
+        a.rate!=null ? wnTile('Taux de vente', wnPct(a.rate), 'annonces de la période déjà vendues', {}) : '',
+        a.delai!=null ? wnTile('Délai de vente', `${String(Math.round(a.delai*10)/10).replace('.',',')} j`, 'en moyenne, de la mise en ligne à la vente', {}) : '',
+        vL.length ? wnTile('Vues', wnInt0(vL.reduce((s,x)=>s+x.vues,0)/vL.length), 'en moyenne par annonce'+(fL.length?` · ${String(Math.round(fL.reduce((s,x)=>s+x.fav,0)/fL.length*10)/10).replace('.',',')} favoris`:''), {}) : '',
+      ]) : '';
+    // graphique par mois
+    const sold=all.filter(x=>vtSold(x) && vtIn(x.dv, r));
+    $('vt-chart-box').hidden = !sold.length;
+    if(sold.length){
+      const ks=sold.map(x=>x.dv.slice(0,7)).sort(); let y=+ks[0].slice(0,4), m=+ks[0].slice(5,7); const last=r?r[1].slice(0,7):ks[ks.length-1];
+      if(r){ y=+r[0].slice(0,4); m=+r[0].slice(5,7); }
+      const B=[]; for(let guard=0; guard<240; guard++){ const k=`${y}-${String(m).padStart(2,'0')}`; B.push({k, lbl:`${MCOURT[m-1]}${(r && S.vtPer!=='year') || ks[0].slice(0,4)!==last.slice(0,4) ? ' '+String(y).slice(2) : ''}`, full:`${MOIS[m-1]} ${y}`, ca:0, n:0, benef:0, nb:0}); if(k>=last) break; m++; if(m>12){ m=1; y++; } }
+      sold.forEach(x=>{ const b=B.find(b=>b.k===x.dv.slice(0,7)); if(!b) return; b.ca+=x.pv; b.n++; const pr=vtProfit(x); if(pr!=null){ b.benef+=pr; b.nb++; } });
+      const shown=B.slice(-12); $('vt-metric').value=S.vtMetric; $('vt-ch-t').textContent=VT_M[S.vtMetric].t;
+      $('vt-chart').innerHTML=vtChart(shown, S.vtMetric);
+      $('vt-cap').textContent = (B.length>12 ? 'Les 12 derniers mois de la période. ' : '') + (S.vtMetric==='benef' ? 'Bénéfice calculé sur les ventes où tu as mis le coût d’achat. ' : '') + 'Survole ou touche une barre pour le détail.';
+    }
+    // liste
+    const L = all.filter(x => S.vtShow==='all' ? true : S.vtShow==='vendu' ? x.statut==='vendu' : x.statut!=='vendu')
+      .sort((x,z)=> (z.statut==='vendu'?z.dv||'':z.date||'').localeCompare(x.statut==='vendu'?x.dv||'':x.date||'') || (z.t||0)-(x.t||0));
+    $('vt-count').textContent = L.length ? `· ${L.length}` : '';
+    const today=todayISO();
+    $('vt-list').innerHTML = L.length ? `<ul class="items">${L.map(x=>{ const pr=vtProfit(x), sold=x.statut==='vendu';
+        const st = sold ? '<span class="vt-st sold">Vendu</span>' : x.statut==='reserve' ? '<span class="vt-st res">Réservé</span>' : '<span class="vt-st on">En ligne</span>';
+        const dd = sold ? `vendu le ${fdate(x.dv)}${vtDays(x.date,x.dv)!=null?` en ${pl(vtDays(x.date,x.dv),'jour')}`:''}` : `en ligne depuis ${pl(vtDays(x.date,today)||0,'jour')}`;
+        const meta=[x.cat||'', dd, typeof x.vues==='number'?pl(x.vues,'vue'):'', typeof x.fav==='number'?pl(x.fav,'favori'):'', x.frais?`boosts ${eur(x.frais)}`:'', x.note?balEsc(x.note):''].filter(Boolean);
+        return `<li class="item"><span class="name">${balEsc(x.titre)}</span><span class="meta">${st}${meta.map(m=>`<span>· ${m}</span>`).join('')}</span>
+          <span class="amt">${eur(sold?x.pv:x.prix)}${sold && x.pv!==x.prix?`<small>affiché ${eur(x.prix)}</small>`:''}${pr!=null?`<small class="${pr>=0?'pos':'neg'}">bénéf. ${sgn(pr)}</small>`:''}</span>
+          <span class="ops">${sold?'':`<button class="ico" type="button" data-vt-sell="${balEsc(x._id)}">Vendu</button>`}<button class="ico" type="button" data-vt-edit="${balEsc(x._id)}">Modifier</button><button class="ico danger" type="button" data-vt-del="${balEsc(x._id)}">Suppr.</button></span></li>`; }).join('')}</ul>`
+      : (all.length ? `<div class="empty">${S.vtShow==='vendu'?'Aucune vente pour l’instant.':S.vtShow==='enligne'?'Aucune annonce en ligne.':'Aucune annonce.'}</div>` : '<div class="empty"><strong>Aucune annonce pour l’instant</strong>Ajoute ta première annonce Vinted avec le formulaire.</div>');
+  }
+  let vtRz=null; window.addEventListener('resize', ()=>{ if(S.view!=='vinted') return; clearTimeout(vtRz); vtRz=setTimeout(renderVt, 150); });
+  vtReset();
+
+  // ---- Vues : écran d'ouverture (Stock, Balance, Whatnot ou Vinted) et bascule en haut de page
   function setView(v){
-    S.view = (v==='balance' || v==='whatnot') ? v : 'stock';
+    S.view = (v==='balance' || v==='whatnot' || v==='vinted') ? v : 'stock';
     document.body.classList.toggle('view-bal', S.view==='balance');
     document.body.classList.toggle('view-wn', S.view==='whatnot');
+    document.body.classList.toggle('view-vt', S.view==='vinted');
     $('bal').hidden = S.view!=='balance';
     $('wn').hidden = S.view!=='whatnot';
+    $('vt').hidden = S.view!=='vinted';
     document.querySelectorAll('.views button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.view===S.view)));
     $('launch').hidden = true;
     if(S.view==='balance') renderBal();
     if(S.view==='whatnot') renderWn();
+    if(S.view==='vinted') renderVt();
     window.scrollTo(0,0);
   }
   document.querySelectorAll('.views button, .launch-ch button').forEach(b=>b.addEventListener('click', ()=>setView(b.dataset.view)));
   { const lg=document.querySelector('h1 .logo'); if(lg) $('launch-logo').src=lg.src; else $('launch-logo').hidden=true; }
   balDefaults();
   { let q=''; try{ q=new URLSearchParams(location.search).get('vue')||''; }catch(e){}
-    if(q==='balance' || q==='stock' || q==='whatnot') setView(q);
+    if(q==='balance' || q==='stock' || q==='whatnot' || q==='vinted') setView(q);
     else { $('launch').hidden=false; try{ document.querySelector('.launch-in').focus({preventScroll:true}); }catch(e){} } }
 
   // ---- Démarrage
