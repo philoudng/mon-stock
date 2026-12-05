@@ -131,6 +131,17 @@ img{max-width:100%}
   --good:#5ccb94; --bad:#ff9168; --warn:#f2c14e; --gold:#ffc61f;
   --lead:linear-gradient(135deg,#d8181b 0%,#a51c1c 55%,#6e1a1a 100%);
   --g-onepiece:#ff8a5c}
+/* 2e série des graphiques Vinted, choisie pour se distinguer de l'accent (daltonisme compris) dans chaque DA */
+:root{--s2:#b07a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s2:#e6a83a}}
+:root[data-theme="dark"]{--s2:#e6a83a}
+:root[data-palette="philou"]{--s2:#b98a00}
+@media (prefers-color-scheme:dark){:root[data-palette="philou"]:not([data-theme="light"]){--s2:#e4ab0c}}
+:root[data-palette="philou"][data-theme="dark"]{--s2:#e4ab0c}
+:root[data-mode="light"][data-mode]{--s2:#b07a00}
+:root[data-mode="dark"][data-mode]{--s2:#e6a83a}
+:root[data-palette="philou"][data-mode="light"][data-mode]{--s2:#b98a00}
+:root[data-palette="philou"][data-mode="dark"][data-mode]{--s2:#e4ab0c}
 :root[data-palette="philou"] .tile.lead{background:var(--lead);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
 :root[data-palette="philou"] .goal .gbar i{background:var(--gold)}
 :root[data-palette="philou"] .goal .gbar.done i{background:var(--good)}
@@ -284,6 +295,84 @@ ul.bal-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .vt-tr .b i{display:block;height:100%;border-radius:99px;background:var(--accent)}
 .vt-tr .v{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .vt-tr small{grid-column:1 / -1;color:var(--muted);font-size:.74rem;margin-top:-2px}
+/* Vinted : tableau de bord personnalisable (v73) */
+.vt-dash{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.vt-dash.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vt-dash .full{grid-column:1 / -1}
+.vt-card{min-width:0}
+.vt-card.bal-box{gap:10px}
+.vt-ch{display:flex;align-items:flex-start;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.vt-ch-t{min-width:0;flex:1 1 170px}
+.vt-ch-t h3{margin:0}
+.vt-ch-t p{margin:3px 0 0;font-size:.8rem;color:var(--muted)}
+.vt-ch-c{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.vt-ch-c select{font:inherit;font-size:.82rem;padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:auto;max-width:100%}
+.vt-x{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;border:0;background:none;color:var(--muted);cursor:pointer;padding:0;flex:none}
+.vt-x:hover{background:var(--sunk);color:var(--fg)}
+.vt-x svg{width:17px;height:17px}
+.vt-kpi{margin:0;min-width:0}
+.vt-kpi .vt-kh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.vt-kpi .vt-kh h4{margin:0}
+.vt-kpi .stats{margin:0}
+.stat.stat-go{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;border-style:dashed}
+.stat.stat-go:hover{border-color:var(--accent)}
+.vt-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--muted);margin:0}
+.vt-leg span{display:inline-flex;align-items:center;gap:6px}
+.vt-leg i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.vt-leg i.ln{height:3px;width:16px;border-radius:2px}
+.vt-leg .s1{background:var(--accent)} .vt-leg .s2{background:var(--s2)}
+.vt-empty{margin:0;padding:22px 0;text-align:center;color:var(--muted);font-size:.88rem}
+.vt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.vt-chips .fchip{padding:4px 11px;font-size:.78rem}
+.vt-svg text{font-family:var(--f-body)}
+.vt-svg .gl{stroke:var(--line);stroke-width:1}
+.vt-svg .g0{stroke:var(--muted);stroke-width:1;opacity:.55}
+.vt-svg .ax{fill:var(--muted);font-size:11px}
+.vt-svg .lb{fill:var(--fg);font-size:11px;font-weight:600}
+.vt-svg .s1{fill:var(--accent)} .vt-svg .s2{fill:var(--s2)} .vt-svg .neg{fill:var(--bad)}
+.vt-svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.vt-svg .ln.s1{stroke:var(--accent)} .vt-svg .ln.s2{stroke:var(--s2)}
+.vt-svg .ar{fill:var(--accent);opacity:.1}
+.vt-svg .dt{stroke:var(--surface);stroke-width:2}
+.vt-svg .xh{stroke:var(--muted);stroke-width:1;opacity:0}
+.vt-svg .pt{opacity:0}
+.wn-chart.hov .vt-svg .xh.on,.wn-chart.hov .vt-svg .pt.on{opacity:1}
+.vt-svg .ref{stroke:var(--muted);stroke-width:1;opacity:.55}
+.vt-svg .dot{transition:opacity .12s}
+.wn-chart.hov .vt-svg .dot{opacity:.3} .wn-chart.hov .vt-svg .dot.on{opacity:1}
+.vt-svg .hit{fill:transparent;cursor:pointer;outline:none}
+.vt-svg .hit:focus-visible{stroke:var(--accent);stroke-width:2}
+.vt-rank{column-width:300px;column-gap:28px}
+.vt-rank .vt-tr{break-inside:avoid}
+.vt-tr .n em{font-style:normal;font-family:var(--f-mono);color:var(--muted);font-weight:500;margin-right:6px}
+.vt-tr .b i.neg{background:var(--bad)}
+.vt-cust-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;font-size:.85rem}
+.vt-cust-btn svg{width:16px;height:16px}
+.vt-cust-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+.vt-cust-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+.vt-cust-l li{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:8px 6px 8px 12px;background:var(--bg);min-width:0}
+.vt-cust-l li.on{border-color:var(--accent);background:var(--surface)}
+.vt-sw{display:flex;flex-direction:row;align-items:center;gap:12px;flex:1;min-width:0;cursor:pointer;position:relative;font-weight:400;color:var(--fg);font-size:inherit;letter-spacing:0;text-transform:none;margin:0}
+.vt-sw input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.vt-sw-k{flex:none;width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;transition:background .15s}
+.vt-sw-k::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.vt-sw input:checked + .vt-sw-k{background:var(--accent)}
+.vt-sw input:checked + .vt-sw-k::after{transform:translateX(14px)}
+.vt-sw input:focus-visible + .vt-sw-k{outline:2px solid var(--accent);outline-offset:2px}
+.vt-sw-t{display:flex;flex-direction:column;min-width:0}
+.vt-sw-t b{font-weight:600;font-size:.9rem;color:var(--fg)}
+.vt-sw-t small{color:var(--muted);font-size:.76rem;line-height:1.35;font-weight:400}
+.vt-mv{display:flex;flex:none}
+.vt-mv .ico{width:30px;height:30px;padding:0;font-size:.95rem}
+.vt-mv .ico:disabled{opacity:.3;cursor:default;background:none}
+.vt-none{align-items:flex-start}
+.vt-none p{margin:0;color:var(--muted)}
+#vt-dash-say:empty{display:none}
+#vt-dash-say button{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:0 0 0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.vt-nop{font:inherit;font-family:var(--f-body);font-size:.78rem;font-weight:600;color:var(--warn);background:var(--sunk);border:1px dashed var(--line);border-radius:99px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.vt-nop:hover{border-color:var(--warn)}
+.vt-q-prev li.nop i{color:var(--warn)}
+@media (prefers-reduced-motion:reduce){ .vt-svg .dot,.vt-sw-k,.vt-sw-k::after{transition:none} }
 @media (max-width:480px){ .views button{flex-direction:column;gap:2px;font-size:.76rem;padding:7px 2px} }
 @media (prefers-reduced-motion:reduce){ .wn-chart .bar{transition:none} }
 .wn-imp-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
@@ -929,20 +1018,16 @@ td.zero{color:var(--muted)}
         <button type="button" class="fchip" data-per="year" aria-pressed="false">Cette année</button>
         <button type="button" class="fchip" data-per="all" aria-pressed="true">Tout</button>
       </div>
+      <button type="button" class="btn vt-cust-btn" id="vt-cust-btn" aria-expanded="false" aria-controls="vt-cust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.5"/><circle cx="10" cy="12" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg>Personnaliser</button>
     </div>
-    <div id="vt-kpis"></div>
-    <div class="bal-box" id="vt-chart-box" hidden>
-      <div class="wn-ch-head">
-        <h3 id="vt-ch-t">Ventes par mois</h3>
-        <label class="wn-ch-m">Afficher<select id="vt-metric"><option value="ca">Ventes (€)</option><option value="benef">Bénéfice</option><option value="n">Nombre de ventes</option></select></label>
-      </div>
-      <div class="wn-chart" id="vt-chart"></div>
-      <p class="wn-cap" id="vt-cap"></p>
+    <div class="bal-box vt-cust" id="vt-cust" hidden>
+      <div class="vt-ch"><div class="vt-ch-t"><h3>Personnaliser le tableau de bord</h3><p id="vt-cust-n"></p></div><div class="vt-ch-c"><button type="button" class="btn primary" id="vt-cust-x">Terminé</button></div></div>
+      <ul class="vt-cust-l" id="vt-cust-l"></ul>
+      <div class="actions"><button type="button" class="btn" id="vt-cust-def">Revenir à l’essentiel</button><button type="button" class="btn" id="vt-cust-all">Tout afficher</button></div>
+      <p class="hint">Les flèches changent l’ordre. Tu peux aussi masquer un bloc avec l’œil barré, en haut à droite de chaque bloc. Tes choix sont gardés pour la prochaine fois.</p>
     </div>
-    <div class="bal-box" id="vt-top-box" hidden>
-      <h3>Ce qui se vend le mieux</h3>
-      <div class="vt-top"><div><h4>Par marque</h4><div id="vt-top-m"></div></div><div><h4>Par catégorie</h4><div id="vt-top-c"></div></div><div id="vt-top-g-w" hidden><h4>Par grade</h4><div id="vt-top-g"></div></div><div id="vt-top-r-w" hidden><h4>Par modèle</h4><div id="vt-top-r"></div></div></div>
-    </div>
+    <p class="bal-say" id="vt-dash-say" aria-live="polite"></p>
+    <div class="vt-dash" id="vt-dash"></div>
     <form class="bal-box" id="vt-f" novalidate>
       <h3 id="vt-f-t">Ajouter une annonce</h3>
       <div class="wn-row">
@@ -954,7 +1039,7 @@ td.zero{color:var(--muted)}
         <label>Taille<input id="vt-taille" maxlength="20" autocomplete="off" placeholder="Ex. M, 42, 38/40"></label>
         <label>État<select id="vt-etat"><option value="">—</option><option>Neuf avec étiquette</option><option>Neuf sans étiquette</option><option>Très bon état</option><option>Bon état</option><option>Satisfaisant</option></select></label>
         <label>Grade<select id="vt-grade"><option value="">—</option><option>Grade A</option><option>Grade B</option></select></label>
-        <label>Prix affiché (€)<input id="vt-prix" inputmode="decimal" autocomplete="off" placeholder="25" required></label>
+        <label>Prix affiché (€)<input id="vt-prix" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
         <label>Mis en ligne le<input id="vt-date" type="date" required></label>
         <label>Coût d’achat (€)<input id="vt-cout" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
         <label>Boosts / vitrine (€)<input id="vt-frais" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
@@ -1014,11 +1099,12 @@ td.zero{color:var(--muted)}
           <button type="button" class="fchip" data-show="enligne" aria-pressed="true">En ligne</button>
           <button type="button" class="fchip" data-show="vendu" aria-pressed="false">Vendues</button>
           <button type="button" class="fchip" data-show="all" aria-pressed="false">Toutes</button>
+          <button type="button" class="fchip" data-show="sansprix" aria-pressed="false" hidden>Sans prix <span class="num" id="vt-nop-n"></span></button>
         </div>
       </div>
       <div id="vt-list"></div>
     </div>
-    <p class="bal-note">Vinted ne prend aucune commission aux vendeurs : l’acheteur paie les frais Vinted et le port. Tu touches donc le prix de vente ; seuls les boosts et la vitrine sont des dépenses. Bénéfice = prix de vente − coût d’achat − boosts, calculé pour les ventes où tu as mis le coût d’achat. Les ventes sont comptées à leur date de vente, les annonces à leur date de mise en ligne. Ces ventes ne sont pas ajoutées aux ventes du Stock.</p>
+    <p class="bal-note">Vinted ne prend aucune commission aux vendeurs : l’acheteur paie les frais Vinted et le port. Tu touches donc le prix de vente ; seuls les boosts et la vitrine sont des dépenses. Bénéfice = prix de vente − coût d’achat − boosts, calculé pour les ventes où tu as mis le coût d’achat. Le prix affiché est facultatif : une annonce sans prix compte dans le nombre d’annonces, mais dans aucun montant ni dans la remise. Les ventes sont comptées à leur date de vente, les annonces à leur date de mise en ligne. Ces ventes ne sont pas ajoutées aux ventes du Stock.</p>
   </section>
   <footer class="foot">
     <section class="backup" aria-label="Apparence">
@@ -1094,8 +1180,9 @@ td.zero{color:var(--muted)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 72 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 73 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v73</span><span>Vinted : prix affiché facultatif (filtre « Sans prix » pour le compléter plus tard, sans fausser les montants) et tableau de bord personnalisable — bouton « Personnaliser » pour afficher, masquer et ranger chaque bloc ; nouveaux graphiques : progression cumulée, mises en ligne et ventes, annonces en ligne, délai de vente, âge des annonces, prix affiché et prix de vente, jours de vente ; classement par marque, catégorie, modèle, taille, grade ou état.</span></li>
         <li><span class="v">v72</span><span>Vinted : saisie rapide plus courte — la référence une seule fois (« 569 »), puis juste « 3034 » pour W30 L34 ; « 3034 25 » avec le prix, « 3034 x2 » pour deux pareils, « 5693034 » d&#x27;un coup. Pavé numérique intégré sur téléphone (chiffres, espace et « Article suivant » au même endroit) et brouillon gardé si tu fermes l&#x27;appli.</span></li>
         <li><span class="v">v71</span><span>Vinted : « Saisie rapide » — une ligne par article (référence, W, L et prix si tu veux, ex. « 569 30 34 »), avec la marque (Levi&#x27;s par défaut), la catégorie, l&#x27;état, le grade et le coût communs. Nouveau champ « Modèle / réf. » et classement « Par modèle ».</span></li>
         <li><span class="v">v70</span><span>Vinted : grade A ou B seulement, et la marque se choisit dans une liste déroulante (marques courantes, puis tes propres marques ; « Autre marque… » pour en taper une nouvelle).</span></li>
@@ -2352,12 +2439,13 @@ td.zero{color:var(--muted)}
 
   // ---- Vinted : annonces et ventes (lignes « vinted » rangées avec le reste des données)
   S.vtEdit=null;
-  const vtItems = () => S.raw.filter(e=>e.kind==='vinted' && typeof e.prix==='number');
+  const vtItems = () => S.raw.filter(e=>e.kind==='vinted');
+  const vtHasP = a => typeof a.prix==='number';
   const vtSold = a => a.statut==='vendu' && typeof a.pv==='number';
   const vtProfit = a => vtSold(a) && typeof a.cout==='number' ? wnR2(a.pv - a.cout - (a.frais||0)) : null;
   const vtDays = (a,b) => (a && b) ? Math.max(0, Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)) : null;
   const vtIn = (d, r) => !r || (!!d && d>=r[0] && d<=r[1]);
-  const VT_PER={'7':1,'30':1,'90':1,'year':1,'all':1}, VT_SHOW={enligne:1,vendu:1,all:1};
+  const VT_PER={'7':1,'30':1,'90':1,'year':1,'all':1}, VT_SHOW={enligne:1,vendu:1,all:1,sansprix:1};
   { let v={}; try{ v=JSON.parse(localStorage.getItem('vt-view')||'{}')||{}; }catch(e){}
     S.vtPer = VT_PER[v.per] ? v.per : 'all'; S.vtShow = VT_SHOW[v.show] ? v.show : 'enligne'; S.vtMetric = ['ca','benef','n'].includes(v.metric) ? v.metric : 'ca'; }
   function vtSave(){ try{ localStorage.setItem('vt-view', JSON.stringify({per:S.vtPer, show:S.vtShow, metric:S.vtMetric})); }catch(e){} }
@@ -2365,11 +2453,11 @@ td.zero{color:var(--muted)}
   function vtStatusUI(){ const sold=$('vt-st').value==='vendu'; $('vt-pv-w').hidden=!sold; $('vt-dv-w').hidden=!sold;
     if(sold){ if(!$('vt-pv').value) $('vt-pv').value=$('vt-prix').value; if(!$('vt-dv').value) $('vt-dv').value=todayISO(); } }
   function vtReset(){ S.vtEdit=null; $('vt-f').reset(); vtSetBrand(''); $('vt-date').value=todayISO(); $('vt-f-t').textContent='Ajouter une annonce'; $('vt-submit').textContent='Ajouter l’annonce'; $('vt-cancel').hidden=true; vtStatusUI(); }
-  function vtFill(a, sell){ S.vtEdit=a._id; $('vt-titre').value=a.titre||''; vtCatOpt(a.cat); $('vt-cat').value=a.cat||'Autre'; vtSetBrand(a.marque); $('vt-ref').value=a.ref||''; $('vt-taille').value=a.taille||''; $('vt-etat').value=a.etat||''; vtOpt('vt-grade', a.grade); $('vt-grade').value=a.grade||''; $('vt-prix').value=wnNumIn(a.prix); $('vt-date').value=a.date||'';
+  function vtFill(a, sell, focusPrix){ S.vtEdit=a._id; $('vt-titre').value=a.titre||''; vtCatOpt(a.cat); $('vt-cat').value=a.cat||'Autre'; vtSetBrand(a.marque); $('vt-ref').value=a.ref||''; $('vt-taille').value=a.taille||''; $('vt-etat').value=a.etat||''; vtOpt('vt-grade', a.grade); $('vt-grade').value=a.grade||''; $('vt-prix').value=wnNumIn(a.prix); $('vt-date').value=a.date||'';
     $('vt-cout').value=wnNumIn(a.cout); $('vt-frais').value=wnNumIn(a.frais); $('vt-st').value=sell?'vendu':(a.statut||'enligne');
     $('vt-pv').value=wnNumIn(a.pv); $('vt-dv').value=a.dv||''; $('vt-note').value=a.note||'';
     vtStatusUI(); $('vt-f-t').textContent= sell ? 'Marquer comme vendu' : 'Modifier l’annonce'; $('vt-submit').textContent='Enregistrer'; $('vt-cancel').hidden=false; vtSay('');
-    $('vt-f').scrollIntoView({behavior:'smooth', block:'start'}); if(sell) setTimeout(()=>{ try{ $('vt-pv').focus({preventScroll:true}); $('vt-pv').select(); }catch(e){} }, 350); }
+    $('vt-f').scrollIntoView({behavior:'smooth', block:'start'}); if(sell || focusPrix) setTimeout(()=>{ try{ const f=$(sell?'vt-pv':'vt-prix'); f.focus({preventScroll:true}); f.select(); }catch(e){} }, 350); }
   // une ancienne annonce peut avoir une catégorie hors liste : on l'ajoute pour ne pas la perdre
   // Marques proposées dans la liste déroulante (les tiennes s'ajoutent toutes seules)
   const VT_BRANDS=["Adidas", "Alpha Industries", "Arc'teryx", "Asics", "Avirex", "Barbour", "Belstaff", "Billabong", "Burberry", "Calvin Klein", "Canada Goose", "Carhartt", "Champion", "Columbia", "Converse", "Diesel", "Dickies", "Ellesse", "Evisu", "Fila", "Fred Perry", "Gap", "Guess", "H&M", "Harley-Davidson", "Helly Hansen", "Hugo Boss", "Jordan", "Kappa", "Kenzo", "Lacoste", "Lee", "Levi's", "Lyle & Scott", "Moncler", "Napapijri", "Nautica", "New Balance", "Nike", "Patagonia", "Puma", "Quiksilver", "Ralph Lauren", "Reebok", "Salomon", "Schott", "Sergio Tacchini", "Stone Island", "Stüssy", "Supreme", "The North Face", "Timberland", "Tommy Hilfiger", "Umbro", "Vans", "Von Dutch", "Wrangler", "Zara"];
@@ -2393,7 +2481,7 @@ td.zero{color:var(--muted)}
   $('vt-cancel').addEventListener('click', ()=>{ vtReset(); vtSay(''); });
   $('vt-f').addEventListener('submit', async e=>{ e.preventDefault();
     const titre=$('vt-titre').value.trim(); if(!titre){ vtSay('Indique l’article.', true); $('vt-titre').focus(); return; }
-    const prix=wnNum($('vt-prix').value); if(prix===null || isNaN(prix)){ vtSay('Indique le prix affiché, par exemple 25.', true); $('vt-prix').focus(); return; }
+    const prix=wnNum($('vt-prix').value); if(Number.isNaN(prix) || (prix!==null && prix<0)){ vtSay('Je n’arrive pas à lire le prix affiché (tu peux aussi le laisser vide).', true); $('vt-prix').focus(); return; }
     const date=$('vt-date').value; if(!date){ vtSay('Indique la date de mise en ligne.', true); $('vt-date').focus(); return; }
     const st=$('vt-st').value;
     const f={cout:[wnNum($('vt-cout').value),'le coût d’achat','vt-cout'], frais:[wnNum($('vt-frais').value),'les boosts','vt-frais']};
@@ -2404,127 +2492,408 @@ td.zero{color:var(--muted)}
     if(dv && dv<date){ vtSay('La date de vente est avant la mise en ligne : vérifie les dates.', true); $('vt-dv').focus(); return; }
     if(!S.col){ vtSay('L’enregistrement n’est pas disponible dans ce navigateur.', true); return; }
     const prev = S.vtEdit ? S.raw.find(x=>x._id===S.vtEdit) : null;
-    const d={kind:'vinted', titre, cat:$('vt-cat').value, prix, date, statut:st, note:$('vt-note').value.trim(), t: prev && prev.t ? prev.t : Date.now()};
+    const d={kind:'vinted', titre, cat:$('vt-cat').value, date, statut:st, note:$('vt-note').value.trim(), t: prev && prev.t ? prev.t : Date.now()};
+    if(prix!==null) d.prix=prix;   // sans prix : à compléter plus tard
     const marque=vtBrand(), taille=$('vt-taille').value.trim(), etat=$('vt-etat').value; if(marque) d.marque=marque; const ref=$('vt-ref').value.trim(); if(ref) d.ref=ref; if(taille) d.taille=taille; if(etat) d.etat=etat; const grade=$('vt-grade').value; if(grade) d.grade=grade;
     for(const k in f) if(f[k][0]!==null) d[k]=f[k][0];
     if(dv) d.dv=dv;
     const id = S.vtEdit || ('vt-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
     try{ await S.col.doc(id).set(d); }catch(err){ vtSay(errText(err), true); return; }
-    vtReset(); vtSay(prev ? (st==='vendu' && prev.statut!=='vendu' ? 'Vente enregistrée.' : 'Annonce modifiée.') : (st==='vendu' ? 'Vente enregistrée.' : 'Annonce ajoutée.'));
+    vtReset(); vtSay((prev ? (st==='vendu' && prev.statut!=='vendu' ? 'Vente enregistrée.' : 'Annonce modifiée.') : (st==='vendu' ? 'Vente enregistrée.' : 'Annonce ajoutée.')) + (prix===null && st!=='vendu' ? ' Sans prix pour l’instant : tu le retrouves avec le filtre « Sans prix ».' : ''));
   });
   $('vt-per').addEventListener('click', e=>{ const b=e.target.closest('button[data-per]'); if(!b) return; S.vtPer=b.dataset.per; vtSave(); renderVt(); });
   $('vt-show').addEventListener('click', e=>{ const b=e.target.closest('button[data-show]'); if(!b) return; S.vtShow=b.dataset.show; vtSave(); renderVt(); });
-  $('vt-metric').addEventListener('change', ()=>{ S.vtMetric=$('vt-metric').value; vtSave(); renderVt(); });
   $('vt-list').addEventListener('click', async e=>{
     const sell=e.target.closest('[data-vt-sell]'); if(sell){ const a=S.raw.find(x=>x._id===sell.dataset.vtSell); if(a) vtFill(a, true); return; }
+    const pz=e.target.closest('[data-vt-price]'); if(pz){ const a=S.raw.find(x=>x._id===pz.dataset.vtPrice); if(a) vtFill(a, false, true); return; }
     const ed=e.target.closest('[data-vt-edit]'); if(ed){ const a=S.raw.find(x=>x._id===ed.dataset.vtEdit); if(a) vtFill(a, false); return; }
     const del=e.target.closest('[data-vt-del]'); if(!del) return;
     if(del.dataset.armed!=='1'){ del.dataset.armed='1'; del.textContent='Confirmer ?'; setTimeout(()=>{ if(del.isConnected){ del.dataset.armed=''; del.textContent='Suppr.'; } }, 3500); return; }
     const id=del.dataset.vtDel; try{ await S.col.doc(id).delete(); if(S.vtEdit===id) vtReset(); vtSay('Annonce supprimée.'); }catch(err){ vtSay(errText(err), true); }
   });
-  // Graphique : ventes par mois (une série)
-  const VT_M={ ca:{t:'Ventes par mois', ax:v=>wnEur0(v), fmt:v=>eur(v)}, benef:{t:'Bénéfice par mois', ax:v=>wnEur0(v), fmt:v=>sgn(v)}, n:{t:'Nombre de ventes par mois', ax:v=>wnInt0(v), fmt:v=>wnInt0(v)} };
-  let vtBuckets=[];
-  function vtChart(B, key){
-    vtBuckets=B; const M=VT_M[key];
-    const box=$('vt-chart'), W=Math.max(300, Math.min(1100, box.clientWidth||700)), H=210, L=56, R=6, T=24, Bm=30;
-    const vals=B.map(b=>b[key]||0), max=Math.max(...vals, 1), min=Math.min(0, ...vals), step=wnNice(Math.max(max, -min)/3);
-    const top=Math.max(step, Math.ceil(max/step)*step), bot=min<0 ? Math.floor(min/step)*step : 0;
-    const y=v=>T+(H-T-Bm)*((top-v)/(top-bot)), y0=y(0), n=B.length, slot=(W-L-R)/n, bw=Math.max(6, Math.min(48, slot*0.62));
-    let g='';
-    for(let v=bot; v<=top+1e-9; v+=step){ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" style="stroke:var(--line)" ${v?'stroke-dasharray="2 4"':''}/><text x="${L-8}" y="${(y(v)+4).toFixed(1)}" font-size="11" text-anchor="end" style="fill:var(--muted)">${M.ax(v)}</text>`; }
-    const iMax=vals.reduce((b,v,i)=>v>vals[b]?i:b,0), every = slot<34 ? Math.ceil(34/slot) : 1;
-    let bars='', labs='', hits='';
-    B.forEach((b,i)=>{ const v=vals[i], x=L+slot*i+(slot-bw)/2, ya=y(Math.max(v,0)), yb=y(Math.min(v,0)), h=yb-ya, r=Math.min(4, h/2, bw/2);
-      if(h>0.5){ bars += v>=0
-        ? `<path class="bar" data-b="${i}" d="M${x.toFixed(1)},${yb.toFixed(1)}V${(ya+r).toFixed(1)}Q${x.toFixed(1)},${ya.toFixed(1)} ${(x+r).toFixed(1)},${ya.toFixed(1)}H${(x+bw-r).toFixed(1)}Q${(x+bw).toFixed(1)},${ya.toFixed(1)} ${(x+bw).toFixed(1)},${(ya+r).toFixed(1)}V${yb.toFixed(1)}Z" style="fill:var(--accent)"/>`
-        : `<path class="bar" data-b="${i}" d="M${x.toFixed(1)},${ya.toFixed(1)}V${(yb-r).toFixed(1)}Q${x.toFixed(1)},${yb.toFixed(1)} ${(x+r).toFixed(1)},${yb.toFixed(1)}H${(x+bw-r).toFixed(1)}Q${(x+bw).toFixed(1)},${yb.toFixed(1)} ${(x+bw).toFixed(1)},${(yb-r).toFixed(1)}V${ya.toFixed(1)}Z" style="fill:var(--bad)"/>`; }
-      if(v && (i===iMax || (i===n-1 && n>1))) labs+=`<text x="${(x+bw/2).toFixed(1)}" y="${(v>=0?ya-6:yb+14).toFixed(1)}" font-size="11" font-weight="600" text-anchor="middle" style="fill:var(--fg)">${M.ax(v)}</text>`;
-      if((n-1-i)%every===0) labs+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-10}" font-size="11" text-anchor="middle" style="fill:var(--muted)">${b.lbl}</text>`;
-      hits+=`<rect data-i="${i}" x="${(L+slot*i).toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${(H-T-Bm+8).toFixed(1)}" style="fill:transparent" tabindex="0" role="img" aria-label="${balEsc(b.full+' : '+M.fmt(v))}"/>`; });
-    return `<svg viewBox="0 0 ${W} ${H}" aria-label="${balEsc(M.t)}">${g}${bars}${labs}${hits}</svg><div class="wn-tip" id="vt-tip" hidden></div>`;
-  }
-  function vtTip(i){ const box=$('vt-chart'), tip=$('vt-tip'); if(!tip) return;
-    box.classList.toggle('hov', i!=null); box.querySelectorAll('.bar').forEach(b=>b.classList.toggle('on', b.dataset.b===String(i)));
-    if(i==null){ tip.hidden=true; return; } const b=vtBuckets[i]; if(!b){ tip.hidden=true; return; }
-    tip.innerHTML=`<b>${balEsc(b.full)}</b><div><span>Ventes</span><i>${eur(b.ca)}</i></div><div><span>Nombre</span><i>${b.n}</i></div>`+(b.nb?`<div><span>Bénéfice</span><i>${sgn(b.benef)}</i></div>`:'');
-    tip.hidden=false;
-    const r=box.querySelector(`rect[data-i="${i}"]`), bb=box.getBoundingClientRect(), rb=r.getBoundingClientRect();
-    let left=rb.left-bb.left+rb.width/2-tip.offsetWidth/2; left=Math.max(0, Math.min(bb.width-tip.offsetWidth, left));
-    tip.style.left=left+'px'; tip.style.top=Math.max(0, rb.top-bb.top-tip.offsetHeight+18)+'px'; }
-  $('vt-chart').addEventListener('pointerover', e=>{ const r=e.target.closest('rect[data-i]'); if(r) vtTip(+r.dataset.i); });
-  $('vt-chart').addEventListener('pointerleave', ()=>vtTip(null));
-  $('vt-chart').addEventListener('focusin', e=>{ const r=e.target.closest('rect[data-i]'); if(r) vtTip(+r.dataset.i); });
-  $('vt-chart').addEventListener('focusout', ()=>vtTip(null));
   function vtAgg(all, r){
     const sold=all.filter(a=>vtSold(a) && vtIn(a.dv, r)), listed=all.filter(a=>vtIn(a.date, r));
     const ca=sold.reduce((s,a)=>s+a.pv,0), wc=sold.filter(a=>typeof a.cout==='number');
     const profit=wc.length ? wc.reduce((s,a)=>s+vtProfit(a),0) : null, base=wc.reduce((s,a)=>s+a.pv,0);
-    const disc=sold.filter(a=>a.prix>0), d=sold.map(a=>vtDays(a.date,a.dv)).filter(x=>x!=null);
+    const disc=sold.filter(a=>vtHasP(a) && a.prix>0), d=sold.map(a=>vtDays(a.date,a.dv)).filter(x=>x!=null);
     return { n:sold.length, ca, aov: sold.length ? ca/sold.length : null, profit, profitN:wc.length, marge: profit!=null && base ? profit/base : null,
       remise: disc.length ? disc.reduce((s,a)=>s+Math.max(0, 1-a.pv/a.prix),0)/disc.length : null, delai: d.length ? d.reduce((s,x)=>s+x,0)/d.length : null,
       listed:listed.length, rate: listed.length ? listed.filter(vtSold).length/listed.length : null, frais: listed.reduce((s,a)=>s+(a.frais||0),0) };
   }
-  function renderVt(){
-    if(!$('vt')) return;
-    document.querySelectorAll('#vt-per button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.per===S.vtPer)));
-    document.querySelectorAll('#vt-show button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.show===S.vtShow)));
-    const all=vtItems(), r=wnRange(S.vtPer,false), rp=S.vtPer==='all'?null:wnRange(S.vtPer,true);
-    const a=vtAgg(all, r), p=rp ? vtAgg(all, rp) : null, pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
-    const vs = S.vtPer==='year' ? 'vs l’an dernier' : `vs les ${S.vtPer} j d’avant`;
-    const D=(k)=>{ if(!p || a[k]==null || p[k]==null || !p[k]) return null; const q=(a[k]-p[k])/Math.abs(p[k]); if(!isFinite(q)) return null; const n=Math.round(Math.abs(q)*100); return {t:`${q>=0?'▲':'▼'} ${n} % ${vs}`, c: n===0?'':(q>0?'pos':'neg')}; };
-    const on=all.filter(x=>x.statut!=='vendu'), onL=on.filter(x=>x.statut!=='reserve'), res=on.filter(x=>x.statut==='reserve');
-    const grp=(t,arr)=>{ const x=arr.filter(Boolean); return x.length?`<section class="wn-grp"><h4>${t}</h4><div class="stats">${x.join('')}</div></section>`:''; };
-    $('vt-kpis').innerHTML = all.length ? grp('Ventes', [
-        wnTile('Ventes', eur(a.ca), pl(a.n,'article')+' vendu'+(a.n>1?'s':''), {d:D('ca')}),
-        a.profit!=null ? wnTile('Bénéfice', sgn(a.profit), (a.marge!=null?`marge ${wnPct(a.marge)}`:'')+(a.profitN<a.n?` · sur ${pl(a.profitN,'vente')} avec coût`:''), {c:a.profit>=0?'pos':'neg', d:D('profit')}) : '',
+
+  // ---- Vinted : tableau de bord (blocs à afficher ou masquer, dans l'ordre choisi ; réglages gardés)
+  const VT_CARDS=[
+    {id:'kpi-v', t:'Chiffres clés · ventes', ty:'Chiffres', d:'Ventes, bénéfice, panier moyen, remise, boosts', def:1, kpi:1},
+    {id:'kpi-a', t:'Chiffres clés · annonces', ty:'Chiffres', d:'En ligne, sans prix, taux et délai de vente, annonces qui traînent', def:1, kpi:1},
+    {id:'mois', t:'Évolution des ventes', ty:'Barres', d:'Ventes, bénéfice, marge, nombre ou panier moyen dans le temps', def:1, full:1},
+    {id:'cumul', t:'Progression cumulée', ty:'Courbes', d:'Ventes et bénéfice additionnés depuis le début de la période', def:0},
+    {id:'flux', t:'Mises en ligne et ventes', ty:'Barres groupées', d:'Ce qui entre et ce qui sort, côte à côte', def:0},
+    {id:'stock', t:'Annonces en ligne', ty:'Courbe', d:'Combien d’annonces, ou quelle valeur, tu as en ligne au fil du temps', def:0},
+    {id:'top', t:'Ce qui se vend le mieux', ty:'Classement', d:'Par marque, catégorie, modèle, taille, grade ou état', def:1, full:1},
+    {id:'delai', t:'Délai de vente', ty:'Histogramme', d:'En combien de jours tes articles partent', def:0},
+    {id:'age', t:'Âge des annonces en ligne', ty:'Histogramme', d:'Depuis combien de temps tes annonces attendent', def:0},
+    {id:'remise', t:'Prix affiché et prix de vente', ty:'Nuage de points', d:'Ce que tu lâches en négociation, vente par vente', def:0},
+    {id:'jours', t:'Jours de vente', ty:'Barres', d:'Les jours de la semaine où tu vends le plus', def:0},
+  ];
+  const VT_CARD=Object.fromEntries(VT_CARDS.map(c=>[c.id,c]));
+  const VT_OPT0={mois:'ca', topDim:'marque', topBy:'ca', stock:'n'};
+  function vtDashDef(){ return {order:VT_CARDS.map(c=>c.id), on:Object.fromEntries(VT_CARDS.map(c=>[c.id,!!c.def])), opt:{...VT_OPT0}}; }
+  // réglages lus (ou venus d'une ancienne version) : on garde ce qui est valable, les nouveaux blocs prennent leur place par défaut
+  function vtDashFix(p){
+    const d=vtDashDef(); if(!p || typeof p!=='object') return d;
+    const order=(Array.isArray(p.order)?p.order:[]).filter((id,i,a)=>VT_CARD[id] && a.indexOf(id)===i);
+    d.order.forEach((id,k)=>{ if(order.includes(id)) return; let at=0; for(let j=k-1;j>=0;j--){ const q=order.indexOf(d.order[j]); if(q>=0){ at=q+1; break; } } order.splice(at,0,id); });
+    const on={}; VT_CARDS.forEach(c=>{ on[c.id] = p.on && typeof p.on[c.id]==='boolean' ? p.on[c.id] : !!c.def; });
+    return {order, on, opt:{...VT_OPT0, ...(p.opt && typeof p.opt==='object' ? p.opt : {})}};
+  }
+  S.vtDash=vtDashDef(); if(S.vtMetric) S.vtDash.opt.mois=S.vtMetric;
+  try{ const p=JSON.parse(localStorage.getItem('vt-dash')||'null'); if(p) S.vtDash=vtDashFix(p); }catch(e){}
+  function vtDashSave(){ try{ localStorage.setItem('vt-dash', JSON.stringify(S.vtDash)); }catch(e){} if(S.prefSave) S.prefSave({vtDash:S.vtDash}); }
+  // version Claude : réglages relus depuis ton espace de données
+  S.prefApply = p => { if(!p || !p.vtDash) return; S.vtDash=vtDashFix(p.vtDash); if(!$('vt-cust').hidden) vtCustUI(); if(S.view==='vinted') renderVt(); };
+
+  // ---- petits outils de dessin (SVG à la largeur réelle du bloc)
+  const VT_TIP={}, vtF = n => (Math.round(n*10)/10).toString();
+  const vtJ = v => `${String(Math.round(v*10)/10).replace('.',',')} j`;
+  const vtPl = (n,w)=>`${n} ${w}${n>1?'s':''}`;
+  const VT_JOURS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+  const VT_EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.7 17.7 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function vtTipH(title, rows){ return `<b>${balEsc(title)}</b>`+rows.filter(Boolean).map(([k,v])=>`<div><span>${k}</span><i>${v}</i></div>`).join(''); }
+  function vtcScale(vals, H, T, Bm, int){
+    const max=Math.max(0,...vals), min=Math.min(0,...vals), span=Math.max(max,-min);
+    let step=span>0 ? wnNice(span/3) : 1; if(int) step=Math.max(1, Math.round(step));
+    const top=max>0 ? Math.ceil(max/step-1e-9)*step : (min<0 ? 0 : step), bot=min<0 ? Math.floor(min/step+1e-9)*step : 0;
+    return {top, bot, step, y:v=>T+(H-T-Bm)*((top-v)/((top-bot)||1))};
+  }
+  function vtcGrid(sc, L, W, R, ax){ let g='';
+    for(let k=0;k<40;k++){ const v=sc.bot+k*sc.step; if(v>sc.top+sc.step*1e-6) break; const z=Math.abs(v)<sc.step*1e-6, yy=sc.y(z?0:v);
+      g+=`<line x1="${L}" x2="${vtF(W-R)}" y1="${vtF(yy)}" y2="${vtF(yy)}" class="${z?'g0':'gl'}"/><text x="${L-8}" y="${vtF(yy+4)}" class="ax" text-anchor="end">${ax(z?0:v)}</text>`; }
+    return g; }
+  const vtcL = (sc, ax) => Math.max(30, Math.max(ax(sc.top).length, ax(sc.bot).length)*6.3+12);
+  function vtcBarPath(x, w, ya, yb, up, cls, i){ const h=yb-ya; if(h<0.5) return ''; const r=Math.min(4, h, w/2), X=vtF(x), X2=vtF(x+w), A=vtF(ya), B=vtF(yb);
+    return up ? `<path class="bar ${cls}" data-b="${i}" d="M${X},${B}V${vtF(ya+r)}Q${X},${A} ${vtF(x+r)},${A}H${vtF(x+w-r)}Q${X2},${A} ${X2},${vtF(ya+r)}V${B}Z"/>`
+              : `<path class="bar ${cls}" data-b="${i}" d="M${X},${A}V${vtF(yb-r)}Q${X},${B} ${vtF(x+r)},${B}H${vtF(x+w-r)}Q${X2},${B} ${X2},${vtF(yb-r)}V${A}Z"/>`; }
+  // barres : une série, ou deux côte à côte (séparées par 2 px)
+  function vtcBars(W, B, ser, o){
+    const H=o.H||200, T=20, Bm=26, R=6, n=Math.max(B.length,1);
+    const sc=vtcScale(B.flatMap(b=>ser.map(s=>+b[s.k]||0)), H, T, Bm, o.int), L=vtcL(sc, o.ax);
+    const slot=(W-L-R)/n, ns=ser.length, gap=2, bw=Math.max(2, Math.min(24, (slot*0.72-gap*(ns-1))/ns)), gw=bw*ns+gap*(ns-1), y0=sc.y(0);
+    const v0=B.map(b=>+b[ser[0].k]||0), iMax=v0.reduce((m,v,i)=>v>v0[m]?i:m,0), iMin=v0.reduce((m,v,i)=>v<v0[m]?i:m,0);
+    const every=Math.max(1, Math.ceil((o.lw||42)/slot));
+    let bars='', labs='', hits='';
+    B.forEach((b,i)=>{ const xs=L+slot*i+(slot-gw)/2;
+      ser.forEach((s,j)=>{ const v=+b[s.k]||0, x=xs+j*(bw+gap), yv=sc.y(v); bars+=vtcBarPath(x, bw, Math.min(yv,y0), Math.max(yv,y0), v>=0, v<0 && s.neg ? 'neg' : s.cls, i); });
+      if(ns===1){ const v=v0[i], lastOk=i===n-1 && n>1 && (n-1-iMax)*slot>44;
+        if(v && (i===iMax || (v<0 && i===iMin) || lastOk)) labs+=`<text x="${vtF(xs+gw/2)}" y="${vtF(v>=0?sc.y(v)-6:sc.y(v)+14)}" class="lb" text-anchor="middle">${o.ax(v)}</text>`; }
+      if((n-1-i)%every===0) labs+=`<text x="${vtF(L+slot*i+slot/2)}" y="${H-8}" class="ax" text-anchor="middle">${balEsc(b.lbl)}</text>`;
+      hits+=`<rect class="hit" data-i="${i}" x="${vtF(L+slot*i)}" y="${T}" width="${vtF(slot)}" height="${H-T-Bm+6}" tabindex="0" role="img" aria-label="${balEsc(b.full+' : '+ser.map(s=>(s.name?s.name+' ':'')+(s.f||o.ax)(+b[s.k]||0)).join(', '))}"/>`; });
+    return `<svg class="vt-svg" viewBox="0 0 ${vtF(W)} ${H}" role="group" aria-label="${balEsc(o.title||'')}">${vtcGrid(sc,L,W,R,o.ax)}${bars}${labs}${hits}</svg>`;
+  }
+  // courbes : 1 ou 2 séries, valeur au bout, repère vertical au survol
+  function vtcLine(W, B, ser, o){
+    const H=o.H||200, T=14, Bm=26, n=B.length;
+    const sc=vtcScale(B.flatMap(b=>ser.map(s=>+b[s.k]||0)), H, T, Bm, o.int), L=vtcL(sc, o.ax);
+    const endTxt=ser.map(s=>(s.f||o.ax)(+B[n-1][s.k]||0)), R=Math.max(14, Math.max(...endTxt.map(t=>t.length))*6.3+14);
+    const x=i=> n>1 ? L+(W-L-R)*i/(n-1) : L+(W-L-R)/2, y0=sc.y(0), stepX=n>1?(W-L-R)/(n-1):(W-L-R);
+    let out='';
+    if(o.area && n>1){ const k=ser[0].k; out+=`<path class="ar" d="M${vtF(x(0))},${vtF(y0)}${B.map((b,i)=>`L${vtF(x(i))},${vtF(sc.y(+b[k]||0))}`).join('')}L${vtF(x(n-1))},${vtF(y0)}Z"/>`; }
+    ser.forEach(s=>{ if(n>1) out+=`<path class="ln ${s.cls}" d="${B.map((b,i)=>`${i?'L':'M'}${vtF(x(i))},${vtF(sc.y(+b[s.k]||0))}`).join('')}"/>`; });
+    const ends=ser.map((s,j)=>({s, t:endTxt[j], yy:sc.y(+B[n-1][s.k]||0)}));
+    ends.forEach(e=>{ out+=`<circle class="dt ${e.s.cls}" cx="${vtF(x(n-1))}" cy="${vtF(e.yy)}" r="4"/>`; });
+    let prevY=null; ends.slice().sort((a,b)=>a.yy-b.yy).forEach(e=>{ if(prevY!=null && e.yy-prevY<13) return; prevY=e.yy; out+=`<text x="${vtF(x(n-1)+9)}" y="${vtF(e.yy+4)}" class="lb">${e.t}</text>`; });
+    const every=Math.max(1, Math.ceil((o.lw||42)/stepX));
+    let hov='', labs='', hits='';
+    B.forEach((b,i)=>{ const xi=x(i), a=Math.max(L-4, xi-stepX/2), z=Math.min(W-R+4, xi+stepX/2);
+      hov+=`<line class="xh" data-b="${i}" x1="${vtF(xi)}" x2="${vtF(xi)}" y1="${T}" y2="${vtF(H-Bm)}"/>`+ser.map(s=>`<circle class="dt pt ${s.cls}" data-b="${i}" cx="${vtF(xi)}" cy="${vtF(sc.y(+b[s.k]||0))}" r="4"/>`).join('');
+      if((n-1-i)%every===0) labs+=`<text x="${vtF(xi)}" y="${H-8}" class="ax" text-anchor="${n>1&&i===0?'start':'middle'}">${balEsc(b.lbl)}</text>`;
+      hits+=`<rect class="hit" data-i="${i}" data-side="1" x="${vtF(a)}" y="${T}" width="${vtF(Math.max(1,z-a))}" height="${H-T-Bm+6}" tabindex="0" role="img" aria-label="${balEsc(b.full+' : '+ser.map(s=>s.name+' '+(s.f||o.ax)(+b[s.k]||0)).join(', '))}"/>`; });
+    return `<svg class="vt-svg" viewBox="0 0 ${vtF(W)} ${H}" role="group" aria-label="${balEsc(o.title||'')}">${vtcGrid(sc,L,W,R,o.ax)}${out}${labs}${hov}${hits}</svg>`;
+  }
+  // nuage de points : prix affiché (horizontal) / prix de vente (vertical), même échelle, diagonale = vendu au prix affiché
+  function vtcScatter(W, P, o){
+    const H=o.H||230, T=12, Bm=30, R=12, mx=Math.max(1,...P.flatMap(p=>[p.x,p.y])), step=wnNice(mx/4), top=Math.ceil(mx/step-1e-9)*step;
+    const L=Math.max(30, wnEur0(top).length*6.3+12), sx=v=>L+(W-L-R)*v/top, sy=v=>T+(H-T-Bm)*(1-v/top);
+    let g='';
+    for(let k=0;k<12;k++){ const v=k*step; if(v>top+1e-9) break; g+=`<line x1="${L}" x2="${vtF(W-R)}" y1="${vtF(sy(v))}" y2="${vtF(sy(v))}" class="${v?'gl':'g0'}"/><text x="${L-8}" y="${vtF(sy(v)+4)}" class="ax" text-anchor="end">${wnEur0(v)}</text><text x="${vtF(sx(v))}" y="${H-10}" class="ax" text-anchor="${v?'middle':'start'}">${wnEur0(v)}</text>`; }
+    g+=`<line class="ref" x1="${vtF(sx(0))}" y1="${vtF(sy(0))}" x2="${vtF(sx(top))}" y2="${vtF(sy(top))}"/>`;
+    let dots='', hits='';
+    // les plus gros points d'abord, pour que les petits restent visibles et cliquables
+    P.map((p,i)=>({p,i})).sort((a,b)=>(b.p.n||1)-(a.p.n||1)).forEach(({p,i})=>{ const cx=vtF(sx(p.x)), cy=vtF(sy(p.y)), r=4.5+Math.min(6, Math.sqrt((p.n||1)-1)*2.2);
+      dots+=`<circle class="dt dot s1" data-b="${i}" cx="${cx}" cy="${cy}" r="${vtF(r)}"/>`;
+      hits+=`<circle class="hit" data-i="${i}" cx="${cx}" cy="${cy}" r="${vtF(Math.max(9, r+4))}" tabindex="0" role="img" aria-label="${balEsc(p.t+' : affiché '+eur(p.x)+', vendu '+eur(p.y))}"/>`; });
+    return `<svg class="vt-svg" viewBox="0 0 ${vtF(W)} ${H}" role="group" aria-label="${balEsc(o.title||'')}">${g}${dots}${hits}</svg>`;
+  }
+  const vtLeg = items => `<p class="vt-leg">${items.map(([cls,t,ln])=>`<span><i class="${ln?'ln ':''}${cls}"></i>${t}</span>`).join('')}</p>`;
+  const vtEmpty = t => `<p class="vt-empty">${t}</p>`;
+  const vtChartBox = (id, svg) => `<div class="wn-chart" data-c="${id}">${svg}<div class="wn-tip" hidden></div></div>`;
+  function vtHead(c, title, sub, ctl){ return `<div class="vt-ch"><div class="vt-ch-t"><h3>${title}</h3>${sub?`<p>${sub}</p>`:''}</div><div class="vt-ch-c">${ctl||''}<button type="button" class="vt-x" data-vt-hide="${c.id}" aria-label="Masquer « ${balEsc(c.t)} »" title="Masquer">${VT_EYE}</button></div></div>`; }
+  function vtSel(key, cur, opts, lbl){ return `<select data-vt-opt="${key}" aria-label="${lbl}">${opts.map(([v,t])=>`<option value="${v}"${v===cur?' selected':''}>${t}</option>`).join('')}</select>`; }
+
+  // ---- périodes découpées en jours, semaines ou mois selon la durée
+  const vtT = s => Date.UTC(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10));
+  const vtAddD = (s,n) => new Date(vtT(s)+n*864e5).toISOString().slice(0,10);
+  const vtDM = s => { const d=new Date(vtT(s)); return `${d.getUTCDate()} ${MCOURT[d.getUTCMonth()].toLowerCase()}`; };
+  function vtGrid(all, r){
+    const t=todayISO(); let a, b=t;
+    if(r){ a=r[0]; b=r[1]; } else { const ds=all.flatMap(x=>[x.date, x.dv]).filter(Boolean).sort(); a=ds[0]&&ds[0]<t?ds[0]:t; if(ds.length && ds[ds.length-1]>b) b=ds[ds.length-1]; }
+    const span=Math.round((vtT(b)-vtT(a))/864e5)+1, g = span<=45 ? 'd' : span<=130 ? 'w' : 'm', B=[];
+    if(g==='d'){ for(let x=a; x<=b; x=vtAddD(x,1)) B.push({a:x, b:x, lbl:vtDM(x), full:fdate(x)}); }
+    else if(g==='w'){ for(let x=vtAddD(a, -((new Date(vtT(a)).getUTCDay()+6)%7)); x<=b; x=vtAddD(x,7)) B.push({a:x, b:vtAddD(x,6), lbl:vtDM(x), full:`Semaine du ${fdate(x)}`}); }
+    else { let y=+a.slice(0,4), m=+a.slice(5,7); const last=b.slice(0,7), multi=a.slice(0,4)!==b.slice(0,4);
+      for(let guard=0; guard<600; guard++){ const k=`${y}-${String(m).padStart(2,'0')}`; B.push({k, a:k+'-01', b:k+'-31', lbl:MCOURT[m-1]+(multi?' '+String(y).slice(2):''), full:`${MOIS[m-1]} ${y}`}); if(k>=last) break; m++; if(m>12){ m=1; y++; } } }
+    const idx = s => { if(!s) return -1; if(g==='m') return B.findIndex(o=>o.k===s.slice(0,7)); for(let i=B.length-1;i>=0;i--) if(s>=B[i].a) return s<=B[i].b ? i : -1; return -1; };
+    return {g, B, idx, word:{d:'jour', w:'semaine', m:'mois'}[g], lw:g==='m'?(multi=>multi?48:38)(B.some(o=>/ \d\d$/.test(o.lbl))):46};
+  }
+  function vtBuckets(all, r, G){
+    const B=G.B.map(b=>({...b, ca:0, n:0, benef:0, nb:0, base:0, list:0}));
+    all.forEach(x=>{
+      if(vtSold(x) && vtIn(x.dv, r)){ const i=G.idx(x.dv); if(i>=0){ const o=B[i]; o.ca+=x.pv; o.n++; const p=vtProfit(x); if(p!=null){ o.benef+=p; o.nb++; o.base+=x.pv; } } }
+      if(vtIn(x.date, r)){ const i=G.idx(x.date); if(i>=0) B[i].list++; } });
+    let c1=0, c2=0;
+    B.forEach(o=>{ o.ca=wnR2(o.ca); o.benef=wnR2(o.benef); o.marge = o.nb && o.base ? o.benef/o.base : null; o.aov = o.n ? o.ca/o.n : null; o.cca=wnR2(c1+=o.ca); o.cben=wnR2(c2+=o.benef); });
+    return B;
+  }
+  function vtCtx(){
+    const all=vtItems(), r=wnRange(S.vtPer,false), rp=S.vtPer==='all'?null:wnRange(S.vtPer,true), G=vtGrid(all, r);
+    return {all, r, rp, G, B:vtBuckets(all, r, G), sold:all.filter(x=>vtSold(x) && vtIn(x.dv, r)), on:all.filter(x=>x.statut!=='vendu'), today:todayISO(), a:vtAgg(all, r), p:rp?vtAgg(all, rp):null};
+  }
+
+  // ---- les blocs
+  const VT_MM={
+    ca:{l:'Ventes (€)', t:'Ventes', ax:wnEur0, f:eur},
+    benef:{l:'Bénéfice', t:'Bénéfice', ax:wnEur0, f:sgn, neg:1},
+    marge:{l:'Marge (%)', t:'Marge', ax:v=>Math.round(v*100)+' %', f:v=>wnPct(v), neg:1},
+    n:{l:'Nombre de ventes', t:'Nombre de ventes', ax:wnInt0, f:wnInt0, int:1},
+    aov:{l:'Panier moyen', t:'Panier moyen', ax:wnEur0, f:eur},
+  };
+  const VT_DIM={marque:['Marque','la marque',x=>(x.marque||'').trim()], cat:['Catégorie','la catégorie',x=>x.cat||''], ref:['Modèle','le modèle (réf.)',x=>x.ref?`${x.marque?x.marque+' ':''}${x.ref}`:''], taille:['Taille','la taille',x=>(x.taille||'').trim()], grade:['Grade','le grade',x=>x.grade||''], etat:['État','l’état',x=>x.etat||'']};
+  const VT_BY={ca:'Ventes (€)', n:'Nombre de ventes', benef:'Bénéfice', delai:'Vente la plus rapide'};
+  const VT_HB=[[0,0,'0 j','Le jour même','Aujourd’hui'],[1,3,'1–3 j','1 à 3 jours','1 à 3 jours'],[4,7,'4–7 j','4 à 7 jours','4 à 7 jours'],[8,14,'8–14 j','8 à 14 jours','8 à 14 jours'],[15,30,'15–30 j','15 à 30 jours','15 à 30 jours'],[31,60,'31–60 j','31 à 60 jours','31 à 60 jours'],[61,1e9,'60 j +','Plus de 60 jours','Plus de 60 jours']];
+  function vtHist(days, kind, W){ const short=W<520; const B=VT_HB.map(([a,b,lbl,f1,f2])=>({lbl:short?lbl.replace(' j +','+').replace(' j',''):lbl, full:kind==='age'?f2:f1, n:0, a, b})); days.forEach(d=>{ const o=B.find(o=>d>=o.a && d<=o.b); if(o) o.n++; }); return B; }
+  const vtMed = arr => { if(!arr.length) return null; const s=arr.slice().sort((a,b)=>a-b), m=s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };
+  const VT_RENDER={
+    'kpi-v'(c, X){
+      const {a, p}=X, vs = S.vtPer==='year' ? 'vs l’an dernier' : `vs les ${S.vtPer} j d’avant`;
+      const D=k=>{ if(!p || a[k]==null || p[k]==null || !p[k]) return null; const q=(a[k]-p[k])/Math.abs(p[k]); if(!isFinite(q)) return null; const n=Math.round(Math.abs(q)*100); return {t:`${q>=0?'▲':'▼'} ${n} % ${vs}`, c:n===0?'':(q>0?'pos':'neg')}; };
+      const t=[ wnTile('Ventes', eur(a.ca), vtPl(a.n,'article')+' vendu'+(a.n>1?'s':''), {d:D('ca')}),
+        a.profit!=null ? wnTile('Bénéfice', sgn(a.profit), (a.marge!=null?`marge ${wnPct(a.marge)}`:'')+(a.profitN<a.n?` · sur ${vtPl(a.profitN,'vente')} avec coût`:''), {c:a.profit>=0?'pos':'neg', d:D('profit')}) : '',
         a.aov!=null ? wnTile('Panier moyen', eur(a.aov), 'par article vendu', {d:D('aov')}) : '',
         a.remise!=null ? wnTile('Remise moyenne', wnPct(Math.max(0,a.remise)), 'prix de vente vs prix affiché', {}) : '',
-        a.frais ? wnTile('Boosts / vitrine', eur(a.frais), 'sur les annonces de la période', {}) : '',
-      ]) + grp('Annonces', [
-        wnTile('En ligne', String(onL.length), onL.length?`${eur(onL.reduce((s,x)=>s+x.prix,0))} affichés`:'aucune annonce en cours', {}),
-        res.length ? wnTile('Réservées', String(res.length), eur(res.reduce((s,x)=>s+x.prix,0)), {}) : '',
-        wnTile('Mises en ligne', String(a.listed), 'sur la période', {d:D('listed')}),
+        a.frais ? wnTile('Boosts / vitrine', eur(a.frais), 'sur les annonces de la période', {}) : '' ].filter(Boolean).join('');
+      return `<div class="vt-kh"><h4>Ventes</h4><button type="button" class="vt-x" data-vt-hide="${c.id}" aria-label="Masquer « ${c.t} »" title="Masquer">${VT_EYE}</button></div><div class="stats">${t}</div>`;
+    },
+    'kpi-a'(c, X){
+      const {a, p, on, today}=X, onL=on.filter(x=>x.statut!=='reserve'), res=on.filter(x=>x.statut==='reserve'), sumP=arr=>arr.reduce((s,x)=>s+(vtHasP(x)?x.prix:0),0);
+      const nop=on.filter(x=>!vtHasP(x)), nopL=onL.filter(x=>!vtHasP(x)).length, old=onL.filter(x=>(vtDays(x.date,today)||0)>30), immo=on.filter(x=>typeof x.cout==='number');
+      const vs = S.vtPer==='year' ? 'vs l’an dernier' : `vs les ${S.vtPer} j d’avant`;
+      const dl = p && p.listed ? (()=>{ const q=(a.listed-p.listed)/p.listed, n=Math.round(Math.abs(q)*100); return {t:`${q>=0?'▲':'▼'} ${n} % ${vs}`, c:''}; })() : null;
+      const t=[ wnTile('En ligne', String(onL.length), onL.length ? (onL.length>nopL ? `${eur(sumP(onL))} affichés` : '')+(nopL ? `${onL.length>nopL?' · ':''}${nopL} sans prix` : '') : 'aucune annonce en cours', {}),
+        res.length ? wnTile('Réservées', String(res.length), res.some(vtHasP) ? eur(sumP(res)) : 'sans prix', {}) : '',
+        nop.length ? `<button type="button" class="stat stat-go" data-vt-goto="sansprix"><div class="lbl">Sans prix</div><div class="v">${nop.length}</div><div class="s">à compléter · voir la liste</div></button>` : '',
+        wnTile('Mises en ligne', String(a.listed), 'sur la période', {d:dl}),
         a.rate!=null ? wnTile('Taux de vente', wnPct(a.rate), 'annonces de la période déjà vendues', {}) : '',
-        a.delai!=null ? wnTile('Délai de vente', `${String(Math.round(a.delai*10)/10).replace('.',',')} j`, 'en moyenne, de la mise en ligne à la vente', {}) : '',
-      ]) : '';
-    // graphique par mois
-    const sold=all.filter(x=>vtSold(x) && vtIn(x.dv, r));
-    $('vt-chart-box').hidden = !sold.length;
-    if(sold.length){
-      const ks=sold.map(x=>x.dv.slice(0,7)).sort(); let y=+ks[0].slice(0,4), m=+ks[0].slice(5,7); const last=r?r[1].slice(0,7):ks[ks.length-1];
-      if(r){ y=+r[0].slice(0,4); m=+r[0].slice(5,7); }
-      const B=[]; for(let guard=0; guard<240; guard++){ const k=`${y}-${String(m).padStart(2,'0')}`; B.push({k, lbl:`${MCOURT[m-1]}${(r && S.vtPer!=='year') || ks[0].slice(0,4)!==last.slice(0,4) ? ' '+String(y).slice(2) : ''}`, full:`${MOIS[m-1]} ${y}`, ca:0, n:0, benef:0, nb:0}); if(k>=last) break; m++; if(m>12){ m=1; y++; } }
-      sold.forEach(x=>{ const b=B.find(b=>b.k===x.dv.slice(0,7)); if(!b) return; b.ca+=x.pv; b.n++; const pr=vtProfit(x); if(pr!=null){ b.benef+=pr; b.nb++; } });
-      const shown=B.slice(-12); $('vt-metric').value=S.vtMetric; $('vt-ch-t').textContent=VT_M[S.vtMetric].t;
-      $('vt-chart').innerHTML=vtChart(shown, S.vtMetric);
-      $('vt-cap').textContent = (B.length>12 ? 'Les 12 derniers mois de la période. ' : '') + (S.vtMetric==='benef' ? 'Bénéfice calculé sur les ventes où tu as mis le coût d’achat. ' : '') + 'Survole ou touche une barre pour le détail.';
-    }
-    // meilleures marques et catégories (ventes de la période)
-    const topOf=(keyOf)=>{ const g={}; sold.forEach(x=>{ const raw=keyOf(x); if(!raw) return; const k=raw.toLowerCase(); const o=g[k]||(g[k]={n:raw, ca:0, nb:0, d:[]}); o.ca+=x.pv; o.nb++; const dd=vtDays(x.date,x.dv); if(dd!=null) o.d.push(dd); });
-      return Object.values(g).sort((p,q)=>q.ca-p.ca).slice(0,6); };
-    const topHtml=(arr)=>{ if(!arr.length) return '<p class="bal-empty">Pas encore de données.</p>'; const mx=Math.max(...arr.map(o=>o.ca),1);
-      return arr.map(o=>`<div class="vt-tr"><span class="n" title="${balEsc(o.n)}">${balEsc(o.n)}</span><span class="b"><i style="width:${Math.max(3,Math.round(o.ca/mx*100))}%"></i></span><span class="v">${eur(o.ca)}</span><small>${pl(o.nb,'vente')}${o.d.length?` · vendu en ${String(Math.round(o.d.reduce((s,x)=>s+x,0)/o.d.length*10)/10).replace('.',',')} j${o.d.length>1?' en moyenne':''}`:''}</small></div>`).join(''); };
-    const tm=topOf(x=>(x.marque||'').trim()), tc=topOf(x=>x.cat||'');
-    $('vt-top-box').hidden = !sold.length;
-    const tr=topOf(x=>x.ref?`${x.marque?x.marque+' ':''}${x.ref}`:''); $('vt-top-r-w').hidden=!tr.length; if(tr.length) $('vt-top-r').innerHTML=topHtml(tr);
-    const tg=topOf(x=>x.grade||''); $('vt-top-g-w').hidden=!tg.length; if(tg.length) $('vt-top-g').innerHTML=topHtml(tg);
-    if(sold.length){ $('vt-top-m').innerHTML = tm.length ? topHtml(tm) : '<p class="bal-empty">Ajoute la marque à tes annonces pour voir lesquelles se vendent le mieux.</p>'; $('vt-top-c').innerHTML = topHtml(tc); }
+        a.delai!=null ? wnTile('Délai de vente', vtJ(a.delai), 'en moyenne, de la mise en ligne à la vente', {}) : '',
+        old.length ? wnTile('En ligne depuis +30 j', String(old.length), 'à relancer : baisse de prix ou boost', {}) : '',
+        immo.length ? wnTile('Argent immobilisé', eur(immo.reduce((s,x)=>s+x.cout,0)), `coût d’achat de ${vtPl(immo.length,'annonce')} en ligne`, {}) : '' ].filter(Boolean).join('');
+      return `<div class="vt-kh"><h4>Annonces</h4><button type="button" class="vt-x" data-vt-hide="${c.id}" aria-label="Masquer « ${c.t} »" title="Masquer">${VT_EYE}</button></div><div class="stats">${t}</div>`;
+    },
+    mois(c, X, W){
+      const k=VT_MM[S.vtDash.opt.mois] ? S.vtDash.opt.mois : 'ca', M=VT_MM[k], sel=vtSel('mois', k, Object.entries(VT_MM).map(([v,m])=>[v,m.l]), 'Ce que montre le graphique');
+      const title=`${M.t} par ${X.G.word}`;
+      if(!X.sold.length) return vtHead(c, title, '', sel)+vtEmpty('Pas encore de ventes sur cette période.');
+      let B=X.B, cut=X.G.g==='m' && B.length>24; if(cut) B=B.slice(-24);
+      if((k==='benef' || k==='marge') && !B.some(b=>b.nb)) return vtHead(c, title, '', sel)+vtEmpty('Ajoute le coût d’achat à tes ventes pour voir le bénéfice.');
+      VT_TIP.mois=B.map(b=>vtTipH(b.full, [['Ventes', eur(b.ca)], ['Nombre', wnInt0(b.n)], b.nb?['Bénéfice', sgn(b.benef)]:null, b.marge!=null?['Marge', wnPct(b.marge)]:null, b.n?['Panier moyen', eur(b.aov)]:null]));
+      const svg=vtcBars(W, B, [{k, cls:'s1', neg:M.neg, f:M.f}], {ax:M.ax, int:M.int, H:210, lw:X.G.lw, title});
+      const cap=(cut?'Les 24 derniers mois de la période. ':'')+(k==='benef'||k==='marge'?'Calculé sur les ventes où tu as mis le coût d’achat. ':'')+'Touche ou survole une barre pour le détail.';
+      return vtHead(c, title, '', sel)+vtChartBox('mois', svg)+`<p class="wn-cap">${cap}</p>`;
+    },
+    cumul(c, X, W){
+      if(!X.sold.length) return vtHead(c, c.t, '')+vtEmpty('Pas encore de ventes sur cette période.');
+      let B=X.B; if(X.G.g==='m' && B.length>36) B=B.slice(-36);
+      const hasB=B.some(b=>b.nb), ser=[{k:'cca', cls:'s1', name:'Ventes', f:eur}].concat(hasB?[{k:'cben', cls:'s2', name:'Bénéfice', f:sgn}]:[]);
+      VT_TIP.cumul=B.map(b=>vtTipH(b.full, [['Ventes cumulées', eur(b.cca)], hasB?['Bénéfice cumulé', sgn(b.cben)]:null, ['Ventes ce '+X.G.word, eur(b.ca)]]));
+      const last=B[B.length-1];
+      return vtHead(c, c.t, `Depuis le début de la période, par ${X.G.word}`)+(hasB?vtLeg([['s1','Ventes cumulées',1],['s2','Bénéfice cumulé',1]]):'')
+        +vtChartBox('cumul', vtcLine(W, B, ser, {ax:wnEur0, H:200, area:1, lw:X.G.lw, title:c.t}))
+        +`<p class="wn-cap">${eur(last.cca)} de ventes${hasB?`, ${sgn(last.cben)} de bénéfice (ventes avec coût d’achat)`:''} sur la période.</p>`;
+    },
+    flux(c, X, W){
+      let B=X.B; if(X.G.g==='m' && B.length>24) B=B.slice(-24);
+      const L=B.reduce((s,b)=>s+b.list,0), V=B.reduce((s,b)=>s+b.n,0);
+      if(!L && !V) return vtHead(c, c.t, '')+vtEmpty('Rien de mis en ligne ni de vendu sur cette période.');
+      VT_TIP.flux=B.map(b=>vtTipH(b.full, [['Mises en ligne', wnInt0(b.list)], ['Ventes', wnInt0(b.n)], ['Écart', (b.list-b.n>0?'+':'')+(b.list-b.n)]]));
+      const d=L-V;
+      return vtHead(c, c.t, `Nombre d’articles par ${X.G.word}`)+vtLeg([['s2','Mises en ligne'],['s1','Ventes']])
+        +vtChartBox('flux', vtcBars(W, B, [{k:'list', cls:'s2', name:'Mises en ligne', f:wnInt0},{k:'n', cls:'s1', name:'Ventes', f:wnInt0}], {ax:wnInt0, int:1, H:200, lw:X.G.lw, title:c.t}))
+        +`<p class="wn-cap">${vtPl(L,'mise')} en ligne, ${vtPl(V,'vente')} : ${d>0?`ton stock a grossi de ${d}`:d<0?`ton stock a baissé de ${-d}`:'autant d’entrées que de sorties'}.</p>`;
+    },
+    stock(c, X, W){
+      const k=['n','val','cout'].includes(S.vtDash.opt.stock) ? S.vtDash.opt.stock : 'n', sel=vtSel('stock', k, [['n','Nombre'],['val','Valeur affichée'],['cout','Coût d’achat']], 'Ce que montre la courbe');
+      if(!X.all.length) return vtHead(c, c.t, '', sel)+vtEmpty('Aucune annonce pour l’instant.');
+      let B=X.G.B; if(X.G.g==='m' && B.length>36) B=B.slice(-36);
+      const P=B.map(b=>{ const end=b.b<X.today?b.b:X.today; let n=0, val=0, cout=0, nop=0;
+        X.all.forEach(x=>{ if(!x.date || x.date>end) return; if(x.statut==='vendu' && (!x.dv || x.dv<=end)) return; n++; if(vtHasP(x)) val+=x.prix; else nop++; if(typeof x.cout==='number') cout+=x.cout; });
+        return {...b, n, val:wnR2(val), cout:wnR2(cout), nop, end}; });
+      const f=k==='n'?wnInt0:eur, ax=k==='n'?wnInt0:wnEur0, nm={n:'Annonces en ligne', val:'Valeur affichée', cout:'Coût d’achat'}[k];
+      VT_TIP.stock=P.map(b=>vtTipH(b.end===X.today?`Aujourd’hui`:`Fin ${X.G.g==='m'?b.full:X.G.g==='w'?'de la semaine du '+fdate(b.a):'du '+b.full}`, [['En ligne', wnInt0(b.n)], ['Valeur affichée', eur(b.val)], b.nop?['Sans prix', wnInt0(b.nop)]:null, b.cout?['Coût d’achat', eur(b.cout)]:null]));
+      const last=P[P.length-1];
+      return vtHead(c, c.t, `${nm}, à la fin de chaque ${X.G.word}`, sel)+vtChartBox('stock', vtcLine(W, P, [{k, cls:'s1', name:nm, f}], {ax, int:k==='n', H:200, area:1, lw:X.G.lw, title:c.t}))
+        +`<p class="wn-cap">Aujourd’hui : ${vtPl(last.n,'annonce')} en ligne${last.val?`, ${eur(last.val)} affichés`:''}${last.nop?` (${last.nop} sans prix)`:''}.</p>`;
+    },
+    top(c, X){
+      const dk=VT_DIM[S.vtDash.opt.topDim] ? S.vtDash.opt.topDim : 'marque', bk=VT_BY[S.vtDash.opt.topBy] ? S.vtDash.opt.topBy : 'ca';
+      const chips=`<div class="vt-chips" role="group" aria-label="Classer par">${Object.entries(VT_DIM).map(([v,[t]])=>`<button type="button" class="fchip" data-vt-dim="${v}" aria-pressed="${v===dk}">${t}</button>`).join('')}</div>`;
+      const sel=vtSel('topBy', bk, Object.entries(VT_BY), 'Trier par');
+      const head=vtHead(c, c.t, 'Ventes de la période', sel)+chips;
+      if(!X.sold.length) return head+vtEmpty('Pas encore de ventes sur cette période.');
+      const g={}; X.sold.forEach(x=>{ const raw=VT_DIM[dk][2](x); if(!raw) return; const key=raw.toLowerCase(); const o=g[key]||(g[key]={n:raw, ca:0, nb:0, b:0, bn:0, d:[]});
+        o.ca+=x.pv; o.nb++; const pr=vtProfit(x); if(pr!=null){ o.b+=pr; o.bn++; } const dd=vtDays(x.date,x.dv); if(dd!=null) o.d.push(dd); });
+      let arr=Object.values(g); arr.forEach(o=>{ o.dm=o.d.length ? o.d.reduce((s,v)=>s+v,0)/o.d.length : null; });
+      if(!arr.length) return head+vtEmpty(`Ajoute ${VT_DIM[dk][1]} à tes annonces pour voir ce qui marche le mieux.`);
+      if(bk==='benef') arr=arr.filter(o=>o.bn); if(bk==='delai') arr=arr.filter(o=>o.dm!=null);
+      if(!arr.length) return head+vtEmpty(bk==='benef'?'Ajoute le coût d’achat à tes ventes pour classer par bénéfice.':'Pas de délai de vente connu.');
+      const val=o=>bk==='ca'?o.ca:bk==='n'?o.nb:bk==='benef'?o.b:o.dm;
+      arr.sort((p,q)=> bk==='delai' ? (p.dm-q.dm || q.nb-p.nb) : (val(q)-val(p) || q.ca-p.ca)); arr=arr.slice(0,8);
+      const mx=Math.max(...arr.map(o=>Math.abs(val(o))), 1e-9), fmt=o=>bk==='ca'?eur(o.ca):bk==='n'?vtPl(o.nb,'vente'):bk==='benef'?sgn(o.b):vtJ(o.dm);
+      return head+`<div class="vt-rank">${arr.map((o,i)=>{ const v=val(o), det=[bk!=='n'?vtPl(o.nb,'vente'):'', bk!=='ca'?eur(o.ca):'', o.dm!=null && bk!=='delai'?`vendu en ${vtJ(o.dm)}${o.d.length>1?' en moyenne':''}`:'', o.bn && bk!=='benef'?`bénéf. ${sgn(o.b)}`:''].filter(Boolean).join(' · ');
+        return `<div class="vt-tr"><span class="n" title="${balEsc(o.n)}"><em>${i+1}</em>${balEsc(o.n)}</span><span class="b"><i class="${v<0?'neg':''}" style="width:${Math.max(3,Math.round(Math.abs(v)/mx*100))}%"></i></span><span class="v">${fmt(o)}</span>${det?`<small>${det}</small>`:''}</div>`; }).join('')}</div>`
+        +(bk==='delai'?'<p class="wn-cap">Délai moyen entre la mise en ligne et la vente : la barre la plus courte part le plus vite.</p>':'');
+    },
+    delai(c, X, W){
+      const days=X.sold.map(x=>vtDays(x.date,x.dv)).filter(d=>d!=null);
+      if(!days.length) return vtHead(c, c.t, '')+vtEmpty('Pas encore de ventes sur cette période.');
+      const B=vtHist(days,'sold', W); VT_TIP.delai=B.map(b=>vtTipH(b.full, [['Ventes', wnInt0(b.n)], ['Part', wnPct(b.n/days.length)]]));
+      const fast=days.filter(d=>d<=7).length;
+      return vtHead(c, c.t, `Ventes de la période, selon le temps passé en ligne${W<520?' (en jours)':''}`)+vtChartBox('delai', vtcBars(W, B, [{k:'n', cls:'s1', name:'Ventes', f:wnInt0}], {ax:wnInt0, int:1, H:190, lw:40, title:c.t}))
+        +`<p class="wn-cap">Délai médian : ${vtJ(vtMed(days))} · ${wnPct(fast/days.length)} de tes ventes partent en une semaine ou moins.</p>`;
+    },
+    age(c, X, W){
+      const L=X.on, days=L.map(x=>vtDays(x.date, X.today)).filter(d=>d!=null);
+      if(!days.length) return vtHead(c, c.t, '')+vtEmpty('Aucune annonce en ligne.');
+      const B=vtHist(days,'age', W); VT_TIP.age=B.map(b=>vtTipH(b.full, [['Annonces', wnInt0(b.n)], ['Part', wnPct(b.n/days.length)]]));
+      const old=days.filter(d=>d>30).length;
+      return vtHead(c, c.t, `Annonces en ligne aujourd’hui, selon leur ancienneté${W<520?' (en jours)':''}`)+vtChartBox('age', vtcBars(W, B, [{k:'n', cls:'s1', name:'Annonces', f:wnInt0}], {ax:wnInt0, int:1, H:190, lw:40, title:c.t}))
+        +`<p class="wn-cap">${old?`${vtPl(old,'annonce')} en ligne depuis plus de 30 jours : pense à baisser le prix ou à les booster.`:'Aucune annonce en ligne depuis plus de 30 jours.'}</p>`;
+    },
+    remise(c, X, W){
+      const S0=X.sold.filter(x=>vtHasP(x) && x.prix>0);
+      if(!S0.length) return vtHead(c, c.t, '')+vtEmpty('Il faut des ventes avec un prix affiché pour ce graphique.');
+      // ventes aux mêmes prix regroupées : un point plus gros, le détail dans l'info-bulle
+      const g={}; S0.forEach(x=>{ const k=x.prix+'|'+x.pv; (g[k]||(g[k]={x:x.prix, y:x.pv, L:[]})).L.push(x); });
+      const P=Object.values(g).map(o=>({...o, n:o.L.length, t:o.L.length>1?`${o.L.length} ventes`:(o.L[0].titre||'Article')}));
+      VT_TIP.remise=P.map(p=>vtTipH(p.t, [['Affiché', eur(p.x)], ['Vendu', eur(p.y)], ['Remise', p.y<p.x?wnPct(1-p.y/p.x):'aucune'], p.n===1?['Le', fdate(p.L[0].dv)]:['Dont', balEsc(p.L[0].titre||'')+(p.n>2?'…':p.n===2?' et 1 autre':'')]]));
+      const full=S0.filter(x=>x.pv>=x.prix).length, rm=S0.reduce((s,x)=>s+Math.max(0,1-x.pv/x.prix),0)/S0.length;
+      return vtHead(c, c.t, 'Horizontal : prix affiché · vertical : prix de vente. Sur la diagonale = vendu au prix affiché ; en dessous = remise.')
+        +vtChartBox('remise', vtcScatter(W, P, {H:Math.min(260, Math.max(200, W*0.62)), title:c.t}))
+        +`<p class="wn-cap">Remise moyenne ${wnPct(rm)} · ${full} vente${full>1?'s':''} sur ${S0.length} au prix affiché (ou plus)${P.some(p=>p.n>1)?' · un gros point = plusieurs ventes aux mêmes prix':''}.</p>`;
+    },
+    jours(c, X, W){
+      if(!X.sold.length) return vtHead(c, c.t, '')+vtEmpty('Pas encore de ventes sur cette période.');
+      const B=VT_JOURS.map(j=>({lbl:j.slice(0,3), full:j, n:0, ca:0}));
+      X.sold.forEach(x=>{ const o=B[(new Date(vtT(x.dv)).getUTCDay()+6)%7]; o.n++; o.ca+=x.pv; });
+      VT_TIP.jours=B.map(b=>vtTipH(b.full, [['Ventes', wnInt0(b.n)], ['Montant', eur(b.ca)]]));
+      const mx=Math.max(...B.map(b=>b.n)), best=B.filter(b=>b.n===mx);
+      return vtHead(c, c.t, 'Nombre de ventes de la période, selon le jour')+vtChartBox('jours', vtcBars(W, B, [{k:'n', cls:'s1', name:'Ventes', f:wnInt0}], {ax:wnInt0, int:1, H:190, lw:30, title:c.t}))
+        +`<p class="wn-cap">${best.length===1?`Ton meilleur jour : le ${best[0].full.toLowerCase()}.`:`Meilleurs jours : ${best.map(b=>b.full.toLowerCase()).join(', ')}.`}</p>`;
+    },
+  };
+
+  // ---- mise en page : deux colonnes quand il y a la place ; un bloc « moitié » seul sur sa ligne prend toute la largeur
+  function vtLayout(ids, two){ const full={}; let open=false;
+    ids.forEach((id,i)=>{ const c=VT_CARD[id]; if(!two || c.full || c.kpi){ full[id]=1; open=false; return; }
+      if(!open){ const nx=ids[i+1]; if(!nx || VT_CARD[nx].full || VT_CARD[nx].kpi){ full[id]=1; return; } open=true; } else open=false; });
+    return full; }
+  function vtCardHtml(id, X, W, full){ const c=VT_CARD[id], body=VT_RENDER[id](c, X, W);
+    return c.kpi ? `<section class="wn-grp vt-kpi full" data-card="${id}" aria-label="${balEsc(c.t)}">${body}</section>` : `<section class="bal-box vt-card${full?' full':''}" data-card="${id}" aria-label="${balEsc(c.t)}">${body}</section>`; }
+  function vtCardW(full){ const dw=S.vtDw||700; return Math.max(240, (full || !$('vt-dash').classList.contains('two') ? dw : (dw-14)/2) - 36); }
+  function renderVtDash(X){
+    const dash=$('vt-dash'), ids=S.vtDash.order.filter(id=>S.vtDash.on[id]);
+    const dw=dash.clientWidth || ($('vt').clientWidth) || 700, two=dw>=720; S.vtDw=dw; dash.classList.toggle('two', two);
+    if(!X.all.length){ dash.innerHTML=''; return; }
+    if(!ids.length){ dash.innerHTML=`<div class="bal-box vt-none full"><p>Tout le tableau de bord est masqué.</p><button type="button" class="btn" data-vt-open>Choisir quoi afficher</button></div>`; return; }
+    const full=vtLayout(ids, two);
+    dash.innerHTML=ids.map(id=>vtCardHtml(id, X, vtCardW(!!full[id]), !!full[id])).join('');
+  }
+  function vtRedrawCard(id, focusSel){ const el=$('vt-dash').querySelector(`[data-card="${id}"]`); if(!el) return;
+    const full=el.classList.contains('full'); el.outerHTML=vtCardHtml(id, vtCtx(), vtCardW(full), full);
+    if(focusSel){ const f=$('vt-dash').querySelector(`[data-card="${id}"] ${focusSel}`); if(f) try{ f.focus({preventScroll:true}); }catch(e){} } }
+
+  // ---- info-bulles (souris, doigt, clavier)
+  function vtcOff(box){ box.classList.remove('hov'); box.querySelectorAll('.on').forEach(e=>e.classList.remove('on')); const t=box.querySelector('.wn-tip'); if(t) t.hidden=true; }
+  function vtcTip(h){ const box=h.closest('.wn-chart'), tip=box.querySelector('.wn-tip'), i=h.dataset.i, arr=VT_TIP[box.dataset.c];
+    document.querySelectorAll('#vt-dash .wn-chart.hov').forEach(b=>{ if(b!==box) vtcOff(b); });
+    box.classList.add('hov'); box.querySelectorAll('[data-b]').forEach(e=>e.classList.toggle('on', e.dataset.b===i));
+    if(!arr || !arr[+i]){ tip.hidden=true; return; } tip.innerHTML=arr[+i]; tip.hidden=false;
+    const bb=box.getBoundingClientRect(), rb=h.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight, cx=rb.left-bb.left+rb.width/2;
+    let left, top;
+    if(h.dataset.side){ left = cx+14+tw<=bb.width ? cx+14 : cx-14-tw; top=Math.max(0, rb.top-bb.top); }
+    else if(h.tagName.toLowerCase()==='circle'){ left=cx-tw/2; top=rb.top-bb.top-th-6; if(top<0) top=rb.bottom-bb.top+6; }
+    else { left=cx-tw/2; top=Math.max(0, rb.top-bb.top-th+18); }
+    tip.style.left=Math.max(0, Math.min(bb.width-tw, left))+'px'; tip.style.top=top+'px'; }
+  const vtDashEl=$('vt-dash');
+  vtDashEl.addEventListener('pointerover', e=>{ const h=e.target.closest('.wn-chart [data-i]'); if(h) vtcTip(h); });
+  vtDashEl.addEventListener('pointerout', e=>{ if(e.pointerType==='touch') return; const box=e.target.closest('.wn-chart'); if(box && !box.contains(e.relatedTarget)) vtcOff(box); });
+  vtDashEl.addEventListener('focusin', e=>{ const h=e.target.closest('.wn-chart [data-i]'); if(h) vtcTip(h); });
+  vtDashEl.addEventListener('focusout', e=>{ const box=e.target.closest('.wn-chart'); if(box && !box.contains(e.relatedTarget)) vtcOff(box); });
+  document.addEventListener('pointerdown', e=>{ if(!e.target.closest('#vt-dash .wn-chart')) document.querySelectorAll('#vt-dash .wn-chart.hov').forEach(vtcOff); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.querySelectorAll('#vt-dash .wn-chart.hov').forEach(vtcOff); });
+
+  // ---- réglages : masquer, choix des graphiques, panneau « Personnaliser »
+  let vtSayT=null;
+  function vtDashSay(html){ const el=$('vt-dash-say'); el.innerHTML=html||''; clearTimeout(vtSayT); if(html) vtSayT=setTimeout(()=>{ el.innerHTML=''; }, 7000); }
+  function vtSetOn(id, v){ S.vtDash.on[id]=v; vtDashSave(); renderVt(); if(!$('vt-cust').hidden) vtCustUI(); }
+  vtDashEl.addEventListener('click', e=>{
+    const hb=e.target.closest('[data-vt-hide]'); if(hb){ const id=hb.dataset.vtHide; vtSetOn(id, false);
+      vtDashSay(`« ${balEsc(VT_CARD[id].t)} » est masqué.<button type="button" data-vt-undo="${id}">Annuler</button>`); return; }
+    const dm=e.target.closest('[data-vt-dim]'); if(dm){ S.vtDash.opt.topDim=dm.dataset.vtDim; vtDashSave(); vtRedrawCard('top', `[data-vt-dim="${dm.dataset.vtDim}"]`); return; }
+    const go=e.target.closest('[data-vt-goto]'); if(go){ S.vtShow=go.dataset.vtGoto; vtSave(); renderVt(); $('vt-list').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    if(e.target.closest('[data-vt-open]')) vtCustOpen(true);
+  });
+  vtDashEl.addEventListener('change', e=>{ const sel=e.target.closest('select[data-vt-opt]'); if(!sel) return; const k=sel.dataset.vtOpt;
+    S.vtDash.opt[k]=sel.value; if(k==='mois'){ S.vtMetric=sel.value; vtSave(); } vtDashSave(); vtRedrawCard(k==='topBy'?'top':k, `select[data-vt-opt="${k}"]`); });
+  $('vt-dash-say').addEventListener('click', e=>{ const u=e.target.closest('[data-vt-undo]'); if(!u) return; vtSetOn(u.dataset.vtUndo, true); vtDashSay(''); });
+  function vtCustUI(){ const p=S.vtDash, n=p.order.length;
+    $('vt-cust-l').innerHTML=p.order.map((id,i)=>{ const c=VT_CARD[id], on=!!p.on[id];
+      return `<li class="${on?'on':''}"><label class="vt-sw"><input type="checkbox" data-vt-on="${id}"${on?' checked':''}><span class="vt-sw-k" aria-hidden="true"></span><span class="vt-sw-t"><b>${c.t}</b><small>${c.ty} · ${c.d}</small></span></label>`
+        +`<span class="vt-mv"><button type="button" class="ico" data-vt-mv="${id}" data-d="-1"${i?'':' disabled'} aria-label="Monter « ${balEsc(c.t)} »" title="Monter">↑</button><button type="button" class="ico" data-vt-mv="${id}" data-d="1"${i<n-1?'':' disabled'} aria-label="Descendre « ${balEsc(c.t)} »" title="Descendre">↓</button></span></li>`; }).join('');
+    const k=p.order.filter(id=>p.on[id]).length; $('vt-cust-n').textContent=`${k} bloc${k>1?'s':''} affiché${k>1?'s':''} sur ${n}`; }
+  function vtCustOpen(open){ $('vt-cust').hidden=!open; $('vt-cust-btn').setAttribute('aria-expanded', String(open)); if(open){ vtCustUI(); $('vt-cust').scrollIntoView({behavior:'smooth', block:'nearest'}); } }
+  $('vt-cust-btn').addEventListener('click', ()=>vtCustOpen($('vt-cust').hidden));
+  $('vt-cust-x').addEventListener('click', ()=>{ vtCustOpen(false); $('vt-cust-btn').focus(); });
+  $('vt-cust-l').addEventListener('change', e=>{ const cb=e.target.closest('[data-vt-on]'); if(!cb) return; S.vtDash.on[cb.dataset.vtOn]=cb.checked; cb.closest('li').classList.toggle('on', cb.checked); vtDashSave(); renderVt();
+    const k=S.vtDash.order.filter(id=>S.vtDash.on[id]).length, n=S.vtDash.order.length; $('vt-cust-n').textContent=`${k} bloc${k>1?'s':''} affiché${k>1?'s':''} sur ${n}`; });
+  $('vt-cust-l').addEventListener('click', e=>{ const b=e.target.closest('[data-vt-mv]'); if(!b || b.disabled) return; const id=b.dataset.vtMv, d=+b.dataset.d, o=S.vtDash.order, i=o.indexOf(id), j=i+d;
+    if(j<0 || j>=o.length) return; [o[i],o[j]]=[o[j],o[i]]; vtDashSave(); vtCustUI(); renderVt();
+    const f=$('vt-cust-l').querySelector(`[data-vt-mv="${id}"][data-d="${d}"]:not(:disabled)`) || $('vt-cust-l').querySelector(`[data-vt-mv="${id}"]:not(:disabled)`); if(f) f.focus(); });
+  $('vt-cust-def').addEventListener('click', ()=>{ S.vtDash=vtDashDef(); S.vtMetric='ca'; vtSave(); vtDashSave(); vtCustUI(); renderVt(); });
+  $('vt-cust-all').addEventListener('click', ()=>{ VT_CARDS.forEach(c=>{ S.vtDash.on[c.id]=true; }); vtDashSave(); vtCustUI(); renderVt(); });
+
+  function renderVt(){
+    if(!$('vt')) return;
+    const X=vtCtx(), all=X.all, pl=vtPl;
+    const nopN=X.on.filter(x=>!vtHasP(x)).length;
+    if(S.vtShow==='sansprix' && !nopN && !all.length) S.vtShow='enligne';
+    const spc=document.querySelector('#vt-show [data-show="sansprix"]'); spc.hidden = !nopN && S.vtShow!=='sansprix'; $('vt-nop-n').textContent = nopN ? String(nopN) : '';
+    document.querySelectorAll('#vt-per button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.per===S.vtPer)));
+    document.querySelectorAll('#vt-show button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.show===S.vtShow)));
+    renderVtDash(X);
     // marques : liste déroulante à jour (les tiennes en premier)
     vtBrandOpts(); vtQOpts();
     // liste
-    const L = all.filter(x => S.vtShow==='all' ? true : S.vtShow==='vendu' ? x.statut==='vendu' : x.statut!=='vendu')
+    const L = all.filter(x => S.vtShow==='all' ? true : S.vtShow==='vendu' ? x.statut==='vendu' : S.vtShow==='sansprix' ? x.statut!=='vendu' && !vtHasP(x) : x.statut!=='vendu')
       .sort((x,z)=> (z.statut==='vendu'?z.dv||'':z.date||'').localeCompare(x.statut==='vendu'?x.dv||'':x.date||'') || (z.t||0)-(x.t||0));
     $('vt-count').textContent = L.length ? `· ${L.length}` : '';
-    const today=todayISO();
+    const today=X.today;
     $('vt-list').innerHTML = L.length ? `<ul class="items">${L.map(x=>{ const pr=vtProfit(x), sold=x.statut==='vendu';
         const st = sold ? '<span class="vt-st sold">Vendu</span>' : x.statut==='reserve' ? '<span class="vt-st res">Réservé</span>' : '<span class="vt-st on">En ligne</span>';
         const dd = sold ? `vendu le ${fdate(x.dv)}${vtDays(x.date,x.dv)!=null?(vtDays(x.date,x.dv)===0?' le jour même':` en ${pl(vtDays(x.date,x.dv),'jour')}`):''}` : ((vtDays(x.date,today)||0)===0 ? 'mis en ligne aujourd’hui' : `en ligne depuis ${pl(vtDays(x.date,today),'jour')}`);
         const meta=[[x.marque, x.ref && !(x.titre||'').includes(x.ref) ? 'réf. '+x.ref : '', x.taille?'taille '+x.taille:''].filter(Boolean).map(balEsc).join(' · '), x.cat||'', [x.etat, x.grade].filter(Boolean).join(' · '), dd, x.frais?`boosts ${eur(x.frais)}`:'', x.note?balEsc(x.note):''].filter(Boolean);
+        const amt = sold ? `${eur(x.pv)}${vtHasP(x) && x.pv!==x.prix?`<small>affiché ${eur(x.prix)}</small>`:''}` : vtHasP(x) ? eur(x.prix) : `<button type="button" class="vt-nop" data-vt-price="${balEsc(x._id)}" aria-label="Ajouter le prix de ${balEsc(x.titre)}">Prix ?</button>`;
         return `<li class="item"><span class="name">${balEsc(x.titre)}</span><span class="meta">${st}${meta.map(m=>`<span>· ${m}</span>`).join('')}</span>
-          <span class="amt">${eur(sold?x.pv:x.prix)}${sold && x.pv!==x.prix?`<small>affiché ${eur(x.prix)}</small>`:''}${pr!=null?`<small class="${pr>=0?'pos':'neg'}">bénéf. ${sgn(pr)}</small>`:''}</span>
+          <span class="amt">${amt}${pr!=null?`<small class="${pr>=0?'pos':'neg'}">bénéf. ${sgn(pr)}</small>`:''}</span>
           <span class="ops">${sold?'':`<button class="ico" type="button" data-vt-sell="${balEsc(x._id)}">Vendu</button>`}<button class="ico" type="button" data-vt-edit="${balEsc(x._id)}">Modifier</button><button class="ico danger" type="button" data-vt-del="${balEsc(x._id)}">Suppr.</button></span></li>`; }).join('')}</ul>`
-      : (all.length ? `<div class="empty">${S.vtShow==='vendu'?'Aucune vente pour l’instant.':S.vtShow==='enligne'?'Aucune annonce en ligne.':'Aucune annonce.'}</div>` : '<div class="empty"><strong>Aucune annonce pour l’instant</strong>Ajoute ta première annonce Vinted avec le formulaire.</div>');
+      : (all.length ? `<div class="empty">${S.vtShow==='vendu'?'Aucune vente pour l’instant.':S.vtShow==='enligne'?'Aucune annonce en ligne.':S.vtShow==='sansprix'?'Toutes tes annonces en ligne ont un prix.':'Aucune annonce.'}</div>` : '<div class="empty"><strong>Aucune annonce pour l’instant</strong>Ajoute ta première annonce Vinted avec le formulaire.</div>');
   }
   // ---- Vinted : saisie rapide (réf. une fois, puis « 3034 », « 3034 25 », « 3034 x2 », « 5693034 »)
   function vtQOpts(){
@@ -2572,20 +2941,19 @@ td.zero{color:var(--muted)}
       if(r.err){ bad.push({n:i+1, line, why:r.err}); return; }
       r.items.forEach(a=>{ const prix=a.prix!=null?a.prix:(defP!=null && !isNaN(defP)?defP:null);
         const titre=`${cat==='Pantalons et jeans'?'Jean ':''}${marque?marque+' ':''}${a.ref?a.ref+' ':''}W${a.w} L${a.l}`.trim();
-        (prix==null?nop:ok).push({ref:a.ref, w:a.w, l:a.l, prix, qty:a.qty, titre, k:ok.length+nop.length}); });
+        const it={ref:a.ref, w:a.w, l:a.l, prix, qty:a.qty, titre}; ok.push(it); if(prix==null) nop.push(it); });
     });
     return {ok, bad, nop, defOk: !(defP!==null && isNaN(defP))};
   }
   function vtQCount(ok){ return ok.reduce((s,a)=>s+a.qty,0); }
   function vtQPreview(){
     const {ok, bad, nop, defOk}=vtQParse(), n=vtQCount(ok), m=vtQCount(nop), pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
-    $('vt-q-go').disabled = !n || !defOk || m>0;
-    $('vt-q-go').textContent = n+m ? `Ajouter ${pl(n+m,'article')}` : 'Ajouter les articles';
-    if(!ok.length && !nop.length && !bad.length){ $('vt-q-prev').innerHTML=''; return; }
-    const li=a=>`<li${a.prix==null?' class="bad"':''}><b>${balEsc(a.titre)}${a.qty>1?` ×${a.qty}`:''}</b><i>${a.prix==null?'prix ?':eur(a.prix)}</i></li>`;
-    const all=[...ok,...nop].sort((x,y)=>x.k-y.k);
-    $('vt-q-prev').innerHTML = `<ul>${all.map(li).join('')}${bad.map(b=>`<li class="bad"><span>Ligne ${b.n} : « ${balEsc(b.line.trim())} »</span><i>${balEsc(b.why)}</i></li>`).join('')}</ul>`
-      +(m?`<p class="bad">Il manque le prix : mets un prix par défaut en haut, ou écris-le après la taille (« 3034 25 »).</p>`:'')
+    $('vt-q-go').disabled = !n || !defOk;
+    $('vt-q-go').textContent = n ? `Ajouter ${pl(n,'article')}` : 'Ajouter les articles';
+    if(!ok.length && !bad.length){ $('vt-q-prev').innerHTML=''; return; }
+    const li=a=>`<li${a.prix==null?' class="nop"':''}><b>${balEsc(a.titre)}${a.qty>1?` ×${a.qty}`:''}</b><i>${a.prix==null?'sans prix':eur(a.prix)}</i></li>`;
+    $('vt-q-prev').innerHTML = `<ul>${ok.map(li).join('')}${bad.map(b=>`<li class="bad"><span>Ligne ${b.n} : « ${balEsc(b.line.trim())} »</span><i>${balEsc(b.why)}</i></li>`).join('')}</ul>`
+      +(m?`<p>${m===n?'Sans prix pour l’instant':`${pl(m,'article')} sans prix`} : tu pourras le mettre plus tard (filtre « Sans prix » dans tes annonces), ou écris-le après la taille (« 3034 25 »).</p>`:'')
       +(defOk?'':'<p class="bad">Prix par défaut illisible.</p>');
   }
   // brouillon : ce qui est tapé reste là si tu fermes l'appli
@@ -2628,8 +2996,8 @@ td.zero{color:var(--muted)}
     const cout=wnNum($('vt-q-cout').value); if(cout!==null && isNaN(cout)){ $('vt-q-say').textContent='Je n’arrive pas à lire le coût d’achat.'; return; }
     const date=$('vt-q-date').value||todayISO(), marque=$('vt-q-marque').value, cat=$('vt-q-cat').value, etat=$('vt-q-etat').value, grade=$('vt-q-grade').value;
     const map={}; let k=0;
-    ok.forEach(a=>{ for(let q=0;q<a.qty;q++){ const d={kind:'vinted', titre:a.titre, cat, prix:a.prix, date, statut:'enligne', taille:`W${a.w} L${a.l}`, t:Date.now()+(k++)/100};
-      if(a.ref) d.ref=a.ref; if(marque) d.marque=marque; if(etat) d.etat=etat; if(grade) d.grade=grade; if(cout!==null) d.cout=cout;
+    ok.forEach(a=>{ for(let q=0;q<a.qty;q++){ const d={kind:'vinted', titre:a.titre, cat, date, statut:'enligne', taille:`W${a.w} L${a.l}`, t:Date.now()+(k++)/100};
+      if(a.prix!=null) d.prix=a.prix; if(a.ref) d.ref=a.ref; if(marque) d.marque=marque; if(etat) d.etat=etat; if(grade) d.grade=grade; if(cout!==null) d.cout=cout;
       map['vt-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+k]=d; } });
     try{ if(S.col.setMany) await S.col.setMany(map); else for(const id of Object.keys(map)) await S.col.doc(id).set(map[id]); }
     catch(err){ $('vt-q-say').textContent=errText(err); return; }
@@ -2637,7 +3005,7 @@ td.zero{color:var(--muted)}
     $('vt-q-say').textContent=`${n} article${n>1?'s':''} ajouté${n>1?'s':''}.`+(bad.length?` ${bad.length} ligne${bad.length>1?'s':''} ignorée${bad.length>1?'s':''}.`:'');
   });
 
-  let vtRz=null; window.addEventListener('resize', ()=>{ if(S.view!=='vinted') return; clearTimeout(vtRz); vtRz=setTimeout(renderVt, 150); });
+  let vtRz=null; window.addEventListener('resize', ()=>{ if(S.view!=='vinted') return; clearTimeout(vtRz); vtRz=setTimeout(()=>{ if($('vt-dash').clientWidth!==S.vtDw) renderVt(); }, 150); });
   vtReset();
 
   // ---- Vues : écran d'ouverture (Stock, Balance, Whatnot ou Vinted) et bascule en haut de page
