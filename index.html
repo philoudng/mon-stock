@@ -258,7 +258,24 @@ ul.bal-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .vt-q-prev li b{font-weight:600;color:var(--fg)}
 .vt-q-prev li i{font-style:normal;font-family:var(--f-mono);white-space:nowrap}
 .vt-q-prev .bad{color:var(--bad)}
-#vt-q textarea{font:inherit;font-family:var(--f-mono);font-size:1rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;resize:vertical}
+#vt-q textarea{font:inherit;font-family:var(--f-mono);font-size:1.1rem;line-height:1.45;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;resize:vertical}
+.vt-q-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"in memo" "out memo";gap:12px 16px;align-items:start}
+.vt-q-in{grid-area:in}.vt-memo-w{grid-area:memo;display:flex;flex-direction:column;gap:8px}.vt-q-out{grid-area:out;display:flex;flex-direction:column;gap:10px;min-width:0}
+.vt-memo-t{font-size:.82rem;color:var(--muted)}
+.vt-q-in{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vt-q-in > label{font-size:.82rem;color:var(--muted)}
+.vt-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:360px;width:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.vt-pad[hidden]{display:none}
+.vt-pad button{font:inherit;font-family:var(--f-mono);font-size:1.35rem;font-weight:500;min-height:50px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vt-pad button:active{background:var(--line)}
+.vt-pad .sp{font-family:inherit;font-size:.95rem;color:var(--muted)}
+.vt-pad .nl{grid-column:1 / -1;font-family:inherit;font-size:1rem;font-weight:600;background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.vt-pad .nl:active{filter:brightness(.92);background:var(--accent)}
+.vt-pad-tog{align-self:flex-start;font:inherit;font-size:.82rem;color:var(--muted);background:none;border:0;padding:2px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vt-memo{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:.85rem;align-content:start;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px 12px}
+.vt-memo dt{font-family:var(--f-mono);color:var(--fg);white-space:nowrap}
+.vt-memo dd{margin:0;color:var(--muted)}
+@media (max-width:640px){.vt-q-work{grid-template-columns:minmax(0,1fr);grid-template-areas:"in" "out" "memo"}.vt-pad{max-width:none}}
 .vt-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 24px}
 .vt-top h4{margin:0 0 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
 .vt-tr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(36px,1fr) auto;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:.88rem}
@@ -951,7 +968,7 @@ td.zero{color:var(--muted)}
     </form>
     <div class="bal-box" id="vt-q">
       <h3>Saisie rapide</h3>
-      <p class="hint">Une ligne par article : la référence, puis W et L, et le prix si tu veux. Exemples : « 569 30 34 », « 501 W32 L32 25 », « 550 34/30 ». Choisis d’abord ce qui est commun à tous les articles.</p>
+      <p class="hint">Écris la référence une fois, puis seulement les tailles, W et L collés. Une ligne par article. Choisis d’abord ce qui est commun à tous les articles.</p>
       <div class="wn-row">
         <label>Marque<select id="vt-q-marque"></select></label>
         <label>Catégorie<select id="vt-q-cat"></select></label>
@@ -961,10 +978,34 @@ td.zero{color:var(--muted)}
         <label>Grade<select id="vt-q-grade"></select></label>
         <label>Coût d’achat par article (€)<input id="vt-q-cout" inputmode="decimal" autocomplete="off" placeholder="facultatif"></label>
       </div>
-      <label>Tes articles<textarea id="vt-q-txt" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="569 30 34&#10;501 32 32 25&#10;550 34 30"></textarea></label>
-      <div id="vt-q-prev" class="vt-q-prev" aria-live="polite"></div>
-      <div class="actions"><button class="btn primary" type="button" id="vt-q-go" disabled>Ajouter les articles</button></div>
-      <p class="bal-say" id="vt-q-say" aria-live="polite"></p>
+      <div class="vt-q-work">
+        <div class="vt-q-in">
+          <label for="vt-q-txt">Tes articles</label>
+          <textarea id="vt-q-txt" rows="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="569&#10;3034&#10;3232 25&#10;3434 x2"></textarea>
+          <div class="vt-pad" id="vt-pad" hidden>
+            <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+            <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+            <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+            <button type="button" data-k=" " class="sp" aria-label="Espace">espace</button><button type="button" data-k="0">0</button><button type="button" data-k="del" class="sp" aria-label="Effacer">⌫</button>
+            <button type="button" data-k="nl" class="nl">↵ Article suivant</button>
+          </div>
+          <button type="button" class="vt-pad-tog" id="vt-pad-tog"></button>
+        </div>
+        <div class="vt-memo-w"><span class="vt-memo-t">Mémo</span>
+        <dl class="vt-memo">
+          <dt>569</dt><dd>la référence, gardée pour les lignes suivantes</dd>
+          <dt>3034</dt><dd>W30 L34</dd>
+          <dt>3034 25</dt><dd>avec son prix (25 €)</dd>
+          <dt>3034 x2</dt><dd>deux jeans pareils</dd>
+          <dt>5693034</dt><dd>référence et taille d’un coup</dd>
+          <dt>569 3034 3232</dt><dd>plusieurs tailles sur une ligne</dd>
+        </dl></div>
+        <div class="vt-q-out">
+          <div id="vt-q-prev" class="vt-q-prev" aria-live="polite"></div>
+          <div class="actions"><button class="btn primary" type="button" id="vt-q-go" disabled>Ajouter les articles</button></div>
+          <p class="bal-say" id="vt-q-say" aria-live="polite"></p>
+        </div>
+      </div>
     </div>
     <div class="bal-box">
       <div class="vt-list-h">
@@ -1053,8 +1094,9 @@ td.zero{color:var(--muted)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 71 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 72 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v72</span><span>Vinted : saisie rapide plus courte — la référence une seule fois (« 569 »), puis juste « 3034 » pour W30 L34 ; « 3034 25 » avec le prix, « 3034 x2 » pour deux pareils, « 5693034 » d&#x27;un coup. Pavé numérique intégré sur téléphone (chiffres, espace et « Article suivant » au même endroit) et brouillon gardé si tu fermes l&#x27;appli.</span></li>
         <li><span class="v">v71</span><span>Vinted : « Saisie rapide » — une ligne par article (référence, W, L et prix si tu veux, ex. « 569 30 34 »), avec la marque (Levi&#x27;s par défaut), la catégorie, l&#x27;état, le grade et le coût communs. Nouveau champ « Modèle / réf. » et classement « Par modèle ».</span></li>
         <li><span class="v">v70</span><span>Vinted : grade A ou B seulement, et la marque se choisit dans une liste déroulante (marques courantes, puis tes propres marques ; « Autre marque… » pour en taper une nouvelle).</span></li>
         <li><span class="v">v69</span><span>Vinted : vues et favoris retirés (Vinted ne permet pas de les récupérer automatiquement).</span></li>
@@ -2484,7 +2526,7 @@ td.zero{color:var(--muted)}
           <span class="ops">${sold?'':`<button class="ico" type="button" data-vt-sell="${balEsc(x._id)}">Vendu</button>`}<button class="ico" type="button" data-vt-edit="${balEsc(x._id)}">Modifier</button><button class="ico danger" type="button" data-vt-del="${balEsc(x._id)}">Suppr.</button></span></li>`; }).join('')}</ul>`
       : (all.length ? `<div class="empty">${S.vtShow==='vendu'?'Aucune vente pour l’instant.':S.vtShow==='enligne'?'Aucune annonce en ligne.':'Aucune annonce.'}</div>` : '<div class="empty"><strong>Aucune annonce pour l’instant</strong>Ajoute ta première annonce Vinted avec le formulaire.</div>');
   }
-  // ---- Vinted : saisie rapide (une ligne par article : référence, W, L, prix)
+  // ---- Vinted : saisie rapide (réf. une fois, puis « 3034 », « 3034 25 », « 3034 x2 », « 5693034 »)
   function vtQOpts(){
     // marque : même liste que le formulaire, sans « Autre » ; Levi's par défaut
     const ms=$('vt-marque-sel'), q=$('vt-q-marque'), cur=q.value;
@@ -2493,27 +2535,92 @@ td.zero{color:var(--muted)}
     for(const [qid,fid] of [['vt-q-cat','vt-cat'],['vt-q-etat','vt-etat'],['vt-q-grade','vt-grade']]){ const el=$(qid); if(!el.options.length) el.innerHTML=$(fid).innerHTML; }
     if(!$('vt-q-cat').dataset.init){ $('vt-q-cat').value='Pantalons et jeans'; $('vt-q-cat').dataset.init='1'; }
     if(!$('vt-q-date').value) $('vt-q-date').value=todayISO();
+    if(!vtQOpts.done){ vtQOpts.done=1; vtQDefLoad(); vtQPreview(); }   // tes derniers choix communs
   }
-  const VT_Q_RE=/^\s*(\S+)\s+W?\s*(\d{2})\s*(?:[\/x×*-]|\s)\s*L?\s*(\d{2})(?:\s+(\d+(?:[.,]\d{1,2})?)\s*€?)?\s*$/i;
+  // Une ligne = la référence (gardée pour les lignes suivantes), puis une ou plusieurs tailles,
+  // chacune suivie si besoin de son prix et d'une quantité « x2 ».
+  function vtQLine(line, ref){
+    let s=line.replace(/€/g,' € ');
+    if(!/\s/.test(s.trim())) s=s.replace(/[.,;]/g,' ');            // « 569.30.34 » tapé au pavé
+    s=s.replace(/(\d)\s*[\/-]\s*(?=\d)/g,'$1 ').replace(/(\d{2})[x×*](\d{2})(?!\d)/gi,'$1 $2')   // 30/34, 36x32
+       .replace(/(\d)([x×*]\d{1,2})(?!\d)/gi,'$1 $2')                                  // 3034x2
+       .replace(/(^|\s)[WL]\s*(?=\d)/gi,'$1').replace(/(^|\s)r[ée]f\.?\s*:?\s*/gi,'$1');
+    const tk=s.split(/[\s;]+/).filter(Boolean), items=[]; let cur=null, refTk=false;
+    const size=(w,l)=>{ if(w<20||w>60||l<20||l>40) return `taille W${w} L${l} ?`; cur={ref, w, l, prix:null, qty:1}; items.push(cur); return ''; };
+    for(let k=0;k<tk.length;k++){
+      const t=tk[k], nx=tk[k+1]; let m, err='';
+      if(t==='€'){ continue; }
+      if((m=/^(\d{3})(\d{2})(\d{2})$/.exec(t))){ ref=m[1]; err=size(+m[2],+m[3]); }
+      else if((m=/^(\d{2})(\d{2})$/.exec(t))){ err=size(+m[1],+m[2]); }
+      else if(/^\d{2}$/.test(t) && nx && /^\d{2}$/.test(nx)){ err=size(+t,+nx); k++; }
+      else if((m=/^[x×*](\d{1,2})$/i.exec(t))){ if(!cur) err='« '+t+' » sans taille avant'; else cur.qty=Math.max(1,+m[1]); }
+      else if(/^\d{1,2}(?:[.,]\d{1,2})?€?$/.test(t) || /^\d+(?:[.,]\d{1,2})?€$/.test(t) || (/^\d+(?:[.,]\d{1,2})?$/.test(t) && nx==='€') || /^\d+[.,]\d{1,2}$/.test(t)){
+        if(!cur) err='taille incomplète'; else if(cur.prix!=null) err='deux prix pour un article'; else cur.prix=wnNum(t.replace('€',''));
+      }
+      else if(/^\d+$/.test(t) && t.length!==3){ err=`« ${t} » ?`; }
+      else { ref = refTk ? ref+' '+t : t; cur=null; refTk=true; if(err) return {ref, items:[], err}; continue; }   // « 501 CT »
+      refTk=false;
+      if(err) return {ref, items:[], err};
+    }
+    return {ref, items, err:''};
+  }
   function vtQParse(){
     const marque=$('vt-q-marque').value, cat=$('vt-q-cat').value, defP=wnNum($('vt-q-prix').value);
-    const ok=[], bad=[];
+    const ok=[], bad=[], nop=[]; let ref='';
     $('vt-q-txt').value.split(/\r?\n/).forEach((line,i)=>{ if(!line.trim()) return;
-      const m=VT_Q_RE.exec(line); if(!m){ bad.push({n:i+1, line, why:'illisible'}); return; }
-      const ref=m[1].replace(/^(?:ref|réf)\.?/i,''), w=+m[2], l=+m[3], prix = m[4]!=null ? wnNum(m[4]) : defP;
-      if(prix==null || isNaN(prix)){ bad.push({n:i+1, line, why:'prix manquant'}); return; }
-      const titre=`${cat==='Pantalons et jeans'?'Jean ':''}${marque?marque+' ':''}${ref} W${w} L${l}`.trim();
-      ok.push({ref, w, l, prix, titre}); });
-    return {ok, bad, defOk: !(defP!==null && isNaN(defP))};
+      const r=vtQLine(line, ref); ref=r.ref;
+      if(r.err){ bad.push({n:i+1, line, why:r.err}); return; }
+      r.items.forEach(a=>{ const prix=a.prix!=null?a.prix:(defP!=null && !isNaN(defP)?defP:null);
+        const titre=`${cat==='Pantalons et jeans'?'Jean ':''}${marque?marque+' ':''}${a.ref?a.ref+' ':''}W${a.w} L${a.l}`.trim();
+        (prix==null?nop:ok).push({ref:a.ref, w:a.w, l:a.l, prix, qty:a.qty, titre, k:ok.length+nop.length}); });
+    });
+    return {ok, bad, nop, defOk: !(defP!==null && isNaN(defP))};
   }
+  function vtQCount(ok){ return ok.reduce((s,a)=>s+a.qty,0); }
   function vtQPreview(){
-    const {ok, bad, defOk}=vtQParse(), pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
-    $('vt-q-go').disabled = !ok.length || !defOk;
-    $('vt-q-go').textContent = ok.length ? `Ajouter ${pl(ok.length,'article')}` : 'Ajouter les articles';
-    if(!ok.length && !bad.length){ $('vt-q-prev').innerHTML=''; return; }
-    $('vt-q-prev').innerHTML = `<ul>${ok.map(a=>`<li><b>${balEsc(a.titre)}</b><i>${eur(a.prix)}</i></li>`).join('')}${bad.map(b=>`<li class="bad"><span>Ligne ${b.n} : « ${balEsc(b.line.trim())} »</span><i>${b.why}</i></li>`).join('')}</ul>`+(defOk?'':'<p class="bad">Prix par défaut illisible.</p>');
+    const {ok, bad, nop, defOk}=vtQParse(), n=vtQCount(ok), m=vtQCount(nop), pl=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+    $('vt-q-go').disabled = !n || !defOk || m>0;
+    $('vt-q-go').textContent = n+m ? `Ajouter ${pl(n+m,'article')}` : 'Ajouter les articles';
+    if(!ok.length && !nop.length && !bad.length){ $('vt-q-prev').innerHTML=''; return; }
+    const li=a=>`<li${a.prix==null?' class="bad"':''}><b>${balEsc(a.titre)}${a.qty>1?` ×${a.qty}`:''}</b><i>${a.prix==null?'prix ?':eur(a.prix)}</i></li>`;
+    const all=[...ok,...nop].sort((x,y)=>x.k-y.k);
+    $('vt-q-prev').innerHTML = `<ul>${all.map(li).join('')}${bad.map(b=>`<li class="bad"><span>Ligne ${b.n} : « ${balEsc(b.line.trim())} »</span><i>${balEsc(b.why)}</i></li>`).join('')}</ul>`
+      +(m?`<p class="bad">Il manque le prix : mets un prix par défaut en haut, ou écris-le après la taille (« 3034 25 »).</p>`:'')
+      +(defOk?'':'<p class="bad">Prix par défaut illisible.</p>');
   }
-  ['vt-q-txt','vt-q-prix'].forEach(id=>$(id).addEventListener('input', vtQPreview));
+  // brouillon : ce qui est tapé reste là si tu fermes l'appli
+  function vtQDraft(){ try{ const v=$('vt-q-txt').value; if(v.trim()) localStorage.setItem('vt-q-draft', v); else localStorage.removeItem('vt-q-draft'); }catch(e){} }
+  try{ const d=localStorage.getItem('vt-q-draft'); if(d) $('vt-q-txt').value=d; }catch(e){}
+  // pavé numérique intégré : chiffres, espace et « article suivant » au même endroit
+  let vtPadOn=false;
+  try{ const p=localStorage.getItem('vt-pad'); vtPadOn = p ? p==='1' : matchMedia('(pointer: coarse)').matches; }catch(e){}
+  function vtPadUI(){
+    const ta=$('vt-q-txt'); $('vt-pad').hidden=!vtPadOn;
+    if(vtPadOn) ta.setAttribute('inputmode','none'); else ta.removeAttribute('inputmode');
+    $('vt-pad-tog').textContent = vtPadOn ? 'Utiliser le clavier normal' : 'Afficher le pavé numérique';
+  }
+  function vtPadKey(k){
+    const ta=$('vt-q-txt'), v=ta.value; let s=ta.selectionStart??v.length, e=ta.selectionEnd??v.length, ins='';
+    if(k==='del'){ if(s===e){ if(!s) return; s--; } }
+    else if(k==='nl'){ ins='\n'; if(!v.slice(0,s).trim() || /\n[ \t]*$/.test(v.slice(0,s))) return; }
+    else if(k===' '){ ins=' '; if(!s || /\s$/.test(v.slice(0,s))) return; }
+    else ins=k;
+    ta.value=v.slice(0,s)+ins+v.slice(e); const p=s+ins.length; ta.setSelectionRange(p,p);
+    if(p===ta.value.length) ta.scrollTop=ta.scrollHeight;
+    vtQPreview(); vtQDraft();
+  }
+  $('vt-pad').addEventListener('mousedown', e=>{ if(e.target.closest('button')) e.preventDefault(); });   // garde le curseur dans la zone
+  $('vt-pad').addEventListener('click', e=>{ const b=e.target.closest('button[data-k]'); if(b) vtPadKey(b.dataset.k); });
+  $('vt-pad-tog').addEventListener('click', ()=>{ vtPadOn=!vtPadOn; try{ localStorage.setItem('vt-pad', vtPadOn?'1':'0'); }catch(e){} vtPadUI(); if(vtPadOn) $('vt-q-txt').blur(); else $('vt-q-txt').focus(); });
+  vtPadUI(); vtQPreview();
+  $('vt-q-txt').addEventListener('input', ()=>{ vtQPreview(); vtQDraft(); });
+  function vtQDefIds(){ return ['vt-q-marque','vt-q-cat','vt-q-prix','vt-q-etat','vt-q-grade','vt-q-cout']; }
+  function vtQDefSave(){ try{ localStorage.setItem('vt-q-def', JSON.stringify(Object.fromEntries(vtQDefIds().map(id=>[id,$(id).value])))); }catch(e){} }
+  function vtQDefLoad(){ let d={}; try{ d=JSON.parse(localStorage.getItem('vt-q-def')||'{}')||{}; }catch(e){}
+    for(const id of vtQDefIds()){ const v=d[id], el=$(id); if(v==null) continue; if(el.tagName==='SELECT' && ![...el.options].some(o=>o.value===v)) continue; el.value=v; } }
+  vtQDefIds().forEach(id=>$(id).addEventListener('change', vtQDefSave));
+  $('vt-q-prix').addEventListener('input', vtQDefSave); $('vt-q-cout').addEventListener('input', vtQDefSave);
+  $('vt-q-prix').addEventListener('input', vtQPreview);
   ['vt-q-marque','vt-q-cat'].forEach(id=>$(id).addEventListener('change', vtQPreview));
   $('vt-q-go').addEventListener('click', async ()=>{
     const {ok, bad}=vtQParse(); if(!ok.length) return;
@@ -2521,12 +2628,12 @@ td.zero{color:var(--muted)}
     const cout=wnNum($('vt-q-cout').value); if(cout!==null && isNaN(cout)){ $('vt-q-say').textContent='Je n’arrive pas à lire le coût d’achat.'; return; }
     const date=$('vt-q-date').value||todayISO(), marque=$('vt-q-marque').value, cat=$('vt-q-cat').value, etat=$('vt-q-etat').value, grade=$('vt-q-grade').value;
     const map={}; let k=0;
-    ok.forEach(a=>{ const d={kind:'vinted', titre:a.titre, cat, prix:a.prix, date, statut:'enligne', ref:a.ref, taille:`W${a.w} L${a.l}`, t:Date.now()+(k++)/100};
-      if(marque) d.marque=marque; if(etat) d.etat=etat; if(grade) d.grade=grade; if(cout!==null) d.cout=cout;
-      map['vt-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+k]=d; });
+    ok.forEach(a=>{ for(let q=0;q<a.qty;q++){ const d={kind:'vinted', titre:a.titre, cat, prix:a.prix, date, statut:'enligne', taille:`W${a.w} L${a.l}`, t:Date.now()+(k++)/100};
+      if(a.ref) d.ref=a.ref; if(marque) d.marque=marque; if(etat) d.etat=etat; if(grade) d.grade=grade; if(cout!==null) d.cout=cout;
+      map['vt-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+k]=d; } });
     try{ if(S.col.setMany) await S.col.setMany(map); else for(const id of Object.keys(map)) await S.col.doc(id).set(map[id]); }
     catch(err){ $('vt-q-say').textContent=errText(err); return; }
-    const n=ok.length; $('vt-q-txt').value=''; vtQPreview(); S.vtShow='enligne'; vtSave(); renderVt();
+    const n=k; $('vt-q-txt').value=''; vtQDraft(); vtQPreview(); S.vtShow='enligne'; vtSave(); renderVt();
     $('vt-q-say').textContent=`${n} article${n>1?'s':''} ajouté${n>1?'s':''}.`+(bad.length?` ${bad.length} ligne${bad.length>1?'s':''} ignorée${bad.length>1?'s':''}.`:'');
   });
 
