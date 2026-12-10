@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Stock Philou">
 <meta name="application-name" content="Stock Philou">
 <script>if(location.protocol==="http:"&&location.hostname==="stock.philoudng.fr")location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script>
-<script>try{var P=localStorage.getItem("stock-palette"),T=localStorage.getItem("stock-mode"),R=document.documentElement;if(P==="philou")R.dataset.palette="philou";if(T==="light"||T==="dark")R.dataset.mode=T;else T="";if(P||T)document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var d=T?T==="dark":/dark/.test(m.media);m.content=P==="philou"?(d?"#150d0d":"#f8f4f3"):(d?"#0f1513":"#f3f5f4");});}catch(e){}</script>
+<script>try{var C={"":["#f3f5f4","#0f1513"],"philou":["#f8f4f3","#150d0d"],"holo":["#f6f4fb","#100d17"],"ocean":["#f2f5f9","#0a111d"],"or":["#f6f3eb","#0c0b09"],"kraft":["#f3ede2","#15110c"]},F={"holo":"Space+Grotesk:wght@500;700","or":"Fraunces:opsz,wght@9..144,500;9..144,700","kraft":"Bitter:wght@500;700"},P=localStorage.getItem("stock-palette")||"",T=localStorage.getItem("stock-mode"),R=document.documentElement;if(!C[P])P="";if(P)R.dataset.palette=P;if(T==="light"||T==="dark")R.dataset.mode=T;else T="";if(F[P]){var l=document.createElement("link");l.rel="stylesheet";l.id="pal-font-"+P;l.href="https://fonts.googleapis.com/css2?family="+F[P]+"&display=swap";document.head.appendChild(l);}if(P||T)document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var d=T?T==="dark":/dark/.test(m.media);m.content=C[P][d?1:0];});}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/logo-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/logo-192.png">
@@ -131,6 +131,52 @@ img{max-width:100%}
   --good:#5ccb94; --bad:#ff9168; --warn:#f2c14e; --gold:#ffc61f;
   --lead:linear-gradient(135deg,#d8181b 0%,#a51c1c 55%,#6e1a1a 100%);
   --g-onepiece:#ff8a5c}
+/* DA en plus (v74) : chacune a sa version claire et sombre, ses coins et sa police de titres */
+/* « Holo » */
+:root[data-palette="holo"]{--bg:#f6f4fb; --surface:#ffffff; --sunk:#ece8f6; --line:#ddd6ec; --fg:#1b1528; --muted:#645c78; --accent:#5b34c9; --accent-fg:#ffffff; --accent-soft:#e9e1fb; --good:#1d7a4f; --bad:#b3402f; --warn:#8f6400; --gold:#3ec7c0; --lead:linear-gradient(120deg,#4f2fc0 0%,#7a3fd0 38%,#3f6fd8 72%,#1fa7b0 100%); --s2:#009688; --g-lorcana:#a3439b}
+@media (prefers-color-scheme:dark){:root[data-palette="holo"]:not([data-theme="light"]){--bg:#100d17; --surface:#191523; --sunk:#221c2f; --line:#342b46; --fg:#ede9f6; --muted:#a79fbb; --accent:#a88bff; --accent-fg:#150b2c; --accent-soft:#2c2248; --good:#5ccb94; --bad:#ef8a78; --warn:#e2b45a; --gold:#5fe3d8; --lead:linear-gradient(120deg,#3d2596 0%,#5e2fa3 40%,#2f56a8 75%,#16807f 100%); --s2:#2db3a7; --g-lorcana:#e08ad8}}
+:root[data-palette="holo"][data-theme="dark"]{--bg:#100d17; --surface:#191523; --sunk:#221c2f; --line:#342b46; --fg:#ede9f6; --muted:#a79fbb; --accent:#a88bff; --accent-fg:#150b2c; --accent-soft:#2c2248; --good:#5ccb94; --bad:#ef8a78; --warn:#e2b45a; --gold:#5fe3d8; --lead:linear-gradient(120deg,#3d2596 0%,#5e2fa3 40%,#2f56a8 75%,#16807f 100%); --s2:#2db3a7; --g-lorcana:#e08ad8}
+:root[data-palette="holo"][data-mode="light"][data-mode]{--bg:#f6f4fb; --surface:#ffffff; --sunk:#ece8f6; --line:#ddd6ec; --fg:#1b1528; --muted:#645c78; --accent:#5b34c9; --accent-fg:#ffffff; --accent-soft:#e9e1fb; --good:#1d7a4f; --bad:#b3402f; --warn:#8f6400; --gold:#3ec7c0; --lead:linear-gradient(120deg,#4f2fc0 0%,#7a3fd0 38%,#3f6fd8 72%,#1fa7b0 100%); --s2:#009688; --g-lorcana:#a3439b}
+:root[data-palette="holo"][data-mode="dark"][data-mode]{--bg:#100d17; --surface:#191523; --sunk:#221c2f; --line:#342b46; --fg:#ede9f6; --muted:#a79fbb; --accent:#a88bff; --accent-fg:#150b2c; --accent-soft:#2c2248; --good:#5ccb94; --bad:#ef8a78; --warn:#e2b45a; --gold:#5fe3d8; --lead:linear-gradient(120deg,#3d2596 0%,#5e2fa3 40%,#2f56a8 75%,#16807f 100%); --s2:#2db3a7; --g-lorcana:#e08ad8}
+:root[data-palette="holo"]{--r:14px;--f-display:"Space Grotesk",system-ui,sans-serif}
+:root[data-palette="holo"] .tile.lead{background:var(--lead);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+:root[data-palette="holo"] .goal .gbar i{background:var(--gold)}
+:root[data-palette="holo"] .goal .gbar.done i{background:var(--good)}
+/* « Océan » */
+:root[data-palette="ocean"]{--bg:#f2f5f9; --surface:#ffffff; --sunk:#e5ebf3; --line:#d2dbe7; --fg:#0f1b2b; --muted:#546378; --accent:#1c4f94; --accent-fg:#ffffff; --accent-soft:#dce7f6; --good:#1d7a4f; --bad:#b3402f; --warn:#8f6400; --gold:#4fb3d9; --lead:linear-gradient(135deg,#1c4f94 0%,#163f78 55%,#0e2a52 100%); --s2:#c0640a; --g-divers:#6b7f99}
+@media (prefers-color-scheme:dark){:root[data-palette="ocean"]:not([data-theme="light"]){--bg:#0a111d; --surface:#111a2a; --sunk:#182337; --line:#26334b; --fg:#e2e9f4; --muted:#91a0b6; --accent:#6ea8ff; --accent-fg:#06101f; --accent-soft:#15294a; --good:#5ccb94; --bad:#ef8a78; --warn:#e2b45a; --gold:#6fd0f2; --lead:linear-gradient(135deg,#1a467f 0%,#133763 55%,#0b2142 100%); --s2:#d98024; --g-divers:#9db1cc}}
+:root[data-palette="ocean"][data-theme="dark"]{--bg:#0a111d; --surface:#111a2a; --sunk:#182337; --line:#26334b; --fg:#e2e9f4; --muted:#91a0b6; --accent:#6ea8ff; --accent-fg:#06101f; --accent-soft:#15294a; --good:#5ccb94; --bad:#ef8a78; --warn:#e2b45a; --gold:#6fd0f2; --lead:linear-gradient(135deg,#1a467f 0%,#133763 55%,#0b2142 100%); --s2:#d98024; --g-divers:#9db1cc}
+:root[data-palette="ocean"][data-mode="light"][data-mode]{--bg:#f2f5f9; --surface:#ffffff; --sunk:#e5ebf3; --line:#d2dbe7; --fg:#0f1b2b; --muted:#546378; --accent:#1c4f94; --accent-fg:#ffffff; --accent-soft:#dce7f6; --good:#1d7a4f; --bad:#b3402f; --warn:#8f6400; --gold:#4fb3d9; --lead:linear-gradient(135deg,#1c4f94 0%,#163f78 55%,#0e2a52 100%); --s2:#c0640a; --g-divers:#6b7f99}
+:root[data-palette="ocean"][data-mode="dark"][data-mode]{--bg:#0a111d; --surface:#111a2a; --sunk:#182337; --line:#26334b; --fg:#e2e9f4; --muted:#91a0b6; --accent:#6ea8ff; --accent-fg:#06101f; --accent-soft:#15294a; --good:#5ccb94; --bad:#ef8a78; --warn:#e2b45a; --gold:#6fd0f2; --lead:linear-gradient(135deg,#1a467f 0%,#133763 55%,#0b2142 100%); --s2:#d98024; --g-divers:#9db1cc}
+:root[data-palette="ocean"]{--r:8px}
+:root[data-palette="ocean"] .tile.lead{background:var(--lead);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+:root[data-palette="ocean"] .goal .gbar i{background:var(--gold)}
+:root[data-palette="ocean"] .goal .gbar.done i{background:var(--good)}
+/* « Noir & or » */
+:root[data-palette="or"]{--bg:#f6f3eb; --surface:#fffdf7; --sunk:#eee8da; --line:#dfd6c2; --fg:#1c1a15; --muted:#6a6353; --accent:#856200; --accent-fg:#ffffff; --accent-soft:#f0e5c6; --good:#1d7a4f; --bad:#b3402f; --warn:#9a5b12; --gold:#d4af37; --lead:linear-gradient(135deg,#1f1c16 0%,#2e2919 60%,#3a311a 100%); --s2:#3f6aa3; --g-pokemon:#e0b400}
+@media (prefers-color-scheme:dark){:root[data-palette="or"]:not([data-theme="light"]){--bg:#0c0b09; --surface:#161410; --sunk:#1f1c16; --line:#332e24; --fg:#f3ede0; --muted:#a9a08c; --accent:#dcb65e; --accent-fg:#1a1406; --accent-soft:#2f2716; --good:#5ccb94; --bad:#ef8a78; --warn:#f0a860; --gold:#e8c76a; --lead:linear-gradient(135deg,#2a2314 0%,#3e3219 55%,#5a4720 100%); --s2:#6b98e0; --g-pokemon:#f5d34a}}
+:root[data-palette="or"][data-theme="dark"]{--bg:#0c0b09; --surface:#161410; --sunk:#1f1c16; --line:#332e24; --fg:#f3ede0; --muted:#a9a08c; --accent:#dcb65e; --accent-fg:#1a1406; --accent-soft:#2f2716; --good:#5ccb94; --bad:#ef8a78; --warn:#f0a860; --gold:#e8c76a; --lead:linear-gradient(135deg,#2a2314 0%,#3e3219 55%,#5a4720 100%); --s2:#6b98e0; --g-pokemon:#f5d34a}
+:root[data-palette="or"][data-mode="light"][data-mode]{--bg:#f6f3eb; --surface:#fffdf7; --sunk:#eee8da; --line:#dfd6c2; --fg:#1c1a15; --muted:#6a6353; --accent:#856200; --accent-fg:#ffffff; --accent-soft:#f0e5c6; --good:#1d7a4f; --bad:#b3402f; --warn:#9a5b12; --gold:#d4af37; --lead:linear-gradient(135deg,#1f1c16 0%,#2e2919 60%,#3a311a 100%); --s2:#3f6aa3; --g-pokemon:#e0b400}
+:root[data-palette="or"][data-mode="dark"][data-mode]{--bg:#0c0b09; --surface:#161410; --sunk:#1f1c16; --line:#332e24; --fg:#f3ede0; --muted:#a9a08c; --accent:#dcb65e; --accent-fg:#1a1406; --accent-soft:#2f2716; --good:#5ccb94; --bad:#ef8a78; --warn:#f0a860; --gold:#e8c76a; --lead:linear-gradient(135deg,#2a2314 0%,#3e3219 55%,#5a4720 100%); --s2:#6b98e0; --g-pokemon:#f5d34a}
+:root[data-palette="or"]{--r:6px;--f-display:"Fraunces",Georgia,"Times New Roman",serif}
+:root[data-palette="or"] .tile.lead{background:var(--lead);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+:root[data-palette="or"] .goal .gbar i{background:var(--gold)}
+:root[data-palette="or"] .goal .gbar.done i{background:var(--good)}
+/* « Kraft » */
+:root[data-palette="kraft"]{--bg:#f3ede2; --surface:#fffaf1; --sunk:#e9dfcd; --line:#d9cbb3; --fg:#2a2017; --muted:#6e604d; --accent:#a34a1c; --accent-fg:#ffffff; --accent-soft:#f4dccd; --good:#3d7a2f; --bad:#a8203f; --warn:#8a6100; --gold:#c8902e; --lead:linear-gradient(135deg,#a34a1c 0%,#86391a 60%,#5e2a12 100%); --s2:#008c6e; --g-babaticket:#8b6a2e; --g-onepiece:#b0303b}
+@media (prefers-color-scheme:dark){:root[data-palette="kraft"]:not([data-theme="light"]){--bg:#15110c; --surface:#1e1913; --sunk:#29221a; --line:#3c3227; --fg:#f2e8d8; --muted:#b4a48d; --accent:#ec8c5a; --accent-fg:#1f0d04; --accent-soft:#3b2416; --good:#8fcf6e; --bad:#f2839b; --warn:#e8c06a; --gold:#e8c06a; --lead:linear-gradient(135deg,#8a3b17 0%,#6e2f14 60%,#4e2210 100%); --s2:#3fb197; --g-babaticket:#d9a85e; --g-onepiece:#f07a86}}
+:root[data-palette="kraft"][data-theme="dark"]{--bg:#15110c; --surface:#1e1913; --sunk:#29221a; --line:#3c3227; --fg:#f2e8d8; --muted:#b4a48d; --accent:#ec8c5a; --accent-fg:#1f0d04; --accent-soft:#3b2416; --good:#8fcf6e; --bad:#f2839b; --warn:#e8c06a; --gold:#e8c06a; --lead:linear-gradient(135deg,#8a3b17 0%,#6e2f14 60%,#4e2210 100%); --s2:#3fb197; --g-babaticket:#d9a85e; --g-onepiece:#f07a86}
+:root[data-palette="kraft"][data-mode="light"][data-mode]{--bg:#f3ede2; --surface:#fffaf1; --sunk:#e9dfcd; --line:#d9cbb3; --fg:#2a2017; --muted:#6e604d; --accent:#a34a1c; --accent-fg:#ffffff; --accent-soft:#f4dccd; --good:#3d7a2f; --bad:#a8203f; --warn:#8a6100; --gold:#c8902e; --lead:linear-gradient(135deg,#a34a1c 0%,#86391a 60%,#5e2a12 100%); --s2:#008c6e; --g-babaticket:#8b6a2e; --g-onepiece:#b0303b}
+:root[data-palette="kraft"][data-mode="dark"][data-mode]{--bg:#15110c; --surface:#1e1913; --sunk:#29221a; --line:#3c3227; --fg:#f2e8d8; --muted:#b4a48d; --accent:#ec8c5a; --accent-fg:#1f0d04; --accent-soft:#3b2416; --good:#8fcf6e; --bad:#f2839b; --warn:#e8c06a; --gold:#e8c06a; --lead:linear-gradient(135deg,#8a3b17 0%,#6e2f14 60%,#4e2210 100%); --s2:#3fb197; --g-babaticket:#d9a85e; --g-onepiece:#f07a86}
+:root[data-palette="kraft"]{--r:4px;--f-display:"Bitter",Georgia,"Times New Roman",serif}
+:root[data-palette="kraft"] .tile.lead{background:var(--lead);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+:root[data-palette="kraft"] .goal .gbar i{background:var(--gold)}
+:root[data-palette="kraft"] .goal .gbar.done i{background:var(--good)}
+:root[data-palette="or"] h1,:root[data-palette="or"] .launch h2{letter-spacing:-.01em}
+:root[data-palette="holo"] .tile.lead{background-size:160% 160%;animation:holo 9s ease-in-out infinite alternate}
+@keyframes holo{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){:root[data-palette="holo"] .tile.lead{animation:none}}
+:root[data-palette="kraft"] .tile,:root[data-palette="kraft"] .bal-box{box-shadow:0 1px 0 var(--line)}
 /* 2e série des graphiques Vinted, choisie pour se distinguer de l'accent (daltonisme compris) dans chaque DA */
 :root{--s2:#b07a00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--s2:#e6a83a}}
@@ -381,6 +427,7 @@ ul.bal-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .wn-imp-row .hint{margin:0}
 #wn-imp-diag textarea{font:inherit;font-family:var(--f-mono);font-size:.78rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%}
 .pal-btn{display:inline-flex;align-items:center;gap:8px}
+.pal-btn small{color:var(--muted);font-weight:400;font-size:.76rem}
 .pal-btn .sw{width:18px;height:18px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--a) 0 50%,var(--b) 50% 100%);box-shadow:0 0 0 1px var(--line)}
 .pal-btn[aria-pressed="true"],.mode-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
 .mode-opt{display:inline-flex;align-items:center;gap:7px}
@@ -1108,10 +1155,14 @@ td.zero{color:var(--muted)}
   </section>
   <footer class="foot">
     <section class="backup" aria-label="Apparence">
-      <div class="bk-row"><strong>Apparence</strong><span class="hint">la DA verte d’origine reste disponible</span></div>
+      <div class="bk-row"><strong>Apparence</strong><span class="hint">6 DA au choix, la verte d’origine reste celle par défaut</span></div>
       <div class="actions pal" role="group" aria-label="Couleurs du site"><span class="pal-lbl">Couleurs</span>
         <button type="button" class="btn pal-btn" data-pal="" aria-pressed="true"><span class="sw" style="--a:#1f5c4a;--b:#dcebe5" aria-hidden="true"></span>Vert d’origine</button>
         <button type="button" class="btn pal-btn" data-pal="philou" aria-pressed="false"><span class="sw" style="--a:#e31919;--b:#f5c11e" aria-hidden="true"></span>Rouge Philou</button>
+        <button type="button" class="btn pal-btn" data-pal="holo" aria-pressed="false"><span class="sw" style="--a:#5b34c9;--b:#3ec7c0" aria-hidden="true"></span>Holo</button>
+        <button type="button" class="btn pal-btn" data-pal="ocean" aria-pressed="false"><span class="sw" style="--a:#1c4f94;--b:#4fb3d9" aria-hidden="true"></span>Océan</button>
+        <button type="button" class="btn pal-btn" data-pal="or" aria-pressed="false"><span class="sw" style="--a:#1c1a15;--b:#d4af37" aria-hidden="true"></span>Noir &amp; or</button>
+        <button type="button" class="btn pal-btn" data-pal="kraft" aria-pressed="false"><span class="sw" style="--a:#a34a1c;--b:#c8902e" aria-hidden="true"></span>Kraft</button>
       </div>
       <div class="actions pal" role="group" aria-label="Mode clair ou sombre"><span class="pal-lbl">Mode</span>
         <button type="button" class="btn mode-opt" data-mode="" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>Auto</button>
@@ -1180,8 +1231,9 @@ td.zero{color:var(--muted)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 73 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 74 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v74</span><span>Apparence : 4 nouvelles DA au choix en bas de page — Holo (violet et reflets holographiques), Océan (bleu marine, sobre), Noir &amp; or (ivoire ou noir, titres à empattements) et Kraft (papier, rouille, titres façon carnet) — chacune en clair et en sombre. La verte d&#x27;origine reste celle par défaut.</span></li>
         <li><span class="v">v73</span><span>Vinted : prix affiché facultatif (filtre « Sans prix » pour le compléter plus tard, sans fausser les montants) et tableau de bord personnalisable — bouton « Personnaliser » pour afficher, masquer et ranger chaque bloc ; nouveaux graphiques : progression cumulée, mises en ligne et ventes, annonces en ligne, délai de vente, âge des annonces, prix affiché et prix de vente, jours de vente ; classement par marque, catégorie, modèle, taille, grade ou état.</span></li>
         <li><span class="v">v72</span><span>Vinted : saisie rapide plus courte — la référence une seule fois (« 569 »), puis juste « 3034 » pour W30 L34 ; « 3034 25 » avec le prix, « 3034 x2 » pour deux pareils, « 5693034 » d&#x27;un coup. Pavé numérique intégré sur téléphone (chiffres, espace et « Article suivant » au même endroit) et brouillon gardé si tu fermes l&#x27;appli.</span></li>
         <li><span class="v">v71</span><span>Vinted : « Saisie rapide » — une ligne par article (référence, W, L et prix si tu veux, ex. « 569 30 34 »), avec la marque (Levi&#x27;s par défaut), la catégorie, l&#x27;état, le grade et le coût communs. Nouveau champ « Modèle / réf. » et classement « Par modèle ».</span></li>
@@ -3894,14 +3946,22 @@ td.zero{color:var(--muted)}
   });
   // Apparence : couleurs (DA verte d'origine ou « Rouge Philou ») et mode (auto = comme l'appareil, clair, sombre)
   const MQ_DARK = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  const PAL_BG={"":["#f3f5f4","#0f1513"],"philou":["#f8f4f3","#150d0d"],"holo":["#f6f4fb","#100d17"],"ocean":["#f2f5f9","#0a111d"],"or":["#f6f3eb","#0c0b09"],"kraft":["#f3ede2","#15110c"]}, PAL_FONT={"holo":"Space+Grotesk:wght@500;700","or":"Fraunces:opsz,wght@9..144,500;9..144,700","kraft":"Bitter:wght@500;700"};
+  // police de titres propre à certaines DA, chargée seulement quand on la choisit
+  function palFont(p){ const f=PAL_FONT[p]; if(!f || document.getElementById('pal-font-'+p)) return; const l=document.createElement('link'); l.rel='stylesheet'; l.id='pal-font-'+p; l.href='https://fonts.googleapis.com/css2?family='+f+'&display=swap'; document.head.appendChild(l); }
   function syncLook(){ const r=document.documentElement, p=r.dataset.palette||'', t=r.dataset.mode||'';
-    document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ const d = t ? t==='dark' : /dark/.test(m.media); m.content = p==='philou' ? (d?'#150d0d':'#f8f4f3') : (d?'#0f1513':'#f3f5f4'); });
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{ const d = t ? t==='dark' : /dark/.test(m.media); m.content = (PAL_BG[p]||PAL_BG[''])[d?1:0]; });
     document.querySelectorAll('.pal-btn').forEach(b=>b.setAttribute('aria-pressed', String((b.dataset.pal||'')===p)));
     document.querySelectorAll('.mode-opt').forEach(b=>b.setAttribute('aria-pressed', String((b.dataset.mode||'')===t)));
     const dark = t ? t==='dark' : !!(MQ_DARK && MQ_DARK.matches), mb=$('mode-btn');
     if(mb){ mb.dataset.now = dark?'dark':'light'; const l = dark?'Passer en mode clair':'Passer en mode sombre'; mb.setAttribute('aria-label',l); mb.title=l; } }
-  function setLook(key, attr, v){ const r=document.documentElement; if(v) r.dataset[attr]=v; else delete r.dataset[attr];
-    try{ if(v) localStorage.setItem(key,v); else localStorage.removeItem(key); }catch(e){} syncLook(); }
+  function setLook(key, attr, v){ const r=document.documentElement; if(v) r.dataset[attr]=v; else delete r.dataset[attr]; if(attr==='palette') palFont(v);
+    try{ if(v) localStorage.setItem(key,v); else localStorage.removeItem(key); }catch(e){} syncLook();
+    if(S.prefSave) S.prefSave({look:{palette:r.dataset.palette||'', mode:r.dataset.mode||''}}); }
+  // version Claude : DA et mode relus depuis ton espace de données
+  S.lookApply = l => { if(!l) return; const r=document.documentElement;
+    if(l.palette && PAL_BG[l.palette]){ r.dataset.palette=l.palette; palFont(l.palette); } else delete r.dataset.palette;
+    if(l.mode==='light' || l.mode==='dark') r.dataset.mode=l.mode; else delete r.dataset.mode; syncLook(); };
   document.querySelectorAll('.pal-btn').forEach(b=>b.addEventListener('click',()=>setLook('stock-palette','palette',b.dataset.pal||'')));
   document.querySelectorAll('.mode-opt').forEach(b=>b.addEventListener('click',()=>setLook('stock-mode','mode',b.dataset.mode||'')));
   $('mode-btn').addEventListener('click',()=>setLook('stock-mode','mode', $('mode-btn').dataset.now==='dark'?'light':'dark'));
