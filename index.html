@@ -12,6 +12,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Stock Philou">
 <meta name="application-name" content="Stock Philou">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="icons/splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1320x2868.png">
 <script>if(location.protocol==="http:"&&location.hostname==="stock.philoudng.fr")location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script>
 <script>try{var C={"":["#f9fafa","#0a0b0c"],"vert":["#f3f5f4","#0f1513"],"philou":["#f8f4f3","#150d0d"],"holo":["#f6f4fb","#100d17"],"ocean":["#f2f5f9","#0a111d"],"or":["#f6f3eb","#0c0b09"],"kraft":["#f3ede2","#15110c"]},F={"holo":"Space+Grotesk:wght@500;700","or":"Fraunces:opsz,wght@9..144,500;9..144,700","kraft":"Bitter:wght@500;700"},P=localStorage.getItem("stock-palette")||"",T=localStorage.getItem("stock-mode"),R=document.documentElement;if(localStorage.getItem("stock-da")!=="2"){if(P)localStorage.removeItem("stock-palette");P="";localStorage.setItem("stock-da","2");}if(!C[P])P="";if(P)R.dataset.palette=P;if(T==="light"||T==="dark")R.dataset.mode=T;else T="";if(F[P]){var l=document.createElement("link");l.rel="stylesheet";l.id="pal-font-"+P;l.href="https://fonts.googleapis.com/css2?family="+F[P]+"&display=swap";document.head.appendChild(l);}if(P||T)document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var d=T?T==="dark":/dark/.test(m.media);m.content=C[P][d?1:0];});}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -901,6 +910,150 @@ body.rep-open{overflow:hidden}
   .rep-doc tr,.rep-kpis > div,.rep-list li{break-inside:avoid}
   .rep-doc h3{break-after:avoid}
 }
+/* ===== v78 · Centre de notifications, réglages, fiche article */
+.bell-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--fg);cursor:pointer;align-self:center;flex:none;transition:background var(--t) var(--ease)}
+.bell-btn:hover{background:var(--sunk)}
+.bell-btn svg{width:17px;height:17px}
+.bell-btn[aria-expanded="true"]{background:var(--sunk)}
+.bell-n{position:absolute;top:-5px;right:-6px;min-width:17px;height:17px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:var(--fg);color:var(--bg);font:600 .66rem/17px var(--f-body);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--bg)}
+.bell-n.imp{background:var(--accent);color:var(--accent-fg)}
+.bell-n[hidden]{display:none}
+
+.np{position:fixed;z-index:80;top:calc(env(safe-area-inset-top,0px) + 64px);right:max(16px,calc((100vw - 1100px)/2));width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 96px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);overflow:hidden}
+.np[hidden]{display:none}
+.np:not([hidden]){animation:np-in .16s var(--ease)}
+@keyframes np-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.np-h{display:flex;align-items:center;gap:8px;padding:12px 12px 10px 16px;border-bottom:1px solid var(--line-soft)}
+.np-h h2{font-size:.95rem;font-weight:600;margin:0;flex:1;letter-spacing:0}
+.np-h .ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;padding:0}
+.np-h .ic:hover{background:var(--sunk);color:var(--fg)}
+.np-h .ic svg{width:16px;height:16px}
+.np-f{display:flex;gap:6px;padding:10px 12px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line-soft)}
+.np-f::-webkit-scrollbar{display:none}
+.np-f .fchip{flex:none;padding:5px 10px;font-size:.78rem}
+.np-f2{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 16px;border-bottom:1px solid var(--line-soft);font-size:.8rem;color:var(--muted)}
+.np-f2 select{font:inherit;font-size:.8rem;padding:4px 24px 4px 8px;border:1px solid var(--line);border-radius:7px;background-color:var(--field);color:var(--fg)}
+.np-f2 .sp{flex:1}
+.np-f2 label{white-space:nowrap}
+.np-l{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:120px}
+.np-day{font-size:.72rem;font-weight:600;color:var(--faint);padding:12px 16px 4px;text-transform:none;letter-spacing:.01em}
+.ni{display:grid;grid-template-columns:28px 1fr auto;gap:2px 12px;padding:10px 12px 10px 16px;border-top:1px solid var(--line-soft);cursor:pointer;position:relative;transition:background var(--t) var(--ease)}
+.np-day + .ni{border-top:0}
+.ni:hover{background:var(--sunk)}
+.ni:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ni-ic{grid-row:span 3;width:28px;height:28px;border-radius:8px;background:var(--sunk);color:var(--muted);display:flex;align-items:center;justify-content:center;align-self:start;overflow:hidden}
+.ni-ic svg{width:15px;height:15px}
+.ni-ic img{width:100%;height:100%;object-fit:cover}
+.ni.imp .ni-ic{color:var(--accent);background:var(--accent-soft)}
+.ni-t{font-size:.86rem;font-weight:500;color:var(--fg);line-height:1.35;min-width:0}
+.ni.unread .ni-t{font-weight:600}
+.ni-w{font-size:.72rem;color:var(--faint);white-space:nowrap;align-self:start;padding-top:2px;font-variant-numeric:tabular-nums}
+.ni-b{grid-column:2/4;font-size:.8rem;color:var(--muted);line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.ni.unread::before{content:"";position:absolute;left:6px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--fg)}
+.ni.unread.imp::before{background:var(--accent)}
+.ni-a{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ni-a button,.ni-a a{font:inherit;font-size:.76rem;font-weight:600;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--fg);padding:4px 9px;cursor:pointer;text-decoration:none}
+.ni-a button:hover,.ni-a a:hover{background:var(--sunk)}
+.ni-a .danger{color:var(--bad)}
+.ni-more{position:absolute;right:8px;bottom:6px;width:26px;height:22px;border:0;border-radius:6px;background:none;color:var(--faint);cursor:pointer;opacity:0;transition:opacity var(--t)}
+.ni:hover .ni-more,.ni:focus-within .ni-more,.ni.open .ni-more{opacity:1}
+@media (hover:none){.ni-more{opacity:.7}}
+.np-e{padding:36px 24px;text-align:center;color:var(--muted);font-size:.86rem;line-height:1.5}
+.np-e b{display:block;color:var(--fg);font-weight:600;margin-bottom:4px}
+.np-ft{display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-top:1px solid var(--line-soft);font-size:.8rem}
+.np-ft button{font:inherit;font-weight:600;font-size:.8rem;background:none;border:0;padding:0;color:var(--muted);cursor:pointer}
+.np-ft button:hover{color:var(--fg)}
+@media (max-width:640px){
+  .np{inset:0;width:auto;max-height:none;border-radius:0;border:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .np:not([hidden]){animation:np-up .2s var(--ease)}
+  @keyframes np-up{from{opacity:.6;transform:translateY(16px)}to{opacity:1;transform:none}}
+  body.np-open{overflow:hidden}
+}
+
+/* Réglages des notifications et fiche : pages superposées sobres (comme le rapport) */
+.ov{position:fixed;inset:0;z-index:86;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 48px)}
+.ov[hidden]{display:none}
+.ov:not([hidden]){animation:ds-fade .18s var(--ease)}
+body.ov-open{overflow:hidden}
+.ov-in{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.ov-bar{display:flex;align-items:center;gap:10px;position:sticky;top:calc(-12px - env(safe-area-inset-top,0px));z-index:2;background:var(--bg);padding:8px 0;margin:-8px 0 0}
+.ov-bar h2{font-size:1.15rem;font-weight:600;margin:0;flex:1;letter-spacing:-.01em}
+.ov-bar .say{font-size:.78rem;color:var(--muted)}
+.ov-back{display:inline-flex;align-items:center;gap:6px}
+.ov-back svg{width:16px;height:16px}
+.ns-sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.ns-sec > h3{font-size:.95rem;font-weight:600;margin:0}
+.ns-sec > p.hint{margin-top:-6px}
+.ns-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ns-row > label:not(.vt-sw){flex-direction:row;align-items:center;gap:8px;font-size:.85rem;font-weight:500;color:var(--fg);margin:0}
+.ns-row input[type=time],.ns-row select,.ns-row input[type=email],.ns-row input[type=number]{font:inherit;font-size:.86rem;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background-color:var(--field);color:var(--fg);width:auto}
+.ns-row input[type=email]{flex:1;min-width:200px}
+.ns-row input[type=number]{width:90px}
+.ns-ch{display:grid;grid-template-columns:1fr;gap:2px}
+.ns-ch > div{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}
+.ns-ch > div:first-child{border-top:0}
+.ns-ch .vt-sw{flex:1}
+.ns-st{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.ns-st.ok{color:var(--good)}
+.ns-st.ko{color:var(--warn)}
+.ns-dev{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.ns-dev:first-child{border-top:0;padding-top:0}
+.ns-dev-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ns-dev-h input{font:inherit;font-weight:600;font-size:.88rem;border:1px solid transparent;border-radius:6px;padding:3px 6px;margin-left:-6px;background:none;color:var(--fg);min-width:0;flex:1}
+.ns-dev-h input:hover,.ns-dev-h input:focus{border-color:var(--line);background:var(--field)}
+.ns-dev .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ns-dev .chips .fchip{padding:4px 10px;font-size:.76rem}
+.ns-cat{border-top:1px solid var(--line-soft);padding-top:4px}
+.ns-cat:first-of-type{border-top:0}
+.ns-cat > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:600;font-size:.9rem}
+.ns-cat > summary::-webkit-details-marker{display:none}
+.ns-cat > summary .hint{font-weight:400;flex:1}
+.ns-cat > summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform var(--t)}
+.ns-cat[open] > summary::after{transform:rotate(225deg);margin-bottom:-2px}
+.ns-ty{display:flex;flex-direction:column;gap:10px;padding:10px 0 12px;border-top:1px solid var(--line-soft)}
+.ns-ty-h{display:flex;align-items:center;gap:10px}
+.ns-ty-h .vt-sw{flex:1}
+.ns-ty-h .linkbtn{font-size:.78rem;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap}
+.ns-ty-d{display:flex;flex-direction:column;gap:10px;padding:4px 0 2px 46px}
+.ns-ty-d[hidden]{display:none}
+.ns-ty-d .lbl{font-size:.74rem;font-weight:600;color:var(--muted);margin:0 0 -4px}
+.ns-ty-d .chips{display:flex;flex-wrap:wrap;gap:6px}
+.ns-ty-d .chips .fchip{padding:4px 10px;font-size:.76rem}
+.ns-ty-d .ns-row label{font-size:.8rem}
+@media (max-width:520px){.ns-ty-d{padding-left:0}}
+.ns-guide{display:grid;gap:12px}
+.ns-guide > div{border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:12px 14px}
+.ns-guide h4{margin:0 0 6px;font-size:.86rem;font-weight:600}
+.ns-guide ol{margin:0;padding-left:18px;font-size:.84rem;line-height:1.55;color:var(--fg)}
+.ns-guide li + li{margin-top:2px}
+@media (min-width:720px){.ns-guide{grid-template-columns:1fr 1fr}.ns-guide > div:last-child{grid-column:1/-1}}
+
+/* Fiche article */
+.fi-hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.fi-img{width:120px;aspect-ratio:63/88;border-radius:8px;overflow:hidden;background:var(--sunk);border:1px solid var(--line-soft);display:flex;align-items:center;justify-content:center;color:var(--faint);cursor:zoom-in;padding:0}
+.fi-img img{width:100%;height:100%;object-fit:cover}
+.fi-img.none{cursor:default}
+.fi-name{font-size:1.15rem;font-weight:600;margin:0 0 6px;line-height:1.3;letter-spacing:-.01em}
+.fi-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem;color:var(--muted)}
+.fi-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.fi-kpi > div{padding:12px 14px;box-shadow:-1px 0 0 var(--line-soft),0 -1px 0 var(--line-soft)}
+.fi-kpi span{display:block;font-size:.74rem;color:var(--muted);margin-bottom:2px}
+.fi-kpi b{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}
+.fi-kpi small{display:block;font-size:.72rem;color:var(--faint);margin-top:2px}
+.fi-kpi .pos{color:var(--good)}.fi-kpi .neg{color:var(--bad)}
+.fi-chart{position:relative}
+.fi-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.fi-chart .tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);font-size:.74rem;padding:5px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-120%);font-variant-numeric:tabular-nums}
+.fi-chart .tip[hidden]{display:none}
+.fi-al{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fi-al label{font-size:.8rem}
+.fi-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.fi-hist li{display:flex;gap:10px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line-soft);font-size:.84rem}
+.fi-hist li:first-child{border-top:0}
+.fi-hist time{color:var(--faint);font-size:.76rem;white-space:nowrap}
+.fi-acts{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:520px){.fi-img{width:92px}.fi-hero{gap:12px}}
+@media (prefers-reduced-motion:reduce){.np:not([hidden]),.ov:not([hidden]){animation:none}}
 </style>
 </head>
 <body>
@@ -920,8 +1073,21 @@ body.rep-open{overflow:hidden}
 <div class="wrap">
   <header>
     <h1><img class="logo" src="icons/logo-192.png" alt="" width="40" height="40">Stock Philou</h1>
-    <span class="hdr-r"><span class="date" id="today"></span><button type="button" class="mode-btn" id="mode-btn" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button><button type="button" class="sync-chip" id="sync-chip" hidden></button></span>
+    <span class="hdr-r"><span class="date" id="today"></span><button type="button" class="bell-btn" id="bell-btn" aria-label="Notifications" aria-expanded="false" aria-controls="np" title="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bell-n" id="bell-n" hidden></span></button><button type="button" class="mode-btn" id="mode-btn" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button><button type="button" class="sync-chip" id="sync-chip" hidden></button></span>
   </header>
+  <div class="np" id="np" hidden role="dialog" aria-modal="false" aria-labelledby="np-t">
+    <div class="np-h"><h2 id="np-t">Notifications</h2>
+      <button type="button" class="ic" id="np-all" title="Tout marquer comme lu" aria-label="Tout marquer comme lu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7 9.5 15.5 6 12"/><path d="M22 9l-7.5 7.5-1-1"/></svg></button>
+      <button type="button" class="ic" id="np-set" title="Réglages des notifications" aria-label="Réglages des notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></button>
+      <button type="button" class="ic" id="np-x" title="Fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="np-f" id="np-f" role="group" aria-label="Catégories"></div>
+    <div class="np-f2"><label class="chk"><input type="checkbox" id="np-unread"> Non lues</label><label class="chk"><input type="checkbox" id="np-imp"> Importantes</label><span class="sp"></span>
+      <select id="np-when" aria-label="Période"><option value="">Toutes les dates</option><option value="1">Aujourd’hui</option><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option></select></div>
+    <div class="np-l" id="np-l" aria-live="polite"></div>
+    <div class="np-ft"><button type="button" id="np-arch">Archives</button><button type="button" id="np-set2">Réglages</button></div>
+  </div>
+  <div class="ov" id="nset" hidden role="dialog" aria-modal="true" aria-labelledby="nset-t"><div class="ov-in" id="nset-in"></div></div>
+  <div class="ov" id="fiche" hidden role="dialog" aria-modal="true" aria-labelledby="fi-t"><div class="ov-in" id="fiche-in"></div></div>
   <nav class="views" aria-label="Choisir entre le stock, la balance, Whatnot et Vinted">
     <button type="button" data-view="stock" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/></svg>Stock</button>
     <button type="button" data-view="balance" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0z"/><path d="M17 7l-3 7a3 3 0 0 0 6 0z"/></svg>Balance</button>
@@ -1382,6 +1548,11 @@ body.rep-open{overflow:hidden}
       <div id="bk-confirm" class="bk-confirm" hidden></div>
       <p class="hint" id="bk-msg" hidden></p>
     </section>
+    <section class="backup" aria-label="Notifications">
+      <div class="bk-row"><strong>Notifications</strong><span class="hint">alertes de prix, commandes, rappels, objectifs</span></div>
+      <p class="hint" style="margin:0">Choisis ce que tu reçois et où : dans l’appli (la cloche en haut), sur ton téléphone en push, sur Discord ou par e-mail. Le guide pour installer l’appli sur l’écran d’accueil est dedans.</p>
+      <div class="actions"><button type="button" class="btn" id="ns-open-foot">Réglages des notifications</button></div>
+    </section>
     <section class="backup" aria-label="Discord">
       <details class="dc" id="dc-box">
         <summary><strong>Discord</strong><span class="hint" id="dc-state">non relié</span></summary>
@@ -1404,8 +1575,9 @@ body.rep-open{overflow:hidden}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 77 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 78 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v78</span><span>Notifications : une cloche en haut à droite avec le nombre de non lues, et un centre pour tout retrouver (filtres par catégorie, date et importance, lu ou non lu, archives, suppression ; un appui ouvre la page concernée). Alertes de prix automatiques sur tes cartes (hausse ou baisse de 20 % en 7 jours par défaut, d’après la tendance Cardmarket relevée chaque matin ou tes cotes), prix visé et prix de rachat par carte, valeur du stock, mouvements du marché, articles qui dorment, infos manquantes, stock faible, achats remboursés, objectifs atteints, récap de la semaine, problèmes de synchronisation ou d’intégration. Réglages complets : chaque type activable, canaux au choix (appli, push, Discord, e-mail), tout de suite ou en récap groupé, importance, seuils, heures calmes, pause « Ne pas déranger », délai entre deux alertes identiques. Notifications push sur iPhone (appli installée) et Android, même appli fermée, avec pastille sur l’icône, appareils gérables et notification de test. Nouvelle fiche article (bouton « Fiche ») : valeur dans le temps, plus-value, réglages et historique des alertes.</span></li>
         <li><span class="v">v77</span><span>Bilan : bouton « Rapport de l&#x27;année » — une page propre avec la trésorerie, le mois par mois, le détail par jeu, Whatnot et Vinted, à imprimer ou enregistrer en PDF. Bot Discord aux couleurs de la nouvelle DA, avec un récap automatique du mois écoulé posté le 1er de chaque mois.</span></li>
         <li><span class="v">v76</span><span>Direction artistique premium sur toute l&#x27;interface : police Inter (chiffres alignés), titres plus mesurés, libellés en minuscules, bordures plus fines, chiffres clés regroupés dans un seul bloc, boutons et filtres neutres (la sélection s&#x27;inverse), champs avec halo de focus, transitions courtes, info-bulles et notifications qui apparaissent en douceur, mode sombre en noir profond. Fonctionnalités inchangées.</span></li>
         <li><span class="v">v75</span><span>Nouvelle DA par défaut « Ardoise » : fonds gris neutres, séparations plus discrètes, couleurs unies sans dégradé, un seul accent bleu ardoise réservé aux boutons et aux éléments importants, couleurs des jeux et des graphiques adoucies, en clair comme en sombre. Les autres DA restent au choix, sans dégradés.</span></li>
@@ -1962,6 +2134,7 @@ body.rep-open{overflow:hidden}
       const extra = (v || rem===0) ? [] : [
         {label:'Vendre', fn:openSell},
         {label: lc ? 'Màj cote' : '+ Cote', fn:()=>{ S.coteFor=t._id; S.sellFor=null; render(); setTimeout(()=>{ const i=$('cote-input'); if(i) i.focus(); },0); }}];
+      if(!v) extra.push({label:'Fiche', fn:()=>openFiche(t._id)});
       const row = v ? trade : S.sellFor===t._id ? sellEditor(t, rem) : S.coteFor===t._id ? coteEditor(t) : null;
       return item({e:t, name:t.libelle, onName:(!v && rem>0)?openSell:null, thumb:Array.isArray(t.img)?t.img:(t.img?[t.img]:null), meta, cap:v?'Encaissé':t.obtenu?'Sans dépense':'Dépense', amt: t.obtenu ? (lc ? '≈ '+eur(lc.prix*rem) : 'Gratuit') : (v?'+':'−')+eur(t.montant), amtCls:v?'pos':t.obtenu?'':'neg', sub, subCls, stopped:!v&&rem===0, edit:()=>editTcg(t), extra, row});
     }, g=>{ const i=g.filter(x=>x.sens==='vente').reduce((s,x)=>s+x.montant,0), o=g.filter(x=>x.sens==='achat').reduce((s,x)=>s+x.montant,0)+g.reduce((s,x)=>s+implicitCost(x),0); return `Dépensé ${eur(o)} · Vendu ${eur(i)} · Net ${sgn(i-o)}`; });
@@ -3823,7 +3996,7 @@ body.rep-open{overflow:hidden}
     if(!ok){ showBanner('Ce navigateur bloque l’enregistrement des données (navigation privée ?). Ouvre le site dans une fenêtre normale.'); document.querySelectorAll('form button[type=submit]').forEach(b=>b.disabled=true); return; }
     try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
     S.col=localCollection(STORE_KEY);
-    S.col.onSnapshot(snap=>{ S.raw=snap.docs.map(d=>({...d.data(),_id:d.id})); render(); renderBackup(); });
+    S.col.onSnapshot(snap=>{ S.raw=snap.docs.map(d=>({...d.data(),_id:d.id})); render(); renderBackup(); (S.onData||[]).forEach(f=>{ try{ f(); }catch(e){} }); });
     setTimeout(()=>fillOldImages().catch(()=>{}), 2500);
   })();
 
@@ -4340,6 +4513,978 @@ body.rep-open{overflow:hidden}
   window.addEventListener('storage',e=>{ if(e.key===SES_KEY || e.key===CFG_KEY) renderAcct(); });
   renderAcct();
   if(isIn()) scheduleSync(0);
+
+  // ======== Moteur des notifications (même code que la fonction Supabase « notif »)
+// ===== Stock Philou · moteur des notifications (v78)
+// Même code côté serveur (fonction Supabase « notif ») et dans la version Claude : à partir des données du stock,
+// des réglages et de l'historique des prix, il propose des notifications. Il ne les envoie pas : chaque
+// proposition porte une clé anti-doublon (dedupe) et un délai minimal (cooldown, en heures).
+const NotifEngine = (() => {
+  const CATS = [
+    { id: 'marche', label: 'Marché', desc: 'Prix des cartes et valeur du stock' },
+    { id: 'ventes', label: 'Ventes', desc: 'Boutique, commandes et paiements Stripe' },
+    { id: 'stock', label: 'Stock', desc: 'Articles qui dorment, infos manquantes, stock faible' },
+    { id: 'finances', label: 'Finances', desc: 'Objectifs, rentabilité et récapitulatifs' },
+    { id: 'systeme', label: 'Système', desc: 'Synchronisation, intégrations et automatisations' },
+  ];
+  // ch : canaux par défaut · mode : instant | jour | semaine · prio : 1 info, 2 normale, 3 importante
+  // th : seuils réglables · f : champs de réglage affichés (k, l = libellé, u = unité, min, max, step, opts)
+  const TYPES = {
+    prix_variation: { cat: 'marche', l: 'Hausse ou baisse d’une carte', d: 'Quand la valeur d’une carte de ton stock bouge fortement', ch: ['app', 'push', 'discord'], mode: 'instant', prio: 2, cd: 0,
+      th: { seuil: 20, jours: 7, minPrix: 2, minEcart: 1 },
+      f: [{ k: 'seuil', l: 'Variation', u: '%', min: 5, max: 200, step: 1 }, { k: 'jours', l: 'Sur', u: 'jours', min: 1, max: 60, step: 1 }, { k: 'minPrix', l: 'Cartes à partir de', u: '€', min: 0, max: 500, step: 0.5 }, { k: 'minEcart', l: 'Écart minimal', u: '€', min: 0, max: 500, step: 0.5 }] },
+    prix_objectif: { cat: 'marche', l: 'Objectif de prix atteint', d: 'Une carte atteint le prix de vente visé (réglé dans sa fiche)', ch: ['app', 'push'], mode: 'instant', prio: 3, cd: 24 * 7 },
+    opportunite: { cat: 'marche', l: 'Opportunité d’achat', d: 'Une carte passe sous ton prix de rachat (réglé dans sa fiche)', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 * 7 },
+    stock_valeur: { cat: 'marche', l: 'Valeur totale du stock', d: 'Variation importante de la valeur de ton stock', ch: ['app'], mode: 'instant', prio: 2, cd: 0,
+      th: { seuil: 10, jours: 7 }, f: [{ k: 'seuil', l: 'Variation', u: '%', min: 2, max: 100, step: 1 }, { k: 'jours', l: 'Sur', u: 'jours', min: 1, max: 60, step: 1 }] },
+    marche_tendance: { cat: 'marche', l: 'Mouvement inhabituel du marché', d: 'La plupart de tes cartes d’un jeu bougent dans le même sens', ch: ['app'], mode: 'jour', prio: 1, cd: 0,
+      th: { seuil: 10, jours: 7, min: 5 }, f: [{ k: 'seuil', l: 'Variation médiane', u: '%', min: 3, max: 100, step: 1 }, { k: 'min', l: 'Au moins', u: 'cartes', min: 3, max: 50, step: 1 }] },
+
+    commande: { cat: 'ventes', l: 'Nouvelle commande', d: 'Paiement confirmé sur ta boutique', ch: ['app', 'push', 'discord', 'email'], mode: 'instant', prio: 3, cd: 0 },
+    paiement_echec: { cat: 'ventes', l: 'Paiement échoué', d: 'Un paiement Stripe n’a pas abouti', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 0 },
+    a_expedier: { cat: 'ventes', l: 'Commande à expédier', d: 'Rappel quand une commande payée attend', ch: ['app', 'push'], mode: 'instant', prio: 3, cd: 24,
+      th: { jours: 2 }, f: [{ k: 'jours', l: 'Rappel après', u: 'jours', min: 1, max: 14, step: 1 }] },
+    remboursement: { cat: 'ventes', l: 'Annulation ou remboursement', d: 'Commande remboursée ou paiement annulé', ch: ['app', 'push', 'email'], mode: 'instant', prio: 2, cd: 0 },
+    epuise: { cat: 'ventes', l: 'Article épuisé', d: 'Plus aucun exemplaire en boutique', ch: ['app'], mode: 'instant', prio: 1, cd: 0 },
+    reserve: { cat: 'ventes', l: 'Article réservé', d: 'Un client est en train de payer', ch: ['app'], mode: 'instant', prio: 1, cd: 0 },
+
+    stock_ancien: { cat: 'stock', l: 'Article en stock depuis longtemps', d: 'Articles achetés il y a longtemps et pas encore vendus', ch: ['app'], mode: 'semaine', prio: 1, cd: 24 * 7,
+      th: { jours: 90 }, f: [{ k: 'jours', l: 'Après', u: 'jours', min: 14, max: 730, step: 1 }] },
+    prix_incoherent: { cat: 'stock', l: 'Prix de vente à revoir', d: 'Prix en boutique trop loin de la valeur du marché', ch: ['app'], mode: 'jour', prio: 2, cd: 24 * 7,
+      th: { ecart: 25 }, f: [{ k: 'ecart', l: 'Écart', u: '%', min: 5, max: 200, step: 1 }] },
+    infos_incompletes: { cat: 'stock', l: 'Informations incomplètes', d: 'Image, lien Cardmarket, prix ou coût manquant', ch: ['app'], mode: 'semaine', prio: 1, cd: 24 * 7 },
+    stock_faible: { cat: 'stock', l: 'Stock faible', d: 'Un article dont il ne reste presque plus d’exemplaires', ch: ['app'], mode: 'instant', prio: 1, cd: 24 * 30,
+      th: { seuil: 1 }, f: [{ k: 'seuil', l: 'Quand il en reste', u: 'ou moins', min: 0, max: 20, step: 1 }] },
+    rentabilite_ok: { cat: 'stock', l: 'Achat remboursé', d: 'Les ventes d’un achat (display, lot…) couvrent son prix', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 * 3650 },
+
+    objectif_ca: { cat: 'finances', l: 'Objectif de chiffre d’affaires', d: 'Ventes du mois au-dessus de ton objectif', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 0,
+      th: { montant: 0 }, f: [{ k: 'montant', l: 'Objectif mensuel', u: '€', min: 0, max: 1000000, step: 10 }] },
+    objectif_benef: { cat: 'finances', l: 'Objectif de bénéfice', d: 'Bénéfice net du mois au-dessus de ton objectif', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 0,
+      th: { montant: 0 }, f: [{ k: 'montant', l: 'Objectif mensuel', u: '€', min: 0, max: 1000000, step: 10 }] },
+    objectif_epargne: { cat: 'finances', l: 'Objectif atteint', d: 'Un de tes objectifs (barre en haut du site) est atteint', ch: ['app', 'push', 'discord'], mode: 'instant', prio: 2, cd: 24 * 3650 },
+    rentabilite_var: { cat: 'finances', l: 'Variation de la rentabilité', d: 'Ta marge sur 30 jours change nettement', ch: ['app'], mode: 'jour', prio: 1, cd: 24 * 14,
+      th: { points: 10 }, f: [{ k: 'points', l: 'Écart de marge', u: 'points', min: 2, max: 100, step: 1 }] },
+    recap: { cat: 'finances', l: 'Récapitulatif des performances', d: 'Ventes, bénéfice, stock et cartes qui bougent', ch: ['app', 'discord'], mode: 'instant', prio: 1, cd: 0,
+      th: { freq: 'semaine' }, f: [{ k: 'freq', l: 'Fréquence', opts: [['jour', 'Chaque jour'], ['semaine', 'Chaque lundi'], ['mois', 'Le 1er du mois']] }] },
+
+    sync_erreur: { cat: 'systeme', l: 'Erreur de synchronisation', d: 'Tes changements n’arrivent pas au serveur', ch: ['app'], mode: 'instant', prio: 2, cd: 24 },
+    api_erreur: { cat: 'systeme', l: 'Problème de connexion à une API', d: 'Stripe, Whatnot, Cardmarket… ne répond pas', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 },
+    integration: { cat: 'systeme', l: 'Intégration en panne', d: 'Discord, e-mail ou push n’arrivent plus à envoyer', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 },
+    automatisation: { cat: 'systeme', l: 'Automatisation échouée', d: 'Une tâche programmée (récap, alertes…) a échoué', ch: ['app', 'push'], mode: 'instant', prio: 3, cd: 24 },
+    donnees_marche: { cat: 'systeme', l: 'Données de marché à actualiser', d: 'Les prix Cardmarket n’ont pas été mis à jour', ch: ['app'], mode: 'instant', prio: 1, cd: 48 },
+  };
+  const CHANNELS = [
+    { id: 'app', l: 'Dans l’appli' }, { id: 'push', l: 'Téléphone (push)' }, { id: 'discord', l: 'Discord' }, { id: 'email', l: 'E-mail' },
+  ];
+
+  function defaults() {
+    const types = {};
+    for (const [id, t] of Object.entries(TYPES)) types[id] = { on: true, ch: t.ch.slice(), mode: t.mode, prio: t.prio, th: { ...(t.th || {}) } };
+    return {
+      v: 1,
+      channels: { app: true, push: true, discord: true, email: false },
+      email: '',
+      quiet: { on: true, from: '22:30', to: '08:00', urgent: false },
+      dnd: { until: null },
+      digest: { at: '19:00', day: 1 },
+      cooldown: 24,
+      types,
+    };
+  }
+  // Réglages enregistrés + valeurs par défaut (pour les types ajoutés plus tard)
+  function prefsOf(p) {
+    const d = defaults(); p = p && typeof p === 'object' ? p : {};
+    const out = { ...d, ...p, channels: { ...d.channels, ...(p.channels || {}) }, quiet: { ...d.quiet, ...(p.quiet || {}) },
+      dnd: { ...d.dnd, ...(p.dnd || {}) }, digest: { ...d.digest, ...(p.digest || {}) }, types: {} };
+    for (const id of Object.keys(TYPES)) {
+      const a = d.types[id], b = (p.types && p.types[id]) || {};
+      out.types[id] = { ...a, ...b, ch: Array.isArray(b.ch) ? b.ch.filter(c => CHANNELS.some(x => x.id === c)) : a.ch, th: { ...a.th, ...(b.th || {}) } };
+    }
+    return out;
+  }
+
+  // ---- Petits outils (mêmes règles que le site)
+  const cents = n => Math.round(n * 100) / 100;
+  const eur = n => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n || 0);
+  const pctTxt = p => `${p > 0 ? '+' : '−'}${Math.abs(p) >= 10 ? Math.round(Math.abs(p)) : (Math.round(Math.abs(p) * 10) / 10).toString().replace('.', ',')} %`;
+  const mkey = s => { const m = /^(\d{4})-(\d{2})/.exec(s || ''); return m ? (+m[1]) * 12 + (+m[2] - 1) : null; };
+  const qteOf = e => Math.max(1, Math.round(e.qte || 1));
+  const puOf = e => typeof e.pu === 'number' ? e.pu : (e.montant || 0) / qteOf(e);
+  const lastCote = t => { const c = Array.isArray(t.cotes) ? t.cotes : []; return c.length ? c[c.length - 1] : null; };
+  const dnum = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : null; };
+  const dstr = n => new Date(n * 864e5).toISOString().slice(0, 10);
+  const GNAME = { pokemon: 'Pokémon', onepiece: 'One Piece', lorcana: 'Lorcana', riftbound: 'Riftbound', babaticket: 'Babaticket', divers: 'Divers', autre: 'Autres jeux' };
+  const gameName = id => GNAME[id] || 'Autres jeux';
+  const median = a => { const s = a.slice().sort((x, y) => x - y); const n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+  function norm(e) {
+    if (e.kind === 'achat' && e.cat === 'cartes') return { ...e, kind: 'tcg', jeu: 'autre', sens: 'achat' };
+    if (e.kind === 'vente') return { ...e, kind: 'tcg', jeu: 'autre', sens: 'vente', libelle: e.article, montant: e.prix };
+    return e;
+  }
+  // Jeu Cardmarket d'après le lien (…/fr/Pokemon/…)
+  const CM_GAME = { pokemon: 'Pokemon', onepiece: 'OnePiece', lorcana: 'Lorcana', riftbound: 'Riftbound' };
+  function refOf(t) {
+    if (t.cm && t.cm.id && t.cm.g) return `cm:${t.cm.g}:${t.cm.id}`;
+    try {
+      const u = new URL(t.lien || ''); const id = u.searchParams.get('idProduct');
+      if (id && /^\d+$/.test(id)) { const g = (u.pathname.split('/').filter(Boolean)[1]) || CM_GAME[t.jeu] || ''; if (g) return `cm:${g}:${id}`; }
+    } catch (_) { /* pas de lien */ }
+    return null;
+  }
+  const imgOf = t => Array.isArray(t.img) && t.img.length ? String(t.img[0]).replace('/low.webp', '/high.webp') : '';
+
+  // ---- Calculs (copie du moteur du site)
+  function calc(raw, today) {
+    const NOWK = mkey(today);
+    const all = raw.map(norm);
+    const of = k => all.filter(e => e.kind === k);
+    function subCost(a, k) {
+      const s = mkey(a.date); if (s === null || k < s) return 0;
+      const end = a.actif === false ? (mkey(a.fin) ?? s) : Infinity;
+      if (k > end) return 0;
+      if (a.freq === 'annuel') return ((k - s) % 12 === 0) ? a.montant : 0;
+      return a.montant;
+    }
+    const implicitCost = t => (t.kind === 'tcg' && t.sens === 'vente' && !t.achatId && typeof t.cout === 'number' && t.cout > 0) ? t.cout : 0;
+    const costDate = t => t.cdate || t.date;
+    function flowOf(e) {
+      if (e.kind === 'tcg') return e.sens === 'vente' ? e.montant : -e.montant;
+      if (e.kind === 'achat' && e.cat === 'abonnement') { const s = mkey(e.date); if (s === null) return 0; let t = 0; for (let k = s; k <= NOWK; k++) t += subCost(e, k); return -t; }
+      if (e.kind === 'achat') return -e.montant;
+      return 0;
+    }
+    const soldeOf = c => cents((c.solde || 0) + all.filter(e => e.compteId === c._id && e.kind !== 'compte').reduce((s, e) => s + flowOf(e), 0));
+    function soldMap() { const m = new Map(); of('tcg').forEach(t => { if (t.sens === 'vente' && t.achatId) m.set(t.achatId, (m.get(t.achatId) || 0) + qteOf(t)); }); return m; }
+    function stockItems() {
+      const sold = soldMap();
+      return of('tcg').filter(t => t.sens === 'achat').map(t => {
+        const rem = Math.max(0, qteOf(t) - (sold.get(t._id) || 0)); if (!rem) return null;
+        const lc = lastCote(t);
+        return { t, rem, val: cents((lc ? lc.prix : puOf(t)) * rem), cost: cents(puOf(t) * rem), coted: !!lc };
+      }).filter(Boolean);
+    }
+    const cashTotal = () => cents(of('compte').reduce((s, c) => s + soldeOf(c), 0));
+    function stockTotals() { const it = stockItems(); return { val: cents(it.reduce((s, x) => s + x.val, 0)), cost: cents(it.reduce((s, x) => s + x.cost, 0)), items: it }; }
+    function monthTotals(k) {
+      const ach = of('achat'), tcg = of('tcg');
+      const abos = ach.filter(a => a.cat === 'abonnement').reduce((s, a) => s + subCost(a, k), 0);
+      const autres = ach.filter(a => a.cat === 'autre' && mkey(a.date) === k).reduce((s, a) => s + a.montant, 0);
+      const inMonth = tcg.filter(t => mkey(t.date) === k);
+      const hidden = tcg.filter(t => implicitCost(t) && mkey(costDate(t)) === k);
+      const tcgOut = inMonth.filter(t => t.sens === 'achat' && !t.obtenu).reduce((s, t) => s + t.montant, 0) + hidden.reduce((s, t) => s + implicitCost(t), 0);
+      const ventes = inMonth.filter(t => t.sens === 'vente');
+      const tcgIn = ventes.reduce((s, t) => s + t.montant, 0);
+      const marge = ventes.filter(t => typeof t.cout === 'number').reduce((s, t) => s + t.montant - t.cout, 0);
+      const out = abos + autres + tcgOut;
+      return { abos, autres, tcgOut, tcgIn, marge, out, net: tcgIn - out, nV: ventes.length };
+    }
+    function goalValue(g) {
+      const src = g && g.source || 'total';
+      if (src === 'total') return cashTotal() + stockTotals().val;
+      if (src === 'cash') return cashTotal();
+      const c = of('compte').find(x => x._id === src); return c ? soldeOf(c) : 0;
+    }
+    return { NOWK, all, of, soldMap, stockItems, stockTotals, cashTotal, monthTotals, goalValue };
+  }
+
+  // Série de valeurs d'un article : prix du marché relevés chaque jour (hist), sinon tes cotes saisies à la main
+  function seriesOf(t, hist) {
+    const ref = refOf(t);
+    const auto = ref && hist && hist[ref];
+    if (auto && auto.length >= 2) return { src: 'auto', ref, pts: auto.filter(p => p && p.v > 0 && p.d).map(p => ({ d: p.d, v: +p.v })).sort((a, b) => a.d < b.d ? -1 : 1) };
+    const c = (Array.isArray(t.cotes) ? t.cotes : []).filter(x => x && x.date && x.prix > 0).map(x => ({ d: x.date, v: +x.prix }));
+    if (auto && auto.length === 1) { const a = auto[0]; if (!c.some(x => x.d === a.d)) c.push({ d: a.d, v: +a.v }); }
+    return { src: 'manuel', ref, pts: c.sort((a, b) => a.d < b.d ? -1 : 1) };
+  }
+  // Valeur « lissée » autour d'un jour : médiane des relevés à ± r jours (écarte une vente atypique isolée)
+  function around(pts, day, r) { const vs = pts.filter(p => Math.abs(dnum(p.d) - day) <= r).map(p => p.v); return vs.length ? median(vs) : null; }
+  // Variation d'une série sur « jours » : null si les données ne suffisent pas
+  function variation(s, jours, todayN) {
+    const pts = s.pts; if (pts.length < 2) return null;
+    const last = pts[pts.length - 1], lastN = dnum(last.d);
+    if (todayN - lastN > (s.src === 'auto' ? 3 : 10)) return null;                  // relevé trop ancien
+    const target = lastN - jours;
+    const before = pts.filter(p => dnum(p.d) <= target);
+    if (!before.length) return null;
+    const ref = before[before.length - 1], refN = dnum(ref.d);
+    if (target - refN > Math.max(3, jours * 0.5)) return null;                         // trou trop grand dans l'historique
+    let cur = last.v, old = ref.v;
+    if (s.src === 'auto') { cur = around(pts, lastN, 1) ?? cur; old = around(pts, refN, 1) ?? old; }
+    if (!(old > 0)) return null;
+    return { old: cents(old), cur: cents(cur), pct: (cur - old) / old * 100, days: Math.round(lastN - refN), last: last.d };
+  }
+
+  const linkOf = (base, q) => base + (base.includes('?') ? '&' : '?') + q;
+
+  // ---- Évaluation : renvoie les notifications à créer
+  // o = { raw, prefs, today, hist, base, ctx:{ market:{updated}, orders:[…], shop:{…} } }
+  function evaluate(o) {
+    const P = prefsOf(o.prefs), T = P.types, today = o.today, todayN = dnum(today), base = o.base || 'https://stock.philoudng.fr/';
+    const C = calc(o.raw || [], today), out = [];
+    const on = id => T[id] && T[id].on;
+    const th = id => (T[id] && T[id].th) || {};
+    const fiche = id => linkOf(base, 'vue=stock&e=' + encodeURIComponent(id));
+    const add = n => out.push({ prio: T[n.type] ? T[n.type].prio : 2, cd: TYPES[n.type] ? TYPES[n.type].cd : 24, ...n, cat: TYPES[n.type] ? TYPES[n.type].cat : 'systeme' });
+    const items = C.stockItems();
+    const sold = C.soldMap();
+
+    // 1) Marché : chaque carte, objectifs de prix, valeur du stock, tendance par jeu
+    const pv = th('prix_variation'), jours = Math.max(1, Math.round(pv.jours || 7));
+    const moves = [];
+    for (const x of items) {
+      const t = x.t; if (t.alerte === false) continue;
+      const s = seriesOf(t, o.hist);
+      const v = variation(s, jours, todayN);
+      const name = t.libelle || 'Article';
+      if (v) moves.push({ x, v, s });
+      if (v && on('prix_variation') && v.old >= (pv.minPrix || 0)) {
+        const diff = cents(v.cur - v.old);
+        if (Math.abs(v.pct) >= (pv.seuil || 20) && Math.abs(diff) >= (pv.minEcart || 0)) {
+          const dir = v.pct > 0 ? 'up' : 'down', step = Math.floor(Math.abs(v.pct) / (pv.seuil || 20));
+          add({ type: 'prix_variation', prio: Math.abs(v.pct) >= 2 * (pv.seuil || 20) ? 3 : T.prix_variation.prio,
+            title: `${name} ${pctTxt(v.pct)}`,
+            body: `${eur(v.old)} → ${eur(v.cur)} en ${v.days} jours (${diff > 0 ? '+' : '−'}${eur(Math.abs(diff))}${x.rem > 1 ? ` l’unité, ${diff > 0 ? '+' : '−'}${eur(Math.abs(diff * x.rem))} sur tes ${x.rem}` : ''}).${s.src === 'manuel' ? ' D’après tes cotes saisies.' : ''}`,
+            link: fiche(t._id), image: imgOf(t),
+            data: { e: t._id, ref: s.ref, old: v.old, cur: v.cur, pct: Math.round(v.pct * 10) / 10, diff, qty: x.rem, days: v.days, src: s.src, jeu: t.jeu, dir,
+              actions: [{ l: 'Voir la fiche', u: fiche(t._id) }].concat(t.lien ? [{ l: 'Cardmarket', u: t.lien }] : []) },
+            dedupe: `prix:${t._id}:${dir}:${step}`, cd: jours * 24 });
+        }
+      }
+      const last = s.pts.length ? s.pts[s.pts.length - 1] : null;
+      if (last && todayN - dnum(last.d) <= 5) {
+        if (on('prix_objectif') && t.cible > 0 && last.v >= t.cible)
+          add({ type: 'prix_objectif', title: `${name} a atteint ton prix visé`, body: `${eur(last.v)} aujourd’hui pour un objectif de ${eur(t.cible)}${x.rem > 1 ? ` · ${x.rem} en stock` : ''}. C’est peut-être le moment de vendre.`,
+            link: fiche(t._id), image: imgOf(t), data: { e: t._id, cur: last.v, cible: t.cible, actions: [{ l: 'Voir la fiche', u: fiche(t._id) }] }, dedupe: `cible:${t._id}:${t.cible}` });
+        if (on('opportunite') && t.rachat > 0 && last.v <= t.rachat)
+          add({ type: 'opportunite', title: `${name} sous ton prix de rachat`, body: `${eur(last.v)} aujourd’hui, sous les ${eur(t.rachat)} que tu t’es fixés. Bonne occasion pour en reprendre.`,
+            link: fiche(t._id), image: imgOf(t), data: { e: t._id, cur: last.v, rachat: t.rachat, actions: [{ l: 'Voir la fiche', u: fiche(t._id) }].concat(t.lien ? [{ l: 'Cardmarket', u: t.lien }] : []) }, dedupe: `rachat:${t._id}:${t.rachat}` });
+      }
+    }
+    if (on('stock_valeur')) {
+      const sv = th('stock_valeur'), j2 = Math.max(1, Math.round(sv.jours || 7));
+      let now = 0, then = 0, n = 0;
+      for (const x of items) { const v = variation(seriesOf(x.t, o.hist), j2, todayN); if (v) { now += v.cur * x.rem; then += v.old * x.rem; n++; } }
+      if (n >= 3 && then > 20) {
+        const pct = (now - then) / then * 100;
+        if (Math.abs(pct) >= (sv.seuil || 10)) {
+          const dir = pct > 0 ? 'up' : 'down', step = Math.floor(Math.abs(pct) / (sv.seuil || 10));
+          add({ type: 'stock_valeur', title: `Valeur de ton stock ${pctTxt(pct)}`, body: `Tes ${n} articles suivis passent de ${eur(then)} à ${eur(now)} en ${j2} jours (${now > then ? '+' : '−'}${eur(Math.abs(now - then))}).`,
+            link: linkOf(base, 'vue=stock'), data: { old: cents(then), cur: cents(now), pct: Math.round(pct * 10) / 10, n, dir }, dedupe: `valeur:${dir}:${step}`, cd: j2 * 24 });
+        }
+      }
+    }
+    if (on('marche_tendance')) {
+      const mt = th('marche_tendance'); const byGame = {};
+      moves.filter(m => m.s.src === 'auto').forEach(m => { (byGame[m.x.t.jeu] = byGame[m.x.t.jeu] || []).push(m.v.pct); });
+      for (const [g, arr] of Object.entries(byGame)) {
+        if (arr.length < (mt.min || 5)) continue;
+        const med = median(arr), same = arr.filter(p => Math.sign(p) === Math.sign(med)).length / arr.length;
+        if (Math.abs(med) >= (mt.seuil || 10) && same >= 0.7) {
+          const dir = med > 0 ? 'up' : 'down';
+          add({ type: 'marche_tendance', title: `${gameName(g)} : le marché ${dir === 'up' ? 'monte' : 'baisse'}`, body: `${arr.length} de tes cartes ${gameName(g)} bougent ensemble : ${pctTxt(med)} en médiane sur ${jours} jours (${Math.round(same * 100)} % dans le même sens).`,
+            link: linkOf(base, 'vue=stock'), data: { jeu: g, pct: Math.round(med * 10) / 10, n: arr.length, dir }, dedupe: `marche:${g}:${dir}`, cd: jours * 24 });
+        }
+      }
+    }
+
+    // 2) Stock : articles qui dorment, infos manquantes, stock faible, achats remboursés
+    if (on('stock_ancien')) {
+      const lim = Math.max(1, th('stock_ancien').jours || 90);
+      const old = items.filter(x => x.t.date && todayN - dnum(x.t.date) >= lim).sort((a, b) => b.val - a.val);
+      if (old.length) {
+        const val = cents(old.reduce((s, x) => s + x.val, 0));
+        add({ type: 'stock_ancien', title: `${old.length} article${old.length > 1 ? 's' : ''} en stock depuis plus de ${lim} jours`, body: `${eur(val)} immobilisés. Le plus gros : ${old.slice(0, 3).map(x => x.t.libelle).join(', ')}.`,
+          link: linkOf(base, 'vue=stock'), data: { ids: old.slice(0, 50).map(x => x.t._id), n: old.length, val }, dedupe: `ancien:${Math.floor(todayN / 7)}` });
+      }
+    }
+    if (on('infos_incompletes')) {
+      const cards = ['pokemon', 'onepiece', 'lorcana', 'riftbound'];
+      const lite = !!(o.ctx && o.ctx.lite);   // version Claude : ni images ni liens Cardmarket
+      const noImg = lite ? [] : items.filter(x => cards.includes(x.t.jeu) && !(Array.isArray(x.t.img) && x.t.img.length));
+      const noLink = lite ? [] : items.filter(x => cards.includes(x.t.jeu) && !x.t.lien && !(x.t.cm && x.t.cm.id));
+      const noCost = C.of('tcg').filter(t => t.sens === 'vente' && typeof t.cout !== 'number' && !t.achatId && todayN - dnum(t.date) <= 120);
+      const vtNoPrice = C.of('vinted').filter(v => v.statut !== 'vendu' && typeof v.prix !== 'number');
+      const parts = [];
+      if (noImg.length) parts.push(`${noImg.length} sans image`);
+      if (noLink.length) parts.push(`${noLink.length} sans lien Cardmarket`);
+      if (noCost.length) parts.push(`${noCost.length} vente${noCost.length > 1 ? 's' : ''} sans prix d’achat`);
+      if (vtNoPrice.length) parts.push(`${vtNoPrice.length} annonce${vtNoPrice.length > 1 ? 's' : ''} Vinted sans prix`);
+      if (parts.length) add({ type: 'infos_incompletes', title: 'Quelques infos à compléter', body: parts.join(' · ') + '. Elles rendent les stats et les alertes plus justes.',
+        link: linkOf(base, 'vue=stock'), data: { noImg: noImg.length, noLink: noLink.length, noCost: noCost.length, vinted: vtNoPrice.length }, dedupe: `incomplet:${Math.floor(todayN / 7)}` });
+    }
+    if (on('stock_faible')) {
+      const lim = th('stock_faible').seuil ?? 1;
+      items.filter(x => qteOf(x.t) >= 3 && x.rem <= lim).forEach(x => add({ type: 'stock_faible', title: `Plus que ${x.rem} « ${x.t.libelle} »`, body: `Sur ${qteOf(x.t)} achetés le ${x.t.date || '—'}.`,
+        link: fiche(x.t._id), image: imgOf(x.t), data: { e: x.t._id, rem: x.rem, qte: qteOf(x.t) }, dedupe: `faible:${x.t._id}:${x.rem}` }));
+    }
+    if (on('rentabilite_ok')) {
+      const salesBy = new Map();
+      C.of('tcg').forEach(t => { if (t.sens === 'vente' && t.achatId) salesBy.set(t.achatId, (salesBy.get(t.achatId) || 0) + (t.montant || 0)); });
+      C.of('tcg').filter(t => t.sens === 'achat' && !t.obtenu && t.montant > 0 && qteOf(t) >= 2).forEach(t => {
+        const inn = salesBy.get(t._id) || 0; if (inn < t.montant) return;
+        const rem = Math.max(0, qteOf(t) - (sold.get(t._id) || 0));
+        add({ type: 'rentabilite_ok', title: `« ${t.libelle} » est remboursé`, body: `${eur(inn)} de ventes pour ${eur(t.montant)} payés${rem ? ` · il t’en reste ${rem}, c’est du bénéfice` : ''}.`,
+          link: fiche(t._id), image: imgOf(t), data: { e: t._id, ventes: cents(inn), cout: t.montant, rem }, dedupe: `rentab:${t._id}` });
+      });
+    }
+
+    // 3) Finances : objectifs, rentabilité, récapitulatifs
+    const k = C.NOWK, mt = C.monthTotals(k);
+    const mk = today.slice(0, 7);
+    if (on('objectif_ca') && th('objectif_ca').montant > 0 && mt.tcgIn >= th('objectif_ca').montant)
+      add({ type: 'objectif_ca', title: 'Objectif de ventes du mois atteint', body: `${eur(mt.tcgIn)} de ventes ce mois-ci pour un objectif de ${eur(th('objectif_ca').montant)}.`, link: linkOf(base, 'vue=stock'), data: { ca: cents(mt.tcgIn) }, dedupe: `ca:${mk}`, cd: 24 * 40 });
+    if (on('objectif_benef') && th('objectif_benef').montant > 0 && mt.net >= th('objectif_benef').montant)
+      add({ type: 'objectif_benef', title: 'Objectif de bénéfice du mois atteint', body: `${eur(mt.net)} de bénéfice net ce mois-ci pour un objectif de ${eur(th('objectif_benef').montant)}.`, link: linkOf(base, 'vue=stock'), data: { net: cents(mt.net) }, dedupe: `benef:${mk}`, cd: 24 * 40 });
+    if (on('objectif_epargne')) C.of('objectif').forEach(g => {
+      if (!(g.montant > 0)) return; const have = C.goalValue(g);
+      if (have >= g.montant) add({ type: 'objectif_epargne', title: `Objectif « ${g.nom || 'objectif'} » atteint 🎉`, body: `${eur(have)} pour ${eur(g.montant)} visés.`, link: linkOf(base, 'vue=stock'), data: { goal: g._id }, dedupe: `objectif:${g._id}:${g.montant}` });
+    });
+    if (on('rentabilite_var')) {
+      const vs = C.of('tcg').filter(t => t.sens === 'vente' && typeof t.cout === 'number' && t.montant > 0 && t.date);
+      const win = (a, b) => { const l = vs.filter(t => { const n = todayN - dnum(t.date); return n >= a && n < b; }); const ca = l.reduce((s, t) => s + t.montant, 0); return l.length >= 3 && ca > 0 ? { rate: l.reduce((s, t) => s + t.montant - t.cout, 0) / ca * 100, n: l.length } : null; };
+      const a = win(0, 30), b = win(30, 60);
+      if (a && b && Math.abs(a.rate - b.rate) >= (th('rentabilite_var').points || 10)) {
+        const dir = a.rate > b.rate ? 'up' : 'down';
+        add({ type: 'rentabilite_var', title: `Ta marge ${dir === 'up' ? 'progresse' : 'recule'}`, body: `${Math.round(a.rate)} % de marge sur les 30 derniers jours, contre ${Math.round(b.rate)} % les 30 jours d’avant (${a.n} et ${b.n} ventes).`,
+          link: linkOf(base, 'vue=stock'), data: { now: Math.round(a.rate), before: Math.round(b.rate), dir }, dedupe: `rentavar:${dir}:${Math.floor(todayN / 14)}` });
+      }
+    }
+    if (on('recap')) {
+      const f = th('recap').freq || 'semaine', d = new Date(todayN * 864e5);
+      const due = f === 'jour' || (f === 'semaine' && d.getUTCDay() === 1) || (f === 'mois' && d.getUTCDate() === 1);
+      if (due) {
+        const span = f === 'jour' ? 1 : f === 'semaine' ? 7 : (new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 0)).getUTCDate());
+        const ventes = C.of('tcg').filter(t => t.sens === 'vente' && t.date && todayN - dnum(t.date) >= 1 && todayN - dnum(t.date) <= span);
+        const ca = cents(ventes.reduce((s, t) => s + (t.montant || 0), 0)), marge = cents(ventes.filter(t => typeof t.cout === 'number').reduce((s, t) => s + t.montant - t.cout, 0));
+        const st = C.stockTotals();
+        const top = moves.slice().sort((a, b) => Math.abs(b.v.pct) - Math.abs(a.v.pct)).slice(0, 3).map(m => `${m.x.t.libelle} ${pctTxt(m.v.pct)}`);
+        const lbl = f === 'jour' ? 'd’hier' : f === 'semaine' ? 'de la semaine' : 'du mois';
+        add({ type: 'recap', title: `Récap ${lbl}`, body: `${ventes.length} vente${ventes.length > 1 ? 's' : ''} pour ${eur(ca)}${marge ? ` (marge ${eur(marge)})` : ''} · stock ${eur(st.val)} · trésorerie ${eur(C.cashTotal())}.${top.length ? ` Ça bouge : ${top.join(', ')}.` : ''}`,
+          link: linkOf(base, 'vue=stock'), data: { n: ventes.length, ca, marge, stock: st.val, cash: C.cashTotal(), freq: f }, dedupe: `recap:${f}:${today}`, cd: 20 });
+      }
+    }
+
+    // 4) Ventes : rappels d'expédition (commandes de la boutique)
+    if (on('a_expedier') && o.ctx && Array.isArray(o.ctx.orders)) {
+      const lim = Math.max(1, th('a_expedier').jours || 2);
+      o.ctx.orders.filter(c => c.statut === 'payee' && c.date && todayN - dnum(String(c.date).slice(0, 10)) >= lim).forEach(c => add({ type: 'a_expedier',
+        title: `Commande ${c.num || ''} à expédier`.replace('  ', ' '), body: `Payée le ${String(c.date).slice(0, 10)} par ${c.client || 'un client'} · ${c.resume || ''}`.trim(),
+        link: linkOf(base, 'vue=stock&commande=' + encodeURIComponent(c.id)), data: { commande: c.id, actions: [{ l: 'Voir la commande', u: linkOf(base, 'vue=stock&commande=' + encodeURIComponent(c.id)) }] }, dedupe: `expedier:${c.id}`, cd: 24 }));
+    }
+    // 5) Boutique : prix en boutique loin du marché
+    if (on('prix_incoherent')) {
+      const lim = th('prix_incoherent').ecart || 25;
+      const off = items.filter(x => x.t.shop && x.t.shop.on && x.t.shop.prix > 0).map(x => { const s = seriesOf(x.t, o.hist); const l = s.pts[s.pts.length - 1]; return l && todayN - dnum(l.d) <= 10 ? { x, m: l.v, g: (x.t.shop.prix - l.v) / l.v * 100 } : null; })
+        .filter(y => y && Math.abs(y.g) >= lim).sort((a, b) => Math.abs(b.g) - Math.abs(a.g));
+      if (off.length) add({ type: 'prix_incoherent', title: `${off.length} prix en boutique à revoir`, body: off.slice(0, 3).map(y => `${y.x.t.libelle} : ${eur(y.x.t.shop.prix)} pour un marché à ${eur(y.m)} (${pctTxt(y.g)})`).join(' · '),
+        link: off.length === 1 ? fiche(off[0].x.t._id) : linkOf(base, 'vue=stock'), data: { ids: off.map(y => y.x.t._id) }, dedupe: `incoherent:${off.map(y => y.x.t._id).join(',').slice(0, 120)}`, cd: 24 * 7 });
+    }
+    // 6) Système : données de marché
+    if (on('donnees_marche') && o.ctx && o.ctx.market && o.ctx.market.updated) {
+      const age = todayN - dnum(o.ctx.market.updated);
+      if (age >= 2) add({ type: 'donnees_marche', title: 'Prix Cardmarket pas à jour', body: `Dernière mise à jour le ${o.ctx.market.updated} (il y a ${age} jours). La tâche GitHub « Prix Cardmarket » a peut-être échoué.`,
+        link: 'https://github.com/philoudng/mon-stock/actions', data: { updated: o.ctx.market.updated }, dedupe: `marche-data:${o.ctx.market.updated}` });
+    }
+    return out;
+  }
+
+  return { CATS, TYPES, CHANNELS, defaults, prefsOf, calc, evaluate, seriesOf, variation, refOf, imgOf, eur, pctTxt, dnum, dstr, cents, qteOf, puOf, gameName };
+})();
+
+  // ======== v78 · Centre de notifications (cloche), push, liens directs
+  const NX = { site: typeof sbApi === 'function', list: [], arch: [], view: 'list', filt: { cat: '', unread: false, imp: false, when: '' }, prefs: null, status: null, devices: null, loaded: 0, loading: null, open: false, more: null, deep: null, saveT: 0 };
+  const svgI = (d, w) => `<svg viewBox="0 0 24 24" width="${w || 16}" height="${w || 16}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const N_ICON = {
+    marche: '<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+    ventes: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    stock: '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
+    finances: '<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>',
+    systeme: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  };
+  const nEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const NSITE = 'https://stock.philoudng.fr/';
+
+  // ---- Accès aux données : en ligne (Supabase) sur le site, dans ton espace de données dans la version Claude
+  const NB = NX.site ? {
+    ready: () => isIn(),
+    list: arch => sbApi(`/rest/v1/notifications?select=id,created_at,cat,type,prio,title,body,link,image,data,read_at,archived_at&archived_at=${arch ? 'not.is.null' : 'is.null'}&order=created_at.desc&limit=${arch ? 100 : 200}`),
+    patch: (ids, body) => sbApi(`/rest/v1/notifications?id=in.(${ids.join(',')})`, { method: 'PATCH', body, prefer: 'return=minimal' }),
+    del: ids => sbApi(`/rest/v1/notifications?id=in.(${ids.join(',')})`, { method: 'DELETE', prefer: 'return=minimal' }),
+    prefsLoad: async () => { const r = await sbApi('/rest/v1/notif_settings?select=prefs'); return r && r[0] ? r[0].prefs : null; },
+    prefsSave: p => sbApi('/rest/v1/notif_settings?on_conflict=user_id', { method: 'POST', body: [{ prefs: p, updated_at: new Date().toISOString() }], prefer: 'resolution=merge-duplicates,return=minimal' }),
+    fn: async (task, body) => sbFetch('/functions/v1/notif?task=' + task, { method: 'POST', body: body || {}, token: await sbToken(), timeout: 30000 }),
+    devices: () => sbApi('/rest/v1/push_subscriptions?select=id,label,ua,cats,enabled,created_at,last_ok,last_err,fails,endpoint&order=created_at.asc'),
+    devAdd: d => sbApi('/rest/v1/push_subscriptions?on_conflict=user_id,endpoint', { method: 'POST', body: [d], prefer: 'resolution=merge-duplicates,return=minimal' }),
+    devPatch: (id, b) => sbApi(`/rest/v1/push_subscriptions?id=eq.${id}`, { method: 'PATCH', body: b, prefer: 'return=minimal' }),
+    devDel: q => sbApi(`/rest/v1/push_subscriptions?${q}`, { method: 'DELETE', prefer: 'return=minimal' }),
+    history: (refs, since) => refs.length ? sbApi(`/rest/v1/price_points?select=ref,day,v&ref=in.(${refs.map(r => `"${r}"`).join(',')})&day=gte.${since}&order=day.asc&limit=3000`) : Promise.resolve([]),
+    alertsFor: id => sbApi(`/rest/v1/notifications?select=id,created_at,title,body,type,data&data->>e=eq.${encodeURIComponent(id)}&order=created_at.desc&limit=30`),
+    addSys: n => sbApi('/rest/v1/notifications', { method: 'POST', body: [n], prefer: 'return=minimal' }),
+  } : {
+    ready: () => !!S.col,
+    list: async arch => (S.nloc ? S.nloc.list : []).filter(n => !!n.archived_at === !!arch).sort((a, b) => a.created_at < b.created_at ? 1 : -1),
+    patch: async (ids, body) => { for (const id of ids) { const n = (S.nloc.list || []).find(x => x.id === id); if (n) await S.col.doc('_n-' + id).set({ kind: 'notif', ...n, ...body }); } },
+    del: async ids => { for (const id of ids) await S.col.doc('_n-' + id).delete(); },
+    prefsLoad: async () => (S.nloc && S.nloc.prefs) || null,
+    prefsSave: p => S.col.doc('_nset').set({ kind: 'nset', prefs: p }),
+    fn: async () => ({ ok: false, msg: 'Disponible sur stock.philoudng.fr' }),
+    devices: async () => [], devAdd: async () => {}, devPatch: async () => {}, devDel: async () => {},
+    history: async () => [],
+    alertsFor: async id => (S.nloc ? S.nloc.list : []).filter(n => n.data && n.data.e === id).sort((a, b) => a.created_at < b.created_at ? 1 : -1),
+    addSys: async () => {},
+  };
+
+  // ---- Chargement, compteur, badge de l'icône
+  async function ncLoad(force) {
+    if (!NB.ready()) { NX.list = []; ncBell(); return; }
+    if (!force && Date.now() - NX.loaded < 15000) return;
+    if (NX.loading) return NX.loading;
+    NX.loading = (async () => {
+      try {
+        const [l, p] = await Promise.all([NB.list(false), NX.prefs ? null : NB.prefsLoad()]);
+        NX.list = Array.isArray(l) ? l : []; NX.loaded = Date.now();
+        if (p !== null || !NX.prefs) NX.prefs = NotifEngine.prefsOf(p || NX.prefs);
+        try { localStorage.setItem('monstock-notifs', JSON.stringify(NX.list.slice(0, 60))); } catch (e) { }
+      } catch (e) { if (!NX.list.length) { try { NX.list = JSON.parse(localStorage.getItem('monstock-notifs') || '[]') || []; } catch (_) { } } }
+      finally { NX.loading = null; ncBell(); if (NX.open) ncRender(); }
+    })();
+    return NX.loading;
+  }
+  function ncUnread() { return NX.list.filter(n => !n.read_at); }
+  function ncBell() {
+    const b = $('bell-btn'), c = $('bell-n'); if (!b) return;
+    const u = ncUnread(), n = u.length, imp = u.some(x => x.prio >= 3);
+    c.hidden = !n; c.textContent = n > 99 ? '99+' : String(n); c.classList.toggle('imp', imp);
+    b.setAttribute('aria-label', n ? `Notifications, ${n} non lue${n > 1 ? 's' : ''}` : 'Notifications');
+    try { if (navigator.setAppBadge) { n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } } catch (e) { }
+  }
+
+  // ---- Panneau
+  function ncOpen(on) {
+    NX.open = on !== undefined ? !!on : !NX.open;
+    $('np').hidden = !NX.open; $('bell-btn').setAttribute('aria-expanded', String(NX.open));
+    document.body.classList.toggle('np-open', NX.open);
+    if (NX.open) { NX.view = 'list'; NX.more = null; ncRender(); ncLoad(true); setTimeout(() => { try { $('np-x').focus({ preventScroll: true }); } catch (e) { } }, 30); }
+    else { try { $('bell-btn').focus({ preventScroll: true }); } catch (e) { } }
+  }
+  const ncAgo = iso => {
+    const t = Date.parse(iso), s = Math.max(0, (Date.now() - t) / 1000);
+    if (s < 60) return 'à l’instant'; if (s < 3600) return `${Math.floor(s / 60)} min`; if (s < 86400) return `${Math.floor(s / 3600)} h`;
+    const d = new Date(t); return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  };
+  const ncDay = iso => { const d = new Date(iso), n = new Date(); const y = new Date(n); y.setDate(n.getDate() - 1);
+    if (d.toDateString() === n.toDateString()) return 'Aujourd’hui'; if (d.toDateString() === y.toDateString()) return 'Hier';
+    return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(/^./, c => c.toUpperCase()); };
+  function ncRender() {
+    const f = NX.filt, arch = NX.view === 'arch';
+    $('np-t').textContent = arch ? 'Archives' : 'Notifications';
+    $('np-arch').textContent = arch ? '← Notifications' : 'Archives';
+    // catégories
+    const src = arch ? NX.arch : NX.list;
+    const cnt = c => src.filter(n => n.cat === c && (!f.unread || !n.read_at)).length;
+    $('np-f').innerHTML = [['', 'Toutes']].concat(NotifEngine.CATS.map(c => [c.id, c.label])).map(([id, l]) => {
+      const n = id ? cnt(id) : 0;
+      return `<button type="button" class="fchip" data-ncat="${id}" aria-pressed="${f.cat === id}">${nEsc(l)}${id && n ? ` <span class="n">${n}</span>` : ''}</button>`; }).join('');
+    $('np-unread').checked = f.unread; $('np-imp').checked = f.imp; $('np-when').value = f.when;
+    const now = Date.now();
+    const rows = src.filter(n => (!f.cat || n.cat === f.cat) && (!f.unread || !n.read_at) && (!f.imp || n.prio >= 3) && (!f.when || now - Date.parse(n.created_at) <= (+f.when) * 864e5));
+    const L = $('np-l');
+    if (!NB.ready()) { L.innerHTML = `<div class="np-e"><b>Pas encore connecté</b>${NX.site ? 'Connecte-toi à ton compte en ligne (bas de page) pour recevoir tes notifications ici et sur ton téléphone.' : 'Tes notifications apparaîtront ici.'}</div>`; return; }
+    if (!rows.length) { L.innerHTML = `<div class="np-e"><b>${arch ? 'Aucune archive' : f.cat || f.unread || f.imp || f.when ? 'Rien avec ces filtres' : 'Tout est calme'}</b>${arch ? 'Les notifications archivées sont rangées ici.' : 'Les hausses de prix, commandes, rappels et objectifs apparaîtront ici.'}</div>`; return; }
+    let h = '', day = '';
+    for (const n of rows) {
+      const dd = ncDay(n.created_at); if (dd !== day) { day = dd; h += `<div class="np-day">${nEsc(dd)}</div>`; }
+      const open = NX.more === n.id, imp = n.prio >= 3;
+      const acts = open ? `<div class="ni-a">${((n.data && n.data.actions) || []).slice(0, 3).map(a => `<button type="button" data-nlink="${nEsc(a.u)}">${nEsc(a.l)}</button>`).join('')}
+        <button type="button" data-nact="${n.read_at ? 'unread' : 'read'}">${n.read_at ? 'Marquer non lue' : 'Marquer lue'}</button>
+        <button type="button" data-nact="${arch ? 'unarch' : 'arch'}">${arch ? 'Désarchiver' : 'Archiver'}</button>
+        <button type="button" class="danger" data-nact="del">Supprimer</button></div>` : '';
+      const ic = /^https:\/\//.test(n.image || '') ? `<img src="${nEsc(String(n.image).replace('/high.webp', '/low.webp'))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : svgI(N_ICON[n.cat] || N_ICON.systeme, 15);
+      h += `<div class="ni${n.read_at ? '' : ' unread'}${imp ? ' imp' : ''}${open ? ' open' : ''}" role="button" tabindex="0" data-nid="${n.id}" aria-label="${nEsc(n.title)}${n.read_at ? '' : ', non lue'}">
+        <span class="ni-ic">${ic}</span><span class="ni-t">${nEsc(n.title)}</span><time class="ni-w" datetime="${nEsc(n.created_at)}">${ncAgo(n.created_at)}</time>
+        ${n.body ? `<span class="ni-b">${nEsc(n.body)}</span>` : ''}${acts}
+        <button type="button" class="ni-more" data-nmore aria-label="Actions" aria-expanded="${open}">${svgI('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>', 16)}</button></div>`;
+    }
+    L.innerHTML = h;
+    L.querySelectorAll('.ni-ic img').forEach(im => im.addEventListener('error', () => { const n = src.find(x => x.id === im.closest('.ni').dataset.nid); im.parentElement.innerHTML = svgI(N_ICON[(n && n.cat) || 'systeme'], 15); }, { once: true }));
+  }
+  async function ncAct(id, act) {
+    const now = new Date().toISOString(), src = NX.view === 'arch' ? NX.arch : NX.list;
+    const n = src.find(x => x.id === id); if (!n) return;
+    try {
+      if (act === 'read' || act === 'unread') { n.read_at = act === 'read' ? now : null; ncBell(); ncRender(); await NB.patch([id], { read_at: n.read_at }); }
+      else if (act === 'arch' || act === 'unarch') {
+        n.archived_at = act === 'arch' ? now : null; if (act === 'arch' && !n.read_at) n.read_at = now;
+        if (act === 'arch') { NX.list = NX.list.filter(x => x.id !== id); NX.arch.unshift(n); } else { NX.arch = NX.arch.filter(x => x.id !== id); NX.list.unshift(n); }
+        NX.more = null; ncBell(); ncRender(); await NB.patch([id], { archived_at: n.archived_at, read_at: n.read_at }); toast(act === 'arch' ? 'Notification archivée' : 'Notification remise dans la liste');
+      }
+      else if (act === 'del') { NX.list = NX.list.filter(x => x.id !== id); NX.arch = NX.arch.filter(x => x.id !== id); NX.more = null; ncBell(); ncRender(); await NB.del([id]); toast('Notification supprimée'); }
+    } catch (e) { toast('Action impossible pour l’instant (connexion ?)', true); ncLoad(true); }
+  }
+  async function ncReadAll() {
+    const ids = ncUnread().map(n => n.id); if (!ids.length) return;
+    const now = new Date().toISOString(); NX.list.forEach(n => { if (!n.read_at) n.read_at = now; }); ncBell(); ncRender();
+    try { for (let i = 0; i < ids.length; i += 80) await NB.patch(ids.slice(i, i + 80), { read_at: now }); toast(`${ids.length} notification${ids.length > 1 ? 's' : ''} marquée${ids.length > 1 ? 's' : ''} comme lue${ids.length > 1 ? 's' : ''}`); }
+    catch (e) { toast('Impossible de tout marquer comme lu (connexion ?)', true); }
+  }
+  async function ncShowArch(on) {
+    NX.view = on ? 'arch' : 'list'; NX.more = null; ncRender();
+    if (on) { try { NX.arch = (await NB.list(true)) || []; } catch (e) { NX.arch = []; } ncRender(); }
+  }
+  // Ouvre une notification : lue + va à la page concernée
+  function ncOpenItem(id) {
+    const n = (NX.view === 'arch' ? NX.arch : NX.list).find(x => x.id === id); if (!n) return;
+    if (!n.read_at) ncAct(id, 'read');
+    ncGo(n.link || '');
+  }
+  // Liens : ?vue=stock&e=<article> (fiche), &panel=notifs|notif-reglages, &commande=<id>, sinon lien externe
+  function ncGo(link) {
+    if (!link) return;
+    let u; try { u = new URL(link, NSITE); } catch (e) { return; }
+    const own = u.origin === location.origin || u.href.startsWith(NSITE);
+    if (!own) { window.open(u.href, '_blank', 'noopener'); return; }
+    ncDeep(u.searchParams, true);
+  }
+  function ncDeep(p, fromPanel) {
+    const vue = p.get('vue'), e = p.get('e'), panel = p.get('panel'), cmd = p.get('commande');
+    if (vue && typeof setView === 'function' && S.view !== vue) setView(vue);
+    if (e) { if (fromPanel) ncOpen(false); openFiche(e); }
+    else if (panel === 'notifs') { if (!NX.open) ncOpen(true); }
+    else if (panel === 'notif-reglages') { if (NX.open) ncOpen(false); openNset(); }
+    else if (cmd && typeof openCommande === 'function') { if (fromPanel) ncOpen(false); openCommande(cmd); }
+    else if (fromPanel) ncOpen(false);
+  }
+
+  // ---- Événements du panneau
+  $('bell-btn').addEventListener('click', () => ncOpen());
+  $('np-x').addEventListener('click', () => ncOpen(false));
+  $('np-all').addEventListener('click', ncReadAll);
+  $('np-set').addEventListener('click', () => { ncOpen(false); openNset(); });
+  $('np-set2').addEventListener('click', () => { ncOpen(false); openNset(); });
+  $('np-arch').addEventListener('click', () => ncShowArch(NX.view !== 'arch'));
+  $('np-f').addEventListener('click', e => { const b = e.target.closest('[data-ncat]'); if (!b) return; NX.filt.cat = b.dataset.ncat; ncRender(); });
+  $('np-unread').addEventListener('change', e => { NX.filt.unread = e.target.checked; ncRender(); });
+  $('np-imp').addEventListener('change', e => { NX.filt.imp = e.target.checked; ncRender(); });
+  $('np-when').addEventListener('change', e => { NX.filt.when = e.target.value; ncRender(); });
+  $('np-l').addEventListener('click', e => {
+    const it = e.target.closest('.ni'); if (!it) return;
+    const id = it.dataset.nid;
+    if (e.target.closest('[data-nmore]')) { e.stopPropagation(); NX.more = NX.more === id ? null : id; ncRender(); return; }
+    const a = e.target.closest('[data-nact]'); if (a) { ncAct(id, a.dataset.nact); return; }
+    const l = e.target.closest('[data-nlink]'); if (l) { const n = NX.list.find(x => x.id === id); if (n && !n.read_at) ncAct(id, 'read'); ncGo(l.dataset.nlink); return; }
+    ncOpenItem(id);
+  });
+  $('np-l').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('ni')) { e.preventDefault(); ncOpenItem(e.target.dataset.nid); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && NX.open && $('nset').hidden && $('fiche').hidden) ncOpen(false); });
+  document.addEventListener('pointerdown', e => { if (!NX.open || window.innerWidth <= 640) return; if (e.target.closest('#np') || e.target.closest('#bell-btn')) return; ncOpen(false); });
+
+  // ---- Push : abonnement de cet appareil
+  const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  function devLabel() {
+    const ua = navigator.userAgent;
+    const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'PC Windows' : /Linux/.test(ua) ? 'Linux' : 'Appareil';
+    const br = /EdgA?\//.test(ua) ? 'Edge' : /Firefox\//.test(ua) ? 'Firefox' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Chrome\//.test(ua) && !/Edg/.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : '';
+    return `${os}${isStandalone() ? ' · appli' : br ? ' · ' + br : ''}`;
+  }
+  const b64ToU8 = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  // Service worker de l'appli (jamais d'attente infinie : sans lui, pas de push)
+  async function swReg() {
+    let reg = await navigator.serviceWorker.getRegistration().catch(() => null);
+    if (!reg && location.protocol === 'https:') reg = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 4000))]);
+    return reg || null;
+  }
+  async function pushState() {
+    if (!NX.site || !pushSupported()) return { can: false };
+    if (isIOS() && !isStandalone()) return { can: false, ios: true };
+    try { const reg = await swReg(); if (!reg) return { can: false }; const sub = await reg.pushManager.getSubscription(); return { can: true, perm: Notification.permission, sub }; }
+    catch (e) { return { can: false }; }
+  }
+  async function pushEnable() {
+    if (!NB.ready()) { toast('Connecte-toi d’abord à ton compte en ligne (bas de page).', true); return false; }
+    const st = await pushState();
+    if (!st.can) { toast(st.ios ? 'Sur iPhone, installe d’abord l’appli sur l’écran d’accueil (voir le guide).' : 'Ce navigateur ne gère pas les notifications push.', true); return false; }
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { toast(perm === 'denied' ? 'Notifications bloquées : autorise-les dans les réglages du navigateur ou du téléphone.' : 'Autorisation non donnée.', true); return false; }
+    try {
+      const reg = await swReg(); if (!reg) throw new Error('appli pas encore prête, recharge la page');
+      const r = await fetch(SUPA_CFG.url + '/functions/v1/notif?task=vapid', { cache: 'no-store' }); const { key } = await r.json();
+      let sub = await reg.pushManager.getSubscription();
+      if (sub) { const cur = sub.options && sub.options.applicationServerKey ? new Uint8Array(sub.options.applicationServerKey) : null; const want = b64ToU8(key);
+        if (cur && (cur.length !== want.length || cur.some((v, i) => v !== want[i]))) { await sub.unsubscribe(); sub = null; } }
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToU8(key) });
+      const j = sub.toJSON();
+      await NB.devAdd({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, label: devLabel(), ua: navigator.userAgent.slice(0, 200), enabled: true });
+      NX.devices = null; toast('Notifications activées sur cet appareil ✓');
+      return true;
+    } catch (e) { toast('Activation impossible : ' + (e && (e.msg || e.message) || 'erreur'), true); return false; }
+  }
+  async function pushDisable() {
+    try { const reg = await swReg(); const sub = reg && await reg.pushManager.getSubscription();
+      if (sub) { await NB.devDel('endpoint=eq.' + encodeURIComponent(sub.endpoint)).catch(() => {}); await sub.unsubscribe(); }
+      NX.devices = null; toast('Notifications désactivées sur cet appareil'); } catch (e) { toast('Désactivation impossible', true); }
+  }
+  // Au démarrage : si l'appareil est abonné mais inconnu du serveur (nouveau compte, ménage…), on le réinscrit
+  async function pushResync() {
+    if (!NX.site || !NB.ready() || !pushSupported() || Notification.permission !== 'granted') return;
+    try { const reg = await swReg(); const sub = reg && await reg.pushManager.getSubscription(); if (!sub) return;
+      const j = sub.toJSON(); await NB.devAdd({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, ua: navigator.userAgent.slice(0, 200) }); } catch (e) { }
+  }
+  if (NX.site && 'serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => {
+    const d = ev.data || {};
+    if (d.type === 'notif') ncLoad(true);
+    if (d.type === 'open' && d.url) { ncLoad(true); ncGo(d.url); }
+  });
+
+  // ---- Erreur de synchronisation qui dure : notification (une par jour au plus)
+  let ncSyncErrSince = 0;
+  function ncSyncWatch() {
+    if (!NX.site) return;
+    if (SY.state === 'err' && navigator.onLine !== false) {
+      if (!ncSyncErrSince) ncSyncErrSince = Date.now();
+      else if (Date.now() - ncSyncErrSince > 30 * 60000) {
+        const day = todayISO(), k = 'monstock-syncerr';
+        if (lsGet(k) !== day) { lsSet(k, day);
+          NB.addSys({ cat: 'systeme', type: 'sync_erreur', prio: 2, title: 'Synchronisation en échec', body: SY.err || 'Tes derniers changements ne sont pas arrivés au serveur.', link: NSITE + '?vue=stock', dedupe: 'sync:' + day, data: {} }).catch(() => {}); }
+      }
+    } else if (SY.state === 'ok') ncSyncErrSince = 0;
+  }
+
+  // ---- Liens directs au démarrage (depuis une notification push, un e-mail ou Discord)
+  {
+    let p = null; try { p = new URLSearchParams(location.search); } catch (e) { }
+    if (p && (p.get('e') || p.get('panel') || p.get('commande'))) {
+      NX.deep = p;
+      try { const keep = new URLSearchParams(); if (p.get('vue')) keep.set('vue', p.get('vue')); history.replaceState(null, '', location.pathname + (keep.toString() ? '?' + keep : '')); } catch (e) { }
+    }
+  }
+  function ncAfterData() {
+    if (NX.deep && (S.raw.length || Date.now() - (NX.deepAt || (NX.deepAt = Date.now())) > 4000)) { const p = NX.deep; NX.deep = null; ncDeep(p, false); }
+  }
+  (S.onData = S.onData || []).push(ncAfterData);
+  setTimeout(() => { if (NX.deep) ncAfterData(); }, 4500);
+  if (NX.site) {
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ncLoad(); });
+    setInterval(() => { if (document.visibilityState === 'visible') { ncLoad(); ncSyncWatch(); } }, 60000);
+    window.addEventListener('storage', e => { if (e.key === SES_KEY) { NX.list = []; NX.prefs = null; NX.loaded = 0; ncLoad(true); } });
+    setTimeout(() => { ncLoad(true); pushResync(); }, 1200);
+  }
+
+  // ======== v78 · Réglages des notifications
+  const NCH = NotifEngine.CHANNELS;
+  const MODES = [['instant', 'Tout de suite'], ['jour', 'Récap du jour'], ['semaine', 'Récap de la semaine']];
+  const PRIOS = [[1, 'Info'], [2, 'Normale'], [3, 'Importante']];
+  const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const sw = (id, on, t, d, attrs) => `<label class="vt-sw"><input type="checkbox" ${id ? `id="${id}"` : ''} ${attrs || ''} ${on ? 'checked' : ''}><span class="vt-sw-k" aria-hidden="true"></span><span class="vt-sw-t"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span></label>`;
+  async function openNset() {
+    $('nset').hidden = false; document.body.classList.add('ov-open');
+    if (!NX.prefs) { try { NX.prefs = NotifEngine.prefsOf(await NB.prefsLoad()); } catch (e) { NX.prefs = NotifEngine.prefsOf(null); } }
+    renderNset();
+    if (NX.site && NB.ready()) {
+      NB.fn('status').then(s => { NX.status = s; renderNset(true); }).catch(() => { NX.status = { ok: false }; renderNset(true); });
+      NB.devices().then(d => { NX.devices = d || []; renderNset(true); }).catch(() => { NX.devices = []; });
+    }
+    setTimeout(() => { try { $('nset-x').focus({ preventScroll: true }); } catch (e) { } }, 30);
+  }
+  function closeNset() { $('nset').hidden = true; if ($('fiche').hidden) document.body.classList.remove('ov-open'); }
+  function nsSay(t) { const s = $('nset-say'); if (s) s.textContent = t || ''; }
+  function nsSave() {
+    clearTimeout(NX.saveT); nsSay('Enregistrement…');
+    NX.saveT = setTimeout(async () => { try { await NB.prefsSave(NX.prefs); nsSay('Enregistré ✓'); setTimeout(() => nsSay(''), 2500); } catch (e) { nsSay('Pas enregistré (connexion ?)'); } }, 500);
+  }
+  async function renderNset(soft) {
+    const P = NX.prefs, st = NX.status || {}, el = $('nset-in');
+    const keepOpen = [...el.querySelectorAll('details[open]')].map(d => d.dataset.k), keepTy = [...el.querySelectorAll('.ns-ty-d:not([hidden])')].map(d => d.dataset.ty);
+    const ps = await pushState();
+    let h = `<div class="ov-bar"><button type="button" class="btn ov-back" id="nset-x">${svgI('<path d="M15 18l-6-6 6-6"/>')}Retour</button><h2 id="nset-t">Notifications</h2><span class="say" id="nset-say" aria-live="polite"></span></div>`;
+    // 1) Cet appareil
+    if (NX.site) {
+      const on = ps.can && ps.perm === 'granted' && ps.sub;
+      h += `<section class="ns-sec"><h3>Sur cet appareil</h3>
+        <p class="hint">${!NB.ready() ? 'Connecte-toi à ton compte en ligne (en bas de la page Stock) pour activer les notifications.' : ps.ios ? 'Sur iPhone et iPad, les notifications marchent seulement depuis l’appli installée sur l’écran d’accueil (iOS 16.4 ou plus). Suis le guide plus bas, puis reviens ici depuis l’icône.' : !ps.can ? 'Ce navigateur ne gère pas les notifications push. Essaie Chrome, Edge, Firefox ou Safari récent.' : on ? `Les notifications arrivent sur cet appareil (${nEsc(devLabel())}), même appli fermée.` : ps.perm === 'denied' ? 'Les notifications sont bloquées pour ce site : autorise-les dans les réglages du navigateur ou du téléphone, puis réessaie.' : 'Reçois les alertes sur cet appareil, même quand l’appli est fermée : écran verrouillé, centre de notifications et pastille sur l’icône.'}</p>
+        <div class="ns-row">${ps.can && NB.ready() ? (on ? `<button type="button" class="btn" data-ns="push-test">Envoyer une notification de test</button><button type="button" class="btn" data-ns="push-off">Désactiver ici</button>` : `<button type="button" class="btn primary" data-ns="push-on">Activer les notifications ici</button>`) : ''}</div></section>`;
+    }
+    // 2) Canaux
+    const chSt = id => !NX.site ? (id === 'app' ? '' : '<span class="ns-st">sur le site seulement</span>') : id === 'discord' ? (st.discord ? '<span class="ns-st ok">salon réglé</span>' : st.ok === undefined ? '' : '<span class="ns-st ko">fais /reglage avec un salon</span>')
+      : id === 'email' ? (st.email ? '<span class="ns-st ok">prêt</span>' : st.ok === undefined ? '' : '<span class="ns-st ko">clé à ajouter (voir plus bas)</span>') : id === 'push' ? `<span class="ns-st">${NX.devices ? NX.devices.length + ' appareil' + (NX.devices.length > 1 ? 's' : '') : ''}</span>` : '';
+    const chD = { app: 'La cloche en haut à droite', push: 'Téléphone et ordinateur, même appli fermée', discord: 'Dans le salon du bot Stock Philou', email: 'Pour les événements importants' };
+    h += `<section class="ns-sec"><h3>Canaux</h3><p class="hint">Coupe un canal ici pour tout ce qui passe par lui ; le détail se règle type par type plus bas.</p><div class="ns-ch">`
+      + NCH.map(c => `<div>${sw('', P.channels[c.id], c.l, chD[c.id], `data-nch="${c.id}" ${!NX.site && c.id !== 'app' ? 'disabled' : ''}`)}${chSt(c.id)}${NX.site && (c.id === 'discord' || c.id === 'email') && NB.ready() ? `<button type="button" class="btn" data-ns="test-${c.id}">Tester</button>` : ''}</div>`).join('')
+      + `</div>${NX.site ? `<div class="ns-row"><label>Adresse e-mail <input type="email" id="ns-email" placeholder="${nEsc(st.account || 'ton e-mail')}" value="${nEsc(P.email || '')}" autocomplete="email"></label></div>
+      ${st.ok !== undefined && !st.email ? `<p class="hint">Pour l’e-mail, il faut une clé Resend (gratuit, 3 000 e-mails par mois) : crée un compte sur resend.com avec ton adresse, copie une clé API, puis colle-la toi-même dans Supabase → Edge Functions → Secrets sous le nom <b>RESEND_API_KEY</b>. Ne la colle jamais dans une discussion.</p>` : ''}` : ''}</section>`;
+    // 3) Appareils
+    if (NX.site && NX.devices && NX.devices.length) {
+      const mine = ps.sub && ps.sub.endpoint;
+      h += `<section class="ns-sec"><h3>Appareils connectés</h3><div>` + NX.devices.map(d => `<div class="ns-dev" data-dev="${d.id}">
+        <div class="ns-dev-h"><input value="${nEsc(d.label || 'Appareil')}" aria-label="Nom de l’appareil" data-dev-name maxlength="40">${d.endpoint === mine ? '<span class="pill">cet appareil</span>' : ''}
+          <label class="vt-sw" style="flex:none"><input type="checkbox" data-dev-on ${d.enabled ? 'checked' : ''}><span class="vt-sw-k" aria-hidden="true"></span><span class="vt-sw-t"><b style="font-size:.8rem">Actif</b></span></label></div>
+        <span class="hint">${d.last_ok ? 'Dernière notification reçue ' + nEsc(fmtWhen(d.last_ok)) : 'Pas encore de notification reçue'}${d.fails ? ` · ${d.fails} échec${d.fails > 1 ? 's' : ''}${d.last_err ? ' (' + nEsc(String(d.last_err).slice(0, 60)) + ')' : ''}` : ''}</span>
+        <div class="chips" role="group" aria-label="Catégories reçues sur cet appareil">${NotifEngine.CATS.map(c => `<button type="button" class="fchip" data-dev-cat="${c.id}" aria-pressed="${!(d.cats && d.cats.length) || d.cats.includes(c.id)}">${c.label}</button>`).join('')}</div>
+        <div class="ns-row"><button type="button" class="btn" data-dev-test>Tester</button><button type="button" class="linkbtn" data-dev-del style="color:var(--bad)">Retirer</button></div></div>`).join('') + `</div></section>`;
+    }
+    // 4) Pause, heures calmes, récaps
+    const dndOn = P.dnd.until && (P.dnd.until === 'always' || Date.parse(P.dnd.until) > Date.now());
+    h += `<section class="ns-sec"><h3>Pause et heures calmes</h3>
+      <div class="ns-row"><label>Ne pas déranger <select id="ns-dnd"><option value="">Désactivé</option><option value="1h">1 heure</option><option value="8h">8 heures</option><option value="demain">Jusqu’à demain 8 h</option><option value="always">Jusqu’à ce que je la retire</option>${dndOn ? '<option value="keep" selected>' + (P.dnd.until === 'always' ? 'Activé' : 'Jusqu’à ' + nEsc(new Date(P.dnd.until).toLocaleString('fr-FR', { weekday: 'short', hour: '2-digit', minute: '2-digit' }))) + '</option>' : ''}</select></label></div>
+      <p class="hint">Pendant la pause, rien ne part sur le téléphone, Discord ou par e-mail : tout reste dans la cloche et part groupé à la fin.</p>
+      ${sw('ns-q', P.quiet.on, 'Heures calmes', 'Rien ne sonne la nuit ; les notifications attendent le matin')}
+      <div class="ns-row"><label>De <input type="time" id="ns-qf" value="${nEsc(P.quiet.from)}"></label><label>à <input type="time" id="ns-qt" value="${nEsc(P.quiet.to)}"></label></div>
+      ${sw('ns-qu', P.quiet.urgent, 'Laisser passer les importantes', 'Commandes et alertes marquées « Importante »')}
+      <div class="ns-row"><label>Récaps groupés à <input type="time" id="ns-da" value="${nEsc(P.digest.at)}"></label><label>Récap de la semaine le <select id="ns-dd">${JOURS.map((j, i) => `<option value="${i}" ${+P.digest.day === i ? 'selected' : ''}>${j}</option>`).join('')}</select></label></div>
+      <div class="ns-row"><label>Délai minimal entre deux alertes identiques <select id="ns-cd">${[[6, '6 h'], [12, '12 h'], [24, '24 h'], [48, '2 jours'], [168, '7 jours']].map(([v, l]) => `<option value="${v}" ${+P.cooldown === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div></section>`;
+    // 5) Types
+    h += `<section class="ns-sec"><h3>Ce que tu reçois</h3><p class="hint">Active ou coupe chaque type, puis « Régler » pour choisir les canaux, le rythme, l’importance et les seuils.</p>`;
+    for (const c of NotifEngine.CATS) {
+      const types = Object.entries(NotifEngine.TYPES).filter(([, t]) => t.cat === c.id);
+      const nOn = types.filter(([id]) => P.types[id].on).length;
+      h += `<details class="ns-cat" data-k="${c.id}" ${keepOpen.includes(c.id) ? 'open' : ''}><summary>${svgI(N_ICON[c.id], 16)}${c.label}<span class="hint">${nOn}/${types.length} actifs</span></summary>`;
+      for (const [id, t] of types) {
+        const x = P.types[id], open = keepTy.includes(id);
+        h += `<div class="ns-ty" data-ty="${id}"><div class="ns-ty-h">${sw('', x.on, nEsc(t.l), nEsc(t.d), 'data-ty-on')}<button type="button" class="linkbtn" data-ty-open aria-expanded="${open}">Régler</button></div>
+          <div class="ns-ty-d" data-ty="${id}" ${open ? '' : 'hidden'}>
+          <p class="lbl">Canaux</p><div class="chips">${NCH.map(ch => `<button type="button" class="fchip" data-ty-ch="${ch.id}" aria-pressed="${x.ch.includes(ch.id)}" ${!NX.site && ch.id !== 'app' ? 'disabled' : ''}>${ch.l}</button>`).join('')}</div>
+          <p class="lbl">Rythme</p><div class="chips">${MODES.map(([m, l]) => `<button type="button" class="fchip" data-ty-mode="${m}" aria-pressed="${x.mode === m}">${l}</button>`).join('')}</div>
+          <div class="ns-row"><label>Importance <select data-ty-prio>${PRIOS.map(([v, l]) => `<option value="${v}" ${+x.prio === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+          ${(t.f || []).map(f => f.opts ? `<label>${f.l} <select data-ty-th="${f.k}">${f.opts.map(([v, l]) => `<option value="${v}" ${x.th[f.k] === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`
+            : `<label>${f.l} <input type="number" inputmode="decimal" data-ty-th="${f.k}" min="${f.min}" max="${f.max}" step="${f.step}" value="${x.th[f.k] ?? ''}"> ${f.u}</label>`).join('')}</div></div></div>`;
+      }
+      h += `</details>`;
+    }
+    h += `</section>`;
+    // 6) Guide d'installation
+    h += `<section class="ns-sec" id="ns-guide-sec"><h3>Installer l’appli sur ton téléphone</h3><p class="hint">Stock Philou s’installe comme une vraie appli, sans passer par l’App Store ni le Play Store : icône sur l’écran d’accueil, plein écran, notifications.</p>
+      <div class="ns-guide">
+        <div><h4>iPhone et iPad (iOS 16.4 ou plus)</h4><ol><li>Ouvre stock.philoudng.fr dans <b>Safari</b>.</li><li>Touche <b>Partager</b> (carré avec une flèche), puis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</li><li>Ouvre Stock Philou <b>depuis l’icône</b> et connecte-toi.</li><li>Cloche → Réglages → <b>Activer les notifications ici</b>, puis <b>Autoriser</b>.</li></ol></div>
+        <div><h4>Android</h4><ol><li>Ouvre stock.philoudng.fr dans <b>Chrome</b>.</li><li>Menu <b>⋮</b> → <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>).</li><li>Ouvre l’appli, connecte-toi, puis Cloche → Réglages → <b>Activer les notifications ici</b> → <b>Autoriser</b>.</li></ol></div>
+        <div><h4>Les autorisations</h4><ol><li>Le téléphone demande une seule fois si Stock Philou peut envoyer des notifications : réponds <b>Autoriser</b>.</li><li>Tu peux tout couper ensuite dans Réglages du téléphone → Notifications → Stock Philou, ou ici avec « Désactiver ici ».</li><li>Les heures calmes et la pause d’ici s’ajoutent aux réglages du téléphone (mode Concentration, Ne pas déranger).</li></ol></div>
+      </div>${NX.installEvt ? '<div class="ns-row"><button type="button" class="btn primary" data-ns="install">Installer l’appli</button></div>' : ''}</section>`;
+    el.innerHTML = h;
+    if (!soft) el.parentElement.scrollTop = 0;
+  }
+  function nsType(el) { const t = el.closest('[data-ty]'); return t ? t.dataset.ty : null; }
+  $('nset').addEventListener('click', async e => {
+    const P = NX.prefs; if (!P) return;
+    if (e.target.closest('#nset-x')) { closeNset(); return; }
+    const ns = e.target.closest('[data-ns]');
+    if (ns) {
+      const k = ns.dataset.ns; ns.disabled = true;
+      try {
+        if (k === 'push-on') { if (await pushEnable()) renderNset(true); NB.devices().then(d => { NX.devices = d || []; renderNset(true); }).catch(() => {}); }
+        else if (k === 'push-off') { await pushDisable(); renderNset(true); NB.devices().then(d => { NX.devices = d || []; renderNset(true); }).catch(() => {}); }
+        else if (k === 'push-test') { const st = await pushState(); const dev = NX.devices && st.sub ? NX.devices.find(d => d.endpoint === st.sub.endpoint) : null;
+          const r = await NB.fn('test', { channel: 'push', device: dev ? dev.id : null }); toast(r.msg || (r.ok ? 'Envoyé ✓' : 'Échec'), !r.ok); ncLoad(true); }
+        else if (k === 'test-discord' || k === 'test-email') { const r = await NB.fn('test', { channel: k.slice(5) }); toast(r.msg || (r.ok ? 'Envoyé ✓' : 'Échec'), !r.ok); ncLoad(true); }
+        else if (k === 'install' && NX.installEvt) { NX.installEvt.prompt(); NX.installEvt = null; renderNset(true); }
+      } catch (err) { toast('Échec : ' + (err && (err.msg || err.message) || 'connexion ?'), true); }
+      finally { ns.disabled = false; }
+      return;
+    }
+    const dv = e.target.closest('[data-dev]');
+    if (dv) {
+      const id = dv.dataset.dev, d = NX.devices.find(x => x.id === id); if (!d) return;
+      const c = e.target.closest('[data-dev-cat]');
+      if (c) { let cats = d.cats && d.cats.length ? d.cats.slice() : NotifEngine.CATS.map(x => x.id); cats = cats.includes(c.dataset.devCat) ? cats.filter(x => x !== c.dataset.devCat) : cats.concat(c.dataset.devCat);
+        d.cats = cats.length === NotifEngine.CATS.length ? null : cats; c.setAttribute('aria-pressed', String(!d.cats || d.cats.includes(c.dataset.devCat)));
+        NB.devPatch(id, { cats: d.cats }).then(() => nsSay('Enregistré ✓')).catch(() => nsSay('Pas enregistré')); return; }
+      if (e.target.closest('[data-dev-test]')) { try { const r = await NB.fn('test', { channel: 'push', device: id }); toast(r.msg || (r.ok ? 'Envoyé ✓' : 'Échec'), !r.ok); } catch (err) { toast('Échec du test', true); } return; }
+      if (e.target.closest('[data-dev-del]')) { try { await NB.devDel('id=eq.' + id); NX.devices = NX.devices.filter(x => x.id !== id); renderNset(true); toast('Appareil retiré'); } catch (err) { toast('Impossible de retirer cet appareil', true); } return; }
+      return;
+    }
+    const ty = nsType(e.target); if (!ty || !P.types[ty]) return;
+    const x = P.types[ty];
+    if (e.target.closest('[data-ty-open]')) { const d = $('nset-in').querySelector(`.ns-ty-d[data-ty="${ty}"]`); d.hidden = !d.hidden; e.target.closest('[data-ty-open]').setAttribute('aria-expanded', String(!d.hidden)); return; }
+    const ch = e.target.closest('[data-ty-ch]');
+    if (ch) { const c = ch.dataset.tyCh; x.ch = x.ch.includes(c) ? x.ch.filter(y => y !== c) : x.ch.concat(c); ch.setAttribute('aria-pressed', String(x.ch.includes(c))); nsSave(); return; }
+    const md = e.target.closest('[data-ty-mode]');
+    if (md) { x.mode = md.dataset.tyMode; md.parentElement.querySelectorAll('[data-ty-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tyMode === x.mode))); nsSave(); return; }
+  });
+  $('nset').addEventListener('change', e => {
+    const P = NX.prefs; if (!P) return; const t = e.target;
+    if (t.dataset.nch) { P.channels[t.dataset.nch] = t.checked; nsSave(); return; }
+    if (t.id === 'ns-email') { P.email = t.value.trim(); nsSave(); return; }
+    if (t.id === 'ns-dnd') { const v = t.value, now = new Date();
+      if (v === 'keep') return;
+      P.dnd.until = !v ? null : v === 'always' ? 'always' : v === '1h' ? new Date(now.getTime() + 3600e3).toISOString() : v === '8h' ? new Date(now.getTime() + 8 * 3600e3).toISOString() : (() => { const d = new Date(now); d.setDate(d.getDate() + 1); d.setHours(8, 0, 0, 0); return d.toISOString(); })();
+      nsSave(); renderNset(true); return; }
+    if (t.id === 'ns-q') { P.quiet.on = t.checked; nsSave(); return; }
+    if (t.id === 'ns-qf') { P.quiet.from = t.value || P.quiet.from; nsSave(); return; }
+    if (t.id === 'ns-qt') { P.quiet.to = t.value || P.quiet.to; nsSave(); return; }
+    if (t.id === 'ns-qu') { P.quiet.urgent = t.checked; nsSave(); return; }
+    if (t.id === 'ns-da') { P.digest.at = t.value || P.digest.at; nsSave(); return; }
+    if (t.id === 'ns-dd') { P.digest.day = +t.value; nsSave(); return; }
+    if (t.id === 'ns-cd') { P.cooldown = +t.value; nsSave(); return; }
+    if (t.dataset.devName !== undefined) { const id = t.closest('[data-dev]').dataset.dev; const d = NX.devices.find(x => x.id === id); if (d) { d.label = t.value.trim().slice(0, 40) || d.label; NB.devPatch(id, { label: d.label }).then(() => nsSay('Enregistré ✓')).catch(() => nsSay('Pas enregistré')); } return; }
+    if (t.dataset.devOn !== undefined) { const id = t.closest('[data-dev]').dataset.dev; const d = NX.devices.find(x => x.id === id); if (d) { d.enabled = t.checked; NB.devPatch(id, { enabled: d.enabled }).then(() => nsSay('Enregistré ✓')).catch(() => nsSay('Pas enregistré')); } return; }
+    const ty = nsType(t); if (!ty || !P.types[ty]) return; const x = P.types[ty];
+    if (t.dataset.tyOn !== undefined) { x.on = t.checked; nsSave(); const c = t.closest('details'); if (c) { const ids = Object.entries(NotifEngine.TYPES).filter(([, y]) => y.cat === c.dataset.k).map(([i]) => i); c.querySelector('summary .hint').textContent = `${ids.filter(i => P.types[i].on).length}/${ids.length} actifs`; } return; }
+    if (t.dataset.tyPrio !== undefined) { x.prio = +t.value; nsSave(); return; }
+    if (t.dataset.tyTh) { const f = (NotifEngine.TYPES[ty].f || []).find(y => y.k === t.dataset.tyTh); if (!f) return;
+      if (f.opts) x.th[f.k] = t.value; else { let v = num(t.value); v = Math.min(f.max, Math.max(f.min, v)); x.th[f.k] = v; t.value = v; }
+      nsSave(); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('nset').hidden && $('fiche').hidden) closeNset(); });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); NX.installEvt = e; });
+
+  // ======== v78 · Fiche article : valeur dans le temps, alertes de prix, historique
+  const FI = { id: null, hist: null, alerts: null };
+  function openFiche(id) {
+    const t = S.raw.find(x => x._id === id);
+    if (!t) { toast('Article introuvable (peut-être supprimé).', true); return; }
+    FI.id = id; FI.hist = null; FI.alerts = null;
+    $('fiche').hidden = false; document.body.classList.add('ov-open'); renderFiche();
+    const ref = NotifEngine.refOf(t);
+    const since = NotifEngine.dstr(NotifEngine.dnum(todayISO()) - 400);
+    NB.history(ref ? [ref] : [], since).then(r => { if (FI.id !== id) return; FI.hist = r || []; renderFiche(true); }).catch(() => { FI.hist = []; renderFiche(true); });
+    NB.alertsFor(id).then(r => { if (FI.id !== id) return; FI.alerts = r || []; renderFiche(true); }).catch(() => { FI.alerts = []; renderFiche(true); });
+    setTimeout(() => { try { $('fi-x').focus({ preventScroll: true }); } catch (e) { } }, 30);
+  }
+  function closeFiche() { FI.id = null; $('fiche').hidden = true; if ($('nset').hidden) document.body.classList.remove('ov-open'); }
+  function ficheSeries(t) {
+    const hist = {}; const ref = NotifEngine.refOf(t);
+    if (ref && FI.hist) hist[ref] = FI.hist.map(r => ({ d: r.day, v: +r.v }));
+    const auto = (hist[ref] || []).slice(), man = (Array.isArray(t.cotes) ? t.cotes : []).filter(c => c && c.prix > 0).map(c => ({ d: c.date, v: +c.prix, m: 1 }));
+    const pts = auto.concat(man.filter(c => !auto.some(a => a.d === c.d))).sort((a, b) => a.d < b.d ? -1 : 1);
+    return { pts, s: NotifEngine.seriesOf(t, hist) };
+  }
+  function ficheChart(pts, pu) {
+    if (pts.length < 2) return `<p class="hint">${pts.length ? 'Un seul relevé pour l’instant : la courbe apparaîtra dès le deuxième.' : 'Pas encore de valeur : ajoute une cote, ou un lien Cardmarket pour un relevé automatique chaque matin.'}</p>`;
+    const W = Math.round(Math.min(680, Math.max(300, (($('fiche-in') && $('fiche-in').clientWidth) || window.innerWidth || 640) - 40))), H = 220, L = 46, R = 12, T = 12, B = 26;
+    const xs = pts.map(p => NotifEngine.dnum(p.d)), x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const vals = pts.map(p => p.v).concat(pu > 0 ? [pu] : []); let y0 = Math.min(...vals), y1 = Math.max(...vals);
+    const pad = (y1 - y0) * 0.12 || y1 * 0.1 || 1; y0 = Math.max(0, y0 - pad); y1 = y1 + pad;
+    const X = d => L + (x1 === x0 ? (W - L - R) / 2 : (d - x0) / (x1 - x0) * (W - L - R)), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+    const ticks = 4, ty = Array.from({ length: ticks + 1 }, (_, i) => y0 + (y1 - y0) * i / ticks);
+    const fmt = v => v >= 100 ? Math.round(v) + ' €' : (Math.round(v * 10) / 10).toString().replace('.', ',') + ' €';
+    const dl = d => new Date(d * 864e5).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Valeur de l’article dans le temps">`;
+    ty.forEach(v => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line-soft)" stroke-width="1"/><text x="${L - 8}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--faint)">${fmt(v)}</text>`; });
+    [x0, x1].forEach((d, i) => { s += `<text x="${X(d).toFixed(1)}" y="${H - 6}" text-anchor="${i ? 'end' : 'start'}" font-size="11" fill="var(--faint)">${dl(d)}</text>`; });
+    if (pu > 0 && pu >= y0 && pu <= y1) s += `<line x1="${L}" x2="${W - R}" y1="${Y(pu).toFixed(1)}" y2="${Y(pu).toFixed(1)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/><text x="${W - R}" y="${(Y(pu) - 6).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--muted)">Prix payé ${fmt(pu)}</text>`;
+    s += `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(NotifEngine.dnum(p.d)).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    pts.forEach((p, i) => { if (p.m || i === pts.length - 1) s += `<circle cx="${X(NotifEngine.dnum(p.d)).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="${i === pts.length - 1 ? 4 : 3}" fill="var(--c1)" stroke="var(--surface)" stroke-width="2"/>`; });
+    s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" data-hit/></svg><div class="tip" hidden></div>`;
+    FI.geo = { W, L, R, X, Y, pts };
+    return s;
+  }
+  function renderFiche(soft) {
+    const t = S.raw.find(x => x._id === FI.id); if (!t) { closeFiche(); return; }
+    const sold = (typeof soldMap === 'function' ? soldMap() : new Map()).get(t._id) || 0, q = qteOf(t), rem = t.sens === 'vente' ? 0 : Math.max(0, q - sold);
+    const pu = t.sens === 'vente' ? (typeof t.cpu === 'number' ? t.cpu : 0) : (t.obtenu ? 0 : puOf(t));
+    const { pts, s } = ficheSeries(t), last = pts[pts.length - 1];
+    const v7 = NotifEngine.variation(s, 7, NotifEngine.dnum(todayISO())), v30 = NotifEngine.variation(s, 30, NotifEngine.dnum(todayISO()));
+    const lat = last && rem ? (last.v - pu) * rem : null;
+    const img = Array.isArray(t.img) && t.img.length ? t.img : null;
+    const P = NX.prefs ? NX.prefs.types.prix_variation : { on: true, th: { seuil: 20, jours: 7 } };
+    let h = `<div class="ov-bar"><button type="button" class="btn ov-back" id="fi-x">${svgI('<path d="M15 18l-6-6 6-6"/>')}Retour</button><h2 id="fi-t">Fiche</h2></div>
+      <div class="fi-hero"><button type="button" class="fi-img${img ? '' : ' none'}" id="fi-img" ${img ? 'aria-label="Agrandir l’image"' : 'disabled aria-hidden="true"'}>${img ? `<img src="${nEsc(img[0])}" alt="" referrerpolicy="no-referrer">` : svgI(N_ICON.stock, 28)}</button>
+      <div><p class="fi-name">${nEsc(t.libelle || 'Article')}</p><div class="fi-meta"><span class="pill">${nEsc(gameName(t.jeu))}</span><span>${t.sens === 'vente' ? 'Vente' : t.obtenu ? 'Obtenu' : 'Achat'} du ${nEsc(fdate(t.date))}</span>${q > 1 ? `<span>· ${q} exemplaires</span>` : ''}${t.lien ? `<a class="linkbtn" href="${nEsc(t.lien)}" target="_blank" rel="noopener">Cardmarket ↗</a>` : ''}</div></div></div>
+      <div class="fi-kpi"><div><span>Prix payé</span><b>${pu ? eur(pu) : t.obtenu ? 'Gratuit' : '—'}</b><small>${q > 1 && pu ? 'l’unité' : '&nbsp;'}</small></div>
+      <div><span>Valeur actuelle</span><b>${last ? eur(last.v) : '—'}</b><small>${last ? (s.src === 'auto' && !last.m ? 'tendance Cardmarket · ' : 'ta cote · ') + nEsc(fdate(last.d)) : 'aucun relevé'}</small></div>
+      <div><span>Sur 7 jours</span><b class="${v7 ? (v7.pct >= 0 ? 'pos' : 'neg') : ''}">${v7 ? NotifEngine.pctTxt(v7.pct) : '—'}</b><small>${v30 ? 'sur 30 jours ' + NotifEngine.pctTxt(v30.pct) : '&nbsp;'}</small></div>
+      <div><span>${rem ? `Plus-value latente (${rem})` : 'En stock'}</span><b class="${lat != null ? (lat >= 0 ? 'pos' : 'neg') : ''}">${lat != null ? (lat >= 0 ? '+' : '−') + eur(Math.abs(lat)) : rem ? '—' : 'Tout vendu'}</b><small>${sold ? `${sold} vendu${sold > 1 ? 's' : ''}` : '&nbsp;'}</small></div></div>
+      <section class="ns-sec"><h3>Valeur dans le temps</h3><div class="fi-chart" id="fi-chart">${FI.hist === null && NX.site && NotifEngine.refOf(t) ? '<p class="hint">Chargement de l’historique…</p>' : ficheChart(pts, pu)}</div>
+      <p class="hint">${!NX.site ? 'Tes cotes saisies à la main font la courbe. Sur stock.philoudng.fr, les cartes reliées à Cardmarket ont en plus un relevé automatique chaque matin.' : NotifEngine.refOf(t) ? 'Relevé automatique chaque matin d’après la tendance Cardmarket, plus tes cotes saisies à la main (points).' : 'Ajoute le lien Cardmarket de la carte (bouton Modifier) pour un relevé automatique chaque matin ; en attendant, tes cotes saisies à la main font la courbe.'}</p></section>
+      <section class="ns-sec"><h3>Alertes de prix</h3>
+        ${sw('fi-al-on', t.alerte !== false, 'Alertes pour cet article', `Prévenu si la valeur bouge de ${P.th.seuil} % ou plus en ${P.th.jours} jours${P.on ? '' : ' (type coupé dans les réglages)'}`)}
+        <div class="fi-al"><label>Prix de vente visé (€, l’unité)<input type="number" inputmode="decimal" step="0.01" min="0" id="fi-cible" value="${t.cible > 0 ? t.cible : ''}" placeholder="ex. ${last ? Math.ceil(last.v * 1.3) : 50}"></label>
+        <label>Prix de rachat (€, l’unité)<input type="number" inputmode="decimal" step="0.01" min="0" id="fi-rachat" value="${t.rachat > 0 ? t.rachat : ''}" placeholder="ex. ${last ? Math.floor(last.v * 0.7) : 20}"></label></div>
+        <div class="fi-acts"><button type="button" class="btn primary" id="fi-save">Enregistrer</button><button type="button" class="linkbtn" id="fi-nset">Réglages des alertes</button></div>
+        <h3 style="margin-top:6px">Historique des alertes</h3>
+        ${FI.alerts === null ? '<p class="hint">Chargement…</p>' : FI.alerts.length ? `<ul class="fi-hist">${FI.alerts.map(a => `<li><span>${nEsc(a.title)}</span><time>${nEsc(new Date(a.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }))}</time></li>`).join('')}</ul>` : '<p class="hint">Aucune alerte pour l’instant.</p>'}</section>
+      <div class="fi-acts">${rem && t.sens !== 'vente' ? '<button type="button" class="btn" id="fi-sell">Enregistrer une vente</button>' : ''}<button type="button" class="btn" id="fi-edit">Modifier</button><span id="fi-more"></span></div>`;
+    $('fiche-in').innerHTML = h;
+    { const im = $('fiche-in').querySelector('#fi-img img'); if (im) im.addEventListener('error', () => { const b = $('fi-img'); b.classList.add('none'); b.disabled = true; b.innerHTML = svgI(N_ICON.stock, 28); }, { once: true }); }
+    if (!soft) $('fiche').scrollTop = 0;
+    if (typeof ficheMore === 'function') ficheMore(t, $('fi-more'));
+  }
+  $('fiche').addEventListener('click', async e => {
+    const t = S.raw.find(x => x._id === FI.id); if (!t) return;
+    if (e.target.closest('#fi-x')) { closeFiche(); return; }
+    if (e.target.closest('#fi-img') && Array.isArray(t.img) && t.img.length && typeof openLightbox === 'function') { openLightbox(t.img.map(u => u.replace('/low.webp', '/high.webp')).concat(t.img), t.libelle); return; }
+    if (e.target.closest('#fi-nset')) { openNset(); return; }
+    if (e.target.closest('#fi-sell')) { closeFiche(); if (S.view !== 'stock' && typeof setView === 'function') setView('stock'); S.game = t.jeu; setTab('tcg', t.jeu); S.sellFor = t._id; S.coteFor = null; render(); setTimeout(() => { const i = $('sell-prix'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 60); return; }
+    if (e.target.closest('#fi-edit')) { closeFiche(); if (S.view !== 'stock' && typeof setView === 'function') setView('stock'); setTab('tcg', t.jeu); if (typeof editTcg === 'function') editTcg(t); return; }
+    if (e.target.closest('#fi-save')) {
+      const d = strip(t); const c = num($('fi-cible').value), r = num($('fi-rachat').value);
+      d.alerte = $('fi-al-on').checked ? undefined : false; if (d.alerte === undefined) delete d.alerte;
+      if (c > 0) d.cible = cents(c); else delete d.cible; if (r > 0) d.rachat = cents(r); else delete d.rachat;
+      try { await S.col.doc(t._id).set(d); toast('Alertes enregistrées ✓'); } catch (err) { toast('Pas enregistré', true); }
+    }
+  });
+  $('fiche').addEventListener('pointermove', e => {
+    const g = FI.geo, svg = e.target.closest('#fi-chart svg'); if (!g || !svg) return;
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * g.W;
+    let best = null, bd = 1e9; g.pts.forEach(p => { const d = Math.abs(g.X(NotifEngine.dnum(p.d)) - x); if (d < bd) { bd = d; best = p; } });
+    const tip = $('fi-chart').querySelector('.tip'); if (!best || !tip) return;
+    tip.hidden = false; tip.textContent = `${fdate(best.d)} · ${eur(best.v)}${best.m ? ' (ta cote)' : ''}`;
+    tip.style.left = (g.X(NotifEngine.dnum(best.d)) / g.W * r.width) + 'px'; tip.style.top = (g.Y(best.v) / 220 * r.height) + 'px';
+  });
+  $('fiche').addEventListener('pointerleave', () => { const tip = $('fiche').querySelector('.tip'); if (tip) tip.hidden = true; }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('fiche').hidden) closeFiche(); });
+
+  // ======== v78 · Relie chaque carte en stock à son produit Cardmarket (pour le relevé de prix automatique)
+  // Utilise les mêmes données que le scan : numéro produit du lien, sinon base Pokémon (extension + numéro), sinon One Piece (code + version).
+  const CMREF_TRIED = 'monstock-cmref-tried';
+  let cmRefRunning = false, cmRefAt = 0;
+  async function cmRefFind(t) {
+    const lien = t.lien || '', id = cmIdOf(lien);
+    if (t.jeu === 'pokemon') {
+      if (id) return { g: 'Pokemon', id };
+      const db = await loadDB('pokemon'); if (!db) return null;
+      const lib = String(t.libelle || '');
+      const m = lib.match(/\(([A-Z0-9]{2,6})\s+(\d{1,3})\s*\/\s*(\d{1,3})\)/i);
+      if (m) { const l = db[`${+m[2]}/${+m[3]}`] || []; const c = l.find(x => (x.a || '').toUpperCase() === m[1].toUpperCase()) || (l.length === 1 ? l[0] : null); if (c && c.m) return { g: 'Pokemon', id: +c.m }; }
+      const tok = (cmSlug(lien).split('-').pop() || '').toUpperCase();
+      if (/^[A-Z][A-Z0-9]*\d$/.test(tok)) {
+        if (!PK_BY_NUM) { PK_BY_NUM = new Map(); Object.entries(db).forEach(([k, l]) => { const n = k.split('/')[0]; if (!PK_BY_NUM.has(n)) PK_BY_NUM.set(n, []); PK_BY_NUM.get(n).push(...l); }); }
+        for (let k = 1; k <= 3 && k < tok.length; k++) { const ab = tok.slice(0, -k), nb = tok.slice(-k); if (!/^\d+$/.test(nb)) break;
+          const c = (PK_BY_NUM.get(String(+nb)) || []).find(x => (x.a || '').toUpperCase() === ab); if (c && c.m) return { g: 'Pokemon', id: +c.m }; }
+      }
+      return null;
+    }
+    if (t.jeu === 'onepiece') {
+      if (id) return { g: 'OnePiece', id };
+      const cm = await loadCM(); if (!cm || !cm.op) return null;
+      const lib = String(t.libelle || ''), slug = cmSlug(lien);
+      const m = (lib + ' ' + slug).match(/\b((?:OP|ST|EB|PRB)\d{2}|P)-(\d{3})\b/i); if (!m) return null;
+      const rows = cm.op[`${m[1].toUpperCase()}-${m[2]}`] || []; if (!rows.length) return null;
+      const vTxt = (lib.match(/\(V\.(\d+)\)/i) || slug.match(/-V(\d+)$/i) || [])[1], v = vTxt ? +vTxt : 1;
+      let pool = rows.filter(r => !r[5]); if (!pool.length) pool = rows;
+      const exp = cmExpSlug(lien).replace(/-/g, ' ');
+      if (exp) { const ne = nrmExp(exp); const p2 = pool.filter(r => r[4] && ne.length >= 3 && (nrmExp(r[4]).includes(ne) || ne.includes(nrmExp(r[4])))); if (p2.length) pool = p2; else return null; }
+      const cands = pool.filter(r => r[1] === v);
+      return cands.length === 1 || (exp && cands.length) ? { g: 'OnePiece', id: cands[0][0] } : null;
+    }
+    if (id && (t.jeu === 'lorcana' || t.jeu === 'riftbound')) return { g: t.jeu === 'lorcana' ? 'Lorcana' : 'Riftbound', id };
+    return null;
+  }
+  async function fillCmRefs() {
+    if (cmRefRunning || !S.col || Date.now() - cmRefAt < 90000) return;
+    cmRefRunning = true; cmRefAt = Date.now();
+    let tried = {}; try { tried = JSON.parse(localStorage.getItem(CMREF_TRIED) || '{}') || {}; } catch (e) { }
+    let n = 0;
+    try {
+      const sold = soldMap();
+      for (const [id, d0] of Object.entries(S.col.readAll())) {
+        const t = norm(d0);
+        if (t.kind !== 'tcg' || t.sens !== 'achat' || !['pokemon', 'onepiece', 'lorcana', 'riftbound'].includes(t.jeu)) continue;
+        if (qteOf(t) - (sold.get(id) || 0) <= 0) continue;
+        const sig = fold(`${t.libelle || ''}|${t.lien || ''}`).slice(0, 140);
+        if (t.cm && t.cm.sig === sig) continue;
+        if (tried[id] === sig) continue;
+        let r = null; try { r = await cmRefFind(t); } catch (e) { continue; }
+        tried[id] = sig;
+        const cur = S.col.readAll()[id]; if (!cur) continue;
+        if (r) { await S.col.doc(id).set({ ...cur, cm: { g: r.g, id: r.id, sig } }); n++; }
+        else if (cur.cm) { const { cm, ...rest } = cur; await S.col.doc(id).set(rest); }
+      }
+    } finally { cmRefRunning = false; try { localStorage.setItem(CMREF_TRIED, JSON.stringify(tried)); } catch (e) { } }
+    return n;
+  }
+  (S.onData = S.onData || []).push(() => { if (isIn()) setTimeout(() => fillCmRefs().catch(() => {}), 4000); });
+
+  $('ns-open-foot').addEventListener('click', openNset);
 
   // ---- Application installable (fonctionne hors connexion)
   if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }

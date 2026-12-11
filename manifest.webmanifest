@@ -79,5 +79,15 @@
         }
       ]
     }
-  ]
+  ],
+  "id": "/",
+  "categories": [
+    "finance",
+    "productivity",
+    "shopping"
+  ],
+  "display_override": [
+    "standalone"
+  ],
+  "orientation": "portrait"
 }
