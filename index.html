@@ -1054,6 +1054,61 @@ body.ov-open{overflow:hidden}
 .fi-acts{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:520px){.fi-img{width:92px}.fi-hero{gap:12px}}
 @media (prefers-reduced-motion:reduce){.np:not([hidden]),.ov:not([hidden]){animation:none}}
+/* ===== v79 · Boutique (gestion) */
+.fs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fs-grid .full{grid-column:1/-1}
+.fs-grid[hidden]{display:none}
+.fs-grid textarea{font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--fg);resize:vertical;min-height:84px}
+@media (max-width:520px){.fs-grid{grid-template-columns:1fr}}
+.fs-help{margin-top:-6px}
+.fs-help .linkbtn{font-size:.8rem}
+.lbl{font-size:.74rem;font-weight:600;color:var(--muted);margin:0 0 8px}
+.lbl .hint{font-weight:400;margin-left:4px}
+.fs-ph{display:flex;flex-wrap:wrap;gap:8px}
+.fs-ph figure{position:relative;margin:0;width:78px;height:98px;border-radius:8px;overflow:hidden;background:var(--sunk);border:1px solid var(--line-soft)}
+.fs-ph figure img{width:100%;height:100%;object-fit:cover}
+.fs-ph figure button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:99px;border:0;background:rgba(10,11,12,.6);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.fs-ph figure button.first{right:auto;left:4px}
+.fs-add{width:78px;height:98px;border-radius:8px;border:1px dashed var(--line-strong);display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:4px!important;color:var(--muted);font-size:.74rem!important;cursor:pointer;margin:0}
+.fs-add:hover{background:var(--sunk);color:var(--fg)}
+#p-boutique{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+#p-boutique[hidden]{display:none}
+#p-boutique h3{font-size:.95rem;font-weight:600;margin:0}
+.shop-h1{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.shop-h1 h3{font-size:1.05rem!important}
+.shop-h1 .linkbtn{font-size:.82rem;font-weight:500}
+.shop-head .stats{margin:0}
+.sh-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sh-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line-soft);padding:10px 2px;cursor:pointer;transition:background var(--t)}
+.sh-list li:first-child .sh-row{border-top:0}
+.sh-row:hover{background:var(--sunk)}
+.sh-n{font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--muted);min-width:44px}
+.sh-img{width:36px;height:46px;border-radius:6px;overflow:hidden;background:var(--sunk);display:flex;align-items:center;justify-content:center;color:var(--faint)}
+.sh-img img{width:100%;height:100%;object-fit:cover}
+.sh-t{min-width:0;display:flex;flex-direction:column}
+.sh-t b{font-weight:500;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-t small{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-a{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-variant-numeric:tabular-nums;font-size:.88rem}
+.sh-a .linkbtn{font-size:.8rem;white-space:nowrap}
+.pill.out{color:var(--accent);background:var(--accent-soft)}
+.pill.on{color:var(--good)}
+#sh-q{width:100%;font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--fg)}
+.sh-set > summary,#p-boutique details > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+#p-boutique details > summary::-webkit-details-marker{display:none}
+#p-boutique details > summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform var(--t)}
+#p-boutique details[open] > summary::after{transform:rotate(225deg);margin-bottom:-2px}
+#p-boutique details[open] > summary{margin-bottom:12px}
+.ss-liv{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.ss-l{display:grid;grid-template-columns:1.4fr .7fr 1.2fr auto auto;gap:8px;align-items:center}
+.ss-l input:not([type=checkbox]){font:inherit;font-size:.86rem;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--fg);min-width:0}
+@media (max-width:620px){.ss-l{grid-template-columns:1fr 90px}.ss-l [data-l="delai"]{grid-column:1/-1}}
+.ss-fr{display:flex;align-items:center;gap:6px;font-size:.86rem}
+.ss-fr input{width:80px}
+.sh-guide{margin:0;padding-left:18px;line-height:1.6}
+.sh-guide li + li{margin-top:6px}
+.sh-guide code{font-family:var(--f-code);font-size:.78rem;background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.cm-adr{white-space:pre-line;margin:0;font-size:.92rem;line-height:1.55}
+.fi-hist li b{font-variant-numeric:tabular-nums;font-weight:500}
 </style>
 </head>
 <body>
@@ -1088,6 +1143,7 @@ body.ov-open{overflow:hidden}
   </div>
   <div class="ov" id="nset" hidden role="dialog" aria-modal="true" aria-labelledby="nset-t"><div class="ov-in" id="nset-in"></div></div>
   <div class="ov" id="fiche" hidden role="dialog" aria-modal="true" aria-labelledby="fi-t"><div class="ov-in" id="fiche-in"></div></div>
+  <div class="ov" id="cmdv" hidden role="dialog" aria-modal="true" aria-labelledby="cm-t"><div class="ov-in" id="cmdv-in"></div></div>
   <nav class="views" aria-label="Choisir entre le stock, la balance, Whatnot et Vinted">
     <button type="button" data-view="stock" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/></svg>Stock</button>
     <button type="button" data-view="balance" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0z"/><path d="M17 7l-3 7a3 3 0 0 0 6 0z"/></svg>Balance</button>
@@ -1249,6 +1305,7 @@ body.ov-open{overflow:hidden}
   </section>
 
   <!-- BILAN -->
+  <section class="panel" id="p-boutique" hidden aria-label="Boutique en ligne"></section>
   <section class="bilan" id="p-bilan" hidden>
     <div class="bilan-head">
       <h2 id="bilan-title">Bilan</h2>
@@ -1575,8 +1632,9 @@ body.ov-open{overflow:hidden}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 78 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 79 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v79</span><span>Boutique en ligne publique sur stock.philoudng.fr/boutique/ (lien à mettre dans ta bio Instagram) : vitrine sobre avec recherche, catégories, tri, fiche produit avec photos, panier et paiement Stripe. Chaque article se met en vente depuis sa fiche (prix, quantité, état, description, photos depuis le téléphone) ; disponibilité affichée toute seule, article réservé pendant le paiement (impossible de vendre deux fois le dernier exemplaire), épuisés retirés d’office. Paiement confirmé par Stripe : vente enregistrée, stock mis à jour, bénéfice réel calculé avec les frais Stripe et le coût d’envoi, commande « à expédier » avec l’adresse du client, notification. Remboursement fait dans Stripe : vente annulée et article remis en boutique s’il n’était pas parti. Nouvel onglet « Boutique » : lien, commandes, articles en vente, mise en vente rapide, réglages (nom, logo, Instagram, infos, modes de livraison, pays, frais).</span></li>
         <li><span class="v">v78</span><span>Notifications : une cloche en haut à droite avec le nombre de non lues, et un centre pour tout retrouver (filtres par catégorie, date et importance, lu ou non lu, archives, suppression ; un appui ouvre la page concernée). Alertes de prix automatiques sur tes cartes (hausse ou baisse de 20 % en 7 jours par défaut, d’après la tendance Cardmarket relevée chaque matin ou tes cotes), prix visé et prix de rachat par carte, valeur du stock, mouvements du marché, articles qui dorment, infos manquantes, stock faible, achats remboursés, objectifs atteints, récap de la semaine, problèmes de synchronisation ou d’intégration. Réglages complets : chaque type activable, canaux au choix (appli, push, Discord, e-mail), tout de suite ou en récap groupé, importance, seuils, heures calmes, pause « Ne pas déranger », délai entre deux alertes identiques. Notifications push sur iPhone (appli installée) et Android, même appli fermée, avec pastille sur l’icône, appareils gérables et notification de test. Nouvelle fiche article (bouton « Fiche ») : valeur dans le temps, plus-value, réglages et historique des alertes.</span></li>
         <li><span class="v">v77</span><span>Bilan : bouton « Rapport de l&#x27;année » — une page propre avec la trésorerie, le mois par mois, le détail par jeu, Whatnot et Vinted, à imprimer ou enregistrer en PDF. Bot Discord aux couleurs de la nouvelle DA, avec un récap automatique du mois écoulé posté le 1er de chaque mois.</span></li>
         <li><span class="v">v76</span><span>Direction artistique premium sur toute l&#x27;interface : police Inter (chiffres alignés), titres plus mesurés, libellés en minuscules, bordures plus fines, chiffres clés regroupés dans un seul bloc, boutons et filtres neutres (la sélection s&#x27;inverse), champs avec halo de focus, transitions courtes, info-bulles et notifications qui apparaissent en douceur, mode sombre en noir profond. Fonctionnalités inchangées.</span></li>
@@ -1758,7 +1816,8 @@ body.ov-open{overflow:hidden}
       {id:'tresorerie', label:'Trésorerie'},
       {id:'abonnements', label:'Abonnements'},
       ...GAMES.filter(g=>!g.hiddenUnlessUsed || used.has(g.id)).map(g=>({id:'g:'+g.id, label:g.name, game:g.id})),
-      {id:'bilan', label:'Bilan', sep:true},
+      {id:'boutique', label:'Boutique', sep:true},
+      {id:'bilan', label:'Bilan'},
     ];
   }
   function renderTabs(){
@@ -1776,7 +1835,7 @@ body.ov-open{overflow:hidden}
   function setTab(t, game){
     if(t==='tcg' && game && game!==S.game){ S.game=game; resetTcg(); S.tcgQuery=''; const si=$('tcg-search'); if(si) si.value=''; }
     S.tab=t;
-    ['tresorerie','abonnements','tcg','bilan'].forEach(k=>{ $('p-'+k).hidden = k!==t; });
+    ['tresorerie','abonnements','tcg','boutique','bilan'].forEach(k=>{ $('p-'+k).hidden = k!==t; });
     try{ localStorage.setItem('stock-tab', t==='tcg' ? 'g:'+S.game : t); }catch(e){}
     render();
   }
@@ -1793,6 +1852,7 @@ body.ov-open{overflow:hidden}
     if(S.tab==='abonnements') renderAchats();
     if(S.tab==='tcg') renderTcg();
     if(S.tab==='bilan') renderBilan();
+    if(S.tab==='boutique' && typeof renderShop==='function') renderShop();
     if(S.view==='balance') renderBal();
     if(S.view==='whatnot') renderWn();
     if(S.view==='vinted') renderVt();
@@ -3477,7 +3537,7 @@ body.ov-open{overflow:hidden}
   resetAchat(); resetTcg();
   let start='tresorerie';
   try{ start=localStorage.getItem('stock-tab')||start; }catch(e){}
-  if(start.startsWith('g:')){ S.game=start.slice(2); resetTcg(); setTab('tcg'); } else setTab(['tresorerie','abonnements','bilan'].includes(start)?start:'tresorerie');
+  if(start.startsWith('g:')){ S.game=start.slice(2); resetTcg(); setTab('tcg'); } else setTab(['tresorerie','abonnements','boutique','bilan'].includes(start)?start:'tresorerie');
 
   // ---- Scan de carte (lecture du texte dans le téléphone + base Pokémon publique)
   const TESS_URL='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
@@ -5392,10 +5452,12 @@ const NotifEngine = (() => {
         <div class="fi-acts"><button type="button" class="btn primary" id="fi-save">Enregistrer</button><button type="button" class="linkbtn" id="fi-nset">Réglages des alertes</button></div>
         <h3 style="margin-top:6px">Historique des alertes</h3>
         ${FI.alerts === null ? '<p class="hint">Chargement…</p>' : FI.alerts.length ? `<ul class="fi-hist">${FI.alerts.map(a => `<li><span>${nEsc(a.title)}</span><time>${nEsc(new Date(a.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }))}</time></li>`).join('')}</ul>` : '<p class="hint">Aucune alerte pour l’instant.</p>'}</section>
+      ${typeof ficheShop === 'function' ? '<div id="fi-shop"></div>' : ''}
       <div class="fi-acts">${rem && t.sens !== 'vente' ? '<button type="button" class="btn" id="fi-sell">Enregistrer une vente</button>' : ''}<button type="button" class="btn" id="fi-edit">Modifier</button><span id="fi-more"></span></div>`;
     $('fiche-in').innerHTML = h;
     { const im = $('fiche-in').querySelector('#fi-img img'); if (im) im.addEventListener('error', () => { const b = $('fi-img'); b.classList.add('none'); b.disabled = true; b.innerHTML = svgI(N_ICON.stock, 28); }, { once: true }); }
     if (!soft) $('fiche').scrollTop = 0;
+    if (typeof ficheShop === 'function') ficheShop(t, rem, $('fi-shop'));
     if (typeof ficheMore === 'function') ficheMore(t, $('fi-more'));
   }
   $('fiche').addEventListener('click', async e => {
@@ -5483,6 +5545,239 @@ const NotifEngine = (() => {
     return n;
   }
   (S.onData = S.onData || []).push(() => { if (isIn()) setTimeout(() => fillCmRefs().catch(() => {}), 4000); });
+
+  // ======== v79 · Boutique en ligne : mise en vente, réglages, commandes
+  var SHOP_URL = 'https://stock.philoudng.fr/boutique/';
+  var SHOP_FN = SUPA_CFG.url + '/functions/v1/boutique';
+  var SHOP_DOC = 'reglages-boutique';
+  var ETATS = ['Neuf, scellé', 'Comme neuf', 'Near Mint', 'Excellent', 'Bon état', 'Joué'];
+  var SH = { pub: null, pubAt: 0, filt: 'todo', q: '', saving: false };
+  function shopSet() { return { ouverte: true, nom: 'Boutique Philou', slogan: 'Cartes, displays et billets', logo: '', insta: '', email: '', infos: '',
+    livraisons: [{ id: 'suivi', nom: 'Envoi suivi', prix: 5, delai: '2 à 4 jours ouvrés', adresse: true }], pays: ['FR', 'BE', 'LU', 'CH', 'MC'], fraisPct: 1.5, fraisFixe: 0.25,
+    ...(S.raw.find(e => e.kind === 'boutique') || {}) }; }
+  function remOfT(t) { return Math.max(0, qteOf(t) - (soldMap().get(t._id) || 0)); }
+  function onShop() { return of('tcg').filter(t => t.sens === 'achat' && t.shop && t.shop.on && t.shop.prix > 0); }
+  function marketOf(t) { const s = NotifEngine.seriesOf(t, {}); const l = s.pts[s.pts.length - 1]; return l ? l.v : null; }
+  async function shopPub(force) {
+    if (!force && SH.pub && Date.now() - SH.pubAt < 30000) return SH.pub;
+    try { const r = await fetch(SHOP_FN + '?task=liste', { cache: 'no-store' }); SH.pub = await r.json(); SH.pubAt = Date.now(); } catch (e) { SH.pub = null; }
+    return SH.pub;
+  }
+  // Photo : réduite dans le téléphone (1600 px, JPEG), puis rangée dans le dossier public « boutique »
+  async function shopUpload(file, folder) {
+    const ses = getSes(), c = sbCfg(); if (!ses || !c) throw new Error('Connecte-toi d’abord à ton compte en ligne.');
+    const bmp = await createImageBitmap(file).catch(() => null); if (!bmp) throw new Error('Image illisible');
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas');
+    cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.86));
+    const path = `${ses.user.id}/${folder}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}.jpg`;
+    const tok = await sbToken();
+    const r = await fetch(`${c.url}/storage/v1/object/boutique/${path}`, { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + tok, 'Content-Type': 'image/jpeg', 'cache-control': 'max-age=31536000' }, body: blob });
+    if (!r.ok) throw new Error('Envoi de la photo impossible (' + r.status + ')');
+    return `${c.url}/storage/v1/object/public/boutique/${path}`;
+  }
+  async function shopDelPhoto(url) {
+    const c = sbCfg(); const m = c && String(url).match(/\/storage\/v1\/object\/public\/boutique\/(.+)$/); if (!m) return;
+    try { const tok = await sbToken(); await fetch(`${c.url}/storage/v1/object/boutique/${m[1]}`, { method: 'DELETE', headers: { apikey: c.key, Authorization: 'Bearer ' + tok } }); } catch (e) { }
+  }
+
+  // ---- Fiche : section « Boutique »
+  // Saisie en cours gardée quand la fiche se redessine (ajout de photo avant d'avoir enregistré)
+  function fsDraft(id) { if (!$('fs-on')) return null; return { id, on: $('fs-on').checked, titre: $('fs-titre').value, prix: $('fs-prix').value, qte: $('fs-qte').value, etat: $('fs-etat').value, desc: $('fs-desc').value }; }
+  function ficheShop(t, rem, box) {
+    if (!box) return;
+    if (t.kind !== 'tcg' || t.sens !== 'achat') { box.innerHTML = ''; return; }
+    const dr = FI.shopDraft && FI.shopDraft.id === t._id ? FI.shopDraft : null; FI.shopDraft = null;
+    const sh = dr ? { ...(t.shop || {}), on: dr.on, titre: dr.titre, prix: dr.prix === '' ? 0 : num(dr.prix), qte: num(dr.qte), etat: dr.etat, desc: dr.desc } : (t.shop || {}), on = !!sh.on, mk = marketOf(t), pu = t.obtenu ? 0 : puOf(t);
+    const photos = Array.isArray(sh.photos) ? sh.photos : [];
+    const cardImgs = Array.isArray(t.img) ? t.img.map(u => String(u).replace('/low.webp', '/high.webp')) : [];
+    box.innerHTML = `<section class="ns-sec" id="fi-shop-sec"><h3>Boutique</h3>
+      ${sw('fs-on', on, 'En vente sur ma boutique', rem ? `${rem} en stock · visible sur ${SHOP_URL.replace('https://', '')}` : 'Plus aucun exemplaire en stock')}
+      <div class="fs-grid" ${on ? '' : 'hidden'} id="fs-body">
+        <label class="full">Titre affiché<input id="fs-titre" maxlength="120" value="${nEsc(sh.titre || '')}" placeholder="${nEsc(t.libelle || '')}"></label>
+        <label>Prix (€, l’unité)<input id="fs-prix" type="number" inputmode="decimal" step="0.01" min="0" value="${sh.prix > 0 ? sh.prix : ''}" placeholder="${mk ? cents(mk) : ''}"></label>
+        <label>Exemplaires en vente<input id="fs-qte" type="number" inputmode="numeric" step="1" min="1" max="${Math.max(1, rem)}" value="${sh.qte > 0 ? Math.min(sh.qte, Math.max(1, rem)) : Math.max(1, rem)}"></label>
+        <p class="hint full fs-help">${mk ? `Marché : ${eur(mk)}` : 'Pas de valeur de marché'}${pu ? ` · payé ${eur(pu)}` : ''}${mk ? ` · <button type="button" class="linkbtn" data-fs-p="${cents(mk)}">au prix du marché</button> · <button type="button" class="linkbtn" data-fs-p="${cents(mk * 0.95)}">−5 %</button>` : ''}</p>
+        <label>État<select id="fs-etat"><option value="">—</option>${ETATS.map(e => `<option ${sh.etat === e ? 'selected' : ''}>${e}</option>`).join('')}</select></label>
+        <label class="full">Description<textarea id="fs-desc" rows="4" maxlength="3000" placeholder="Langue, édition, état détaillé, ce qui est inclus…">${nEsc(sh.desc || '')}</textarea></label>
+        <div class="full"><p class="lbl">Photos <span class="hint">${photos.length ? 'la première sert de couverture' : cardImgs.length ? 'sans photo, l’illustration de la carte est utilisée' : 'ajoute au moins une photo'}</span></p>
+          <div class="fs-ph" id="fs-ph">${photos.map((u, i) => `<figure><img src="${nEsc(u)}" alt="" referrerpolicy="no-referrer"><button type="button" data-fs-del="${i}" aria-label="Retirer la photo">${svgI('<path d="M18 6 6 18M6 6l12 12"/>', 14)}</button>${i ? `<button type="button" class="first" data-fs-first="${i}" aria-label="Mettre en couverture">${svgI('<path d="m12 19-7-7 7-7"/>', 14)}</button>` : ''}</figure>`).join('')}
+          <label class="fs-add">${svgI('<path d="M12 5v14M5 12h14"/>', 18)}<span>Ajouter</span><input type="file" accept="image/*" multiple class="vh" id="fs-file"></label></div></div>
+        <div class="full fi-acts"><button type="button" class="btn primary" id="fs-save">Enregistrer</button>${on && sh.prix > 0 ? `<a class="btn" href="${SHOP_URL}?article=${encodeURIComponent(t._id)}" target="_blank" rel="noopener">Voir dans la boutique ↗</a>` : ''}<span class="hint" id="fs-say" aria-live="polite"></span></div>
+      </div></section>`;
+    box.dataset.id = t._id;
+  }
+  async function ficheShopSave(t, patch) {
+    const d = strip(t); const sh = { ...(d.shop || {}) };
+    Object.assign(sh, patch);
+    if (sh.on && !sh.depuis) sh.depuis = todayISO();
+    d.shop = sh;
+    await S.col.doc(t._id).set(d); SH.pubAt = 0;
+  }
+  $('fiche').addEventListener('change', async e => {
+    const t = S.raw.find(x => x._id === FI.id); if (!t) return;
+    if (e.target.id === 'fs-on') {
+      const on = e.target.checked; $('fs-body').hidden = !on;
+      if (!on && t.shop && t.shop.on) { await ficheShopSave(t, { on: false }); toast('Retiré de la boutique'); }
+      return;
+    }
+    if (e.target.id === 'fs-file') {
+      const files = [...e.target.files].slice(0, 8); if (!files.length) return;
+      const say = $('fs-say'); say.textContent = `Envoi de ${files.length} photo${files.length > 1 ? 's' : ''}…`;
+      const cur = (t.shop && Array.isArray(t.shop.photos)) ? t.shop.photos.slice() : [], dr2 = fsDraft(t._id);
+      try { for (const f of files) cur.push(await shopUpload(f, t._id)); await ficheShopSave(t, { photos: cur.slice(0, 8) }); FI.shopDraft = dr2; toast('Photos ajoutées ✓'); setTimeout(() => renderFiche(true), 60); }
+      catch (err) { say.textContent = err.message || 'Envoi impossible'; }
+    }
+  });
+  $('fiche').addEventListener('click', async e => {
+    const t = S.raw.find(x => x._id === FI.id); if (!t) return;
+    const p = e.target.closest('[data-fs-p]'); if (p) { $('fs-prix').value = p.dataset.fsP; return; }
+    const del = e.target.closest('[data-fs-del]');
+    if (del) { const ph = (t.shop.photos || []).slice(); const [u] = ph.splice(+del.dataset.fsDel, 1); const dr0 = fsDraft(t._id); await ficheShopSave(t, { photos: ph }); shopDelPhoto(u); FI.shopDraft = dr0; setTimeout(() => renderFiche(true), 60); return; }
+    const fst = e.target.closest('[data-fs-first]');
+    if (fst) { const ph = (t.shop.photos || []).slice(); const [u] = ph.splice(+fst.dataset.fsFirst, 1); ph.unshift(u); const dr1 = fsDraft(t._id); await ficheShopSave(t, { photos: ph }); FI.shopDraft = dr1; setTimeout(() => renderFiche(true), 60); return; }
+    if (e.target.closest('#fs-save')) {
+      const prix = cents(num($('fs-prix').value)), rem = remOfT(t), q = Math.max(1, Math.min(rem || 1, Math.round(num($('fs-qte').value) || 1)));
+      if (!(prix > 0)) { $('fs-say').textContent = 'Indique un prix.'; $('fs-prix').focus(); return; }
+      if (!rem) { $('fs-say').textContent = 'Plus aucun exemplaire en stock.'; return; }
+      try { await ficheShopSave(t, { on: true, prix, qte: q, titre: $('fs-titre').value.trim().slice(0, 120), etat: $('fs-etat').value, desc: $('fs-desc').value.trim().slice(0, 3000) });
+        toast('En vente sur la boutique ✓'); setTimeout(() => renderFiche(true), 60); } catch (err) { toast('Pas enregistré', true); }
+    }
+  });
+
+  // ---- Onglet « Boutique »
+  function shopKpis() {
+    const items = onShop().map(t => ({ t, rem: Math.min(remOfT(t), t.shop.qte > 0 ? t.shop.qte : 99) })).filter(x => x.rem > 0);
+    const cmds = of('commande'), todo = cmds.filter(c => c.statut === 'payee');
+    const k = NOWK, v = of('tcg').filter(t => t.sens === 'vente' && t.plateforme === 'Boutique' && mkey(t.date) === k);
+    return { items, n: items.reduce((s, x) => s + x.rem, 0), val: cents(items.reduce((s, x) => s + x.rem * x.t.shop.prix, 0)), todo, cmds, ca: cents(v.reduce((s, t) => s + (t.brut || t.montant), 0)), marge: cents(v.filter(t => typeof t.cout === 'number').reduce((s, t) => s + t.montant - t.cout, 0)) };
+  }
+  var ST_L = { payee: ['À expédier', 'out'], expediee: ['Expédiée', 'on'], remboursee: ['Remboursée', ''], remboursee_partiel: ['Remboursée en partie', ''], annulee: ['Annulée', ''] };
+  function renderShop() {
+    const box = $('p-boutique'); if (!box || !SH) return;   // module pas encore prêt (démarrage) : le prochain rendu s'en charge
+    const s = shopSet(), K = shopKpis(), pub = SH.pub;
+    const avail = new Map(((pub && pub.items) || []).map(i => [i.id, i]));
+    const cmds = K.cmds.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).filter(c => SH.filt === 'all' || c.statut === 'payee');
+    const notIn = of('tcg').filter(t => t.sens === 'achat' && !(t.shop && t.shop.on) && remOfT(t) > 0 && (!SH.q || fold(t.libelle || '').includes(fold(SH.q))));
+    box.innerHTML = `
+      <div class="shop-head bal-box"><div class="shop-h1"><div><h3>${nEsc(s.nom)}</h3><a class="linkbtn" href="${SHOP_URL}" target="_blank" rel="noopener">${SHOP_URL.replace('https://', '')}</a></div>
+        <div class="fi-acts"><button type="button" class="btn" data-sh="copy">Copier le lien</button><a class="btn" href="${SHOP_URL}" target="_blank" rel="noopener">Ouvrir ↗</a></div></div>
+        ${sw('sh-open', s.ouverte !== false, 'Boutique ouverte', s.ouverte !== false ? 'Les visiteurs peuvent acheter' : 'Fermée : la vitrine affiche un message, plus aucun achat possible')}
+        ${pub && pub.ok && pub.paiement === false ? '<p class="msg">Paiement pas encore branché : ajoute la clé Stripe dans Supabase (voir le guide en bas de cette page).</p>' : ''}
+        <div class="stats"><div class="stat"><div class="lbl">En vente</div><div class="v">${K.n}</div><div class="s">${K.items.length} article${K.items.length > 1 ? 's' : ''} · ${eur(K.val)}</div></div>
+        <div class="stat"><div class="lbl">À expédier</div><div class="v">${K.todo.length}</div><div class="s">commande${K.todo.length > 1 ? 's' : ''} payée${K.todo.length > 1 ? 's' : ''}</div></div>
+        <div class="stat"><div class="lbl">Ventes ce mois</div><div class="v">${eur(K.ca)}</div><div class="s">marge ${eur(K.marge)}</div></div></div></div>
+      <div class="bal-box"><div class="vt-list-h"><h3>Commandes</h3><div class="filters" role="group" aria-label="Commandes à afficher"><button type="button" class="fchip" data-shf="todo" aria-pressed="${SH.filt === 'todo'}">À expédier <span class="n">${K.todo.length}</span></button><button type="button" class="fchip" data-shf="all" aria-pressed="${SH.filt === 'all'}">Toutes <span class="n">${K.cmds.length}</span></button></div></div>
+        ${cmds.length ? `<ul class="sh-list">${cmds.map(c => `<li><button type="button" class="sh-row" data-cmd="${nEsc(c._id)}"><span class="sh-n">${nEsc(c.num || '')}</span><span class="sh-t"><b>${nEsc((c.client && (c.client.nom || c.client.email)) || 'Client')}</b><small>${nEsc(new Date(c.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }))} · ${(c.lignes || []).map(l => nEsc(l.titre)).join(', ')}</small></span><span class="sh-a"><b>${eur(c.total)}</b><span class="pill ${(ST_L[c.statut] || ['', ''])[1]}">${(ST_L[c.statut] || [c.statut])[0]}</span></span></button></li>`).join('')}</ul>`
+          : `<p class="hint">${SH.filt === 'todo' ? 'Aucune commande à expédier.' : 'Pas encore de commande. Partage le lien de ta boutique !'}</p>`}</div>
+      <div class="bal-box"><h3>En vente <span class="num" style="font-size:.85rem;color:var(--muted)">${K.items.length}</span></h3>
+        ${K.items.length ? `<ul class="sh-list">${K.items.map(x => { const a = avail.get(x.t._id); const ph = (x.t.shop.photos && x.t.shop.photos[0]) || (Array.isArray(x.t.img) && x.t.img[0]) || '';
+          return `<li><button type="button" class="sh-row" data-fiche="${nEsc(x.t._id)}"><span class="sh-img">${ph ? `<img src="${nEsc(ph)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : svgI(N_ICON.stock, 16)}</span><span class="sh-t"><b>${nEsc(x.t.shop.titre || x.t.libelle)}</b><small>${x.rem} en vente${a && a.reserve ? ' · réservé en ce moment' : ''}${x.t.shop.photos && x.t.shop.photos.length ? '' : ' · sans photo'}</small></span><span class="sh-a"><b>${eur(x.t.shop.prix)}</b></span></button></li>`; }).join('')}</ul>`
+          : '<p class="hint">Rien en vente : choisis des articles ci-dessous, ou ouvre la fiche d’un article (bouton « Fiche ») → Boutique.</p>'}</div>
+      <div class="bal-box"><h3>Mettre en vente</h3><input type="search" id="sh-q" placeholder="Chercher dans ton stock…" value="${nEsc(SH.q)}" autocomplete="off">
+        ${notIn.length ? `<ul class="sh-list">${notIn.slice(0, 40).map(t => `<li><button type="button" class="sh-row" data-sell="${nEsc(t._id)}"><span class="sh-img">${Array.isArray(t.img) && t.img[0] ? `<img src="${nEsc(t.img[0])}" alt="" loading="lazy" referrerpolicy="no-referrer">` : svgI(N_ICON.stock, 16)}</span><span class="sh-t"><b>${nEsc(t.libelle)}</b><small>${gameName(t.jeu)} · ${remOfT(t)} en stock${marketOf(t) ? ' · marché ' + eur(marketOf(t)) : ''}</small></span><span class="sh-a"><span class="linkbtn">Mettre en vente</span></span></button></li>`).join('')}</ul>${notIn.length > 40 ? `<p class="hint">… et ${notIn.length - 40} autres : affine la recherche.</p>` : ''}` : '<p class="hint">Aucun autre article en stock.</p>'}</div>
+      <details class="bal-box sh-set" ${SH.setOpen ? 'open' : ''}><summary><h3>Réglages de la boutique</h3></summary>
+        <div class="fs-grid">
+          <label>Nom<input id="ss-nom" maxlength="60" value="${nEsc(s.nom)}"></label><label>Slogan<input id="ss-slogan" maxlength="90" value="${nEsc(s.slogan)}"></label>
+          <label>Instagram (sans @)<input id="ss-insta" maxlength="40" value="${nEsc(s.insta)}" autocapitalize="off"></label><label>E-mail de contact<input id="ss-email" type="email" maxlength="120" value="${nEsc(s.email)}"></label>
+          <div class="full"><p class="lbl">Logo</p><div class="fs-ph">${s.logo ? `<figure><img src="${nEsc(s.logo)}" alt=""><button type="button" data-ss-logo-del aria-label="Retirer le logo">${svgI('<path d="M18 6 6 18M6 6l12 12"/>', 14)}</button></figure>` : ''}<label class="fs-add">${svgI('<path d="M12 5v14M5 12h14"/>', 18)}<span>${s.logo ? 'Changer' : 'Ajouter'}</span><input type="file" accept="image/*" class="vh" id="ss-logo"></label></div></div>
+          <label class="full">Infos, livraison et retours<textarea id="ss-infos" rows="4" maxlength="4000" placeholder="Envoi sous 48 h, cartes protégées (sleeve + toploader)…">${nEsc(s.infos)}</textarea></label>
+          <div class="full"><p class="lbl">Modes de livraison</p><div class="ss-liv" id="ss-liv">${s.livraisons.map((l, i) => `<div class="ss-l" data-i="${i}"><input data-l="nom" value="${nEsc(l.nom)}" placeholder="Nom" maxlength="60"><input data-l="prix" type="number" step="0.01" min="0" value="${l.prix}" aria-label="Prix"><input data-l="delai" value="${nEsc(l.delai || '')}" placeholder="Délai" maxlength="60"><label class="chk"><input type="checkbox" data-l="adresse" ${l.adresse !== false ? 'checked' : ''}> adresse</label><button type="button" class="linkbtn" data-l-del="${i}" style="color:var(--bad)">Retirer</button></div>`).join('')}</div>
+            <button type="button" class="btn" data-ss="liv-add">Ajouter un mode</button></div>
+          <label>Pays de livraison<input id="ss-pays" value="${nEsc((s.pays || []).join(', '))}" placeholder="FR, BE, CH" autocapitalize="characters"></label>
+          <label>Frais Stripe estimés<span class="ss-fr"><input id="ss-fpct" type="number" step="0.01" min="0" value="${s.fraisPct}" aria-label="Pourcentage"> % + <input id="ss-ffix" type="number" step="0.01" min="0" value="${s.fraisFixe}" aria-label="Fixe"> €</span></label>
+          <p class="hint full">Les frais réels de chaque paiement sont repris de Stripe quand la clé le permet ; sinon cette estimation sert au calcul du bénéfice.</p>
+          <div class="full fi-acts"><button type="button" class="btn primary" data-ss="save">Enregistrer les réglages</button><span class="hint" id="ss-say" aria-live="polite"></span></div></div></details>
+      <details class="bal-box"><summary><h3>Brancher le paiement Stripe</h3></summary><ol class="hint sh-guide">
+        <li>Stripe → <b>Developers → API keys → Create secret key</b> (permissions personnalisées) : <b>Checkout Sessions</b>, <b>Products</b> et <b>Prices</b> en écriture ; <b>Payment Intents</b>, <b>Charges</b> et <b>Balance</b> en lecture. Rien d’autre.</li>
+        <li>Supabase → Edge Functions → Secrets → <b>STRIPE_API_KEY</b> = cette clé (colle-la toi-même, jamais dans une discussion).</li>
+        <li>Stripe → <b>Workbench → Webhooks → Create an event destination</b> → URL <code>https://xeptwyjpeidmfxqvbpay.supabase.co/functions/v1/stripe</code> → événements <code>checkout.session.completed</code>, <code>checkout.session.async_payment_succeeded</code>, <code>checkout.session.async_payment_failed</code>, <code>checkout.session.expired</code>, <code>charge.refunded</code> (format Snapshot).</li>
+        <li>Copie le secret <code>whsec_…</code> → Supabase → Secrets → <b>STRIPE_WEBHOOK_SECRET</b>.</li></ol></details>`;
+    if (!SH.pub || Date.now() - SH.pubAt > 30000) shopPub().then(p => { if (p && S.tab === 'boutique') { SH.pub = p; renderShopSoft(); } });
+  }
+  let shopSoftT = 0;
+  function renderShopSoft() { clearTimeout(shopSoftT); shopSoftT = setTimeout(() => { const f = document.activeElement && document.activeElement.closest && document.activeElement.closest('#p-boutique'); if (!f) renderShop(); }, 50); }
+  function readShopForm() {
+    const s = shopSet(); const box = $('p-boutique');
+    const liv = [...box.querySelectorAll('.ss-l')].map((r, i) => ({ id: (s.livraisons[i] && s.livraisons[i].id) || 'l' + Date.now().toString(36) + i, nom: r.querySelector('[data-l="nom"]').value.trim().slice(0, 60), prix: cents(num(r.querySelector('[data-l="prix"]').value)), delai: r.querySelector('[data-l="delai"]').value.trim().slice(0, 60), adresse: r.querySelector('[data-l="adresse"]').checked })).filter(l => l.nom);
+    return { ...s, kind: 'boutique', nom: $('ss-nom').value.trim().slice(0, 60) || 'Ma boutique', slogan: $('ss-slogan').value.trim().slice(0, 90), insta: $('ss-insta').value.trim().replace(/^@/, '').slice(0, 40), email: $('ss-email').value.trim().slice(0, 120),
+      infos: $('ss-infos').value.trim().slice(0, 4000), livraisons: liv.length ? liv : s.livraisons, pays: $('ss-pays').value.toUpperCase().split(/[\s,;]+/).filter(p => /^[A-Z]{2}$/.test(p)).slice(0, 40), fraisPct: Math.max(0, num($('ss-fpct').value)), fraisFixe: Math.max(0, num($('ss-ffix').value)) };
+  }
+  async function saveShopSet(d, msg) { const { _id, ...rest } = d; await S.col.doc(SHOP_DOC).set({ ...rest, kind: 'boutique' }); SH.pubAt = 0; if (msg) toast(msg); }
+  $('p-boutique').addEventListener('click', async e => {
+    const b = e.target.closest('[data-sh],[data-shf],[data-cmd],[data-fiche],[data-sell],[data-ss],[data-l-del],[data-ss-logo-del]'); if (!b) return;
+    if (b.dataset.sh === 'copy') { try { await navigator.clipboard.writeText(SHOP_URL); toast('Lien copié ✓'); } catch (err) { toast(SHOP_URL); } return; }
+    if (b.dataset.shf) { SH.filt = b.dataset.shf; renderShop(); return; }
+    if (b.dataset.cmd) { openCommande(b.dataset.cmd); return; }
+    if (b.dataset.fiche) { openFiche(b.dataset.fiche); return; }
+    if (b.dataset.sell) { openFiche(b.dataset.sell); setTimeout(() => { const s = $('fs-on'); if (s && !s.checked) { s.checked = true; $('fs-body').hidden = false; } const sec = $('fi-shop-sec'); if (sec) sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); const p = $('fs-prix'); if (p) p.focus({ preventScroll: true }); }, 80); return; }
+    if (b.dataset.ss === 'liv-add') { SH.setOpen = true; const d = readShopForm(); d.livraisons = d.livraisons.concat([{ id: 'l' + Date.now().toString(36), nom: 'Nouveau mode', prix: 0, delai: '', adresse: true }]); await saveShopSet(d); renderShop(); return; }
+    if (b.dataset.lDel !== undefined) { SH.setOpen = true; const d = readShopForm(); d.livraisons.splice(+b.dataset.lDel, 1); if (!d.livraisons.length) { toast('Garde au moins un mode de livraison', true); return; } await saveShopSet(d); renderShop(); return; }
+    if (b.dataset.ssLogoDel !== undefined) { SH.setOpen = true; const d = shopSet(); const old = d.logo; d.logo = ''; await saveShopSet(d, 'Logo retiré'); shopDelPhoto(old); renderShop(); return; }
+    if (b.dataset.ss === 'save') { SH.setOpen = true; try { await saveShopSet(readShopForm(), 'Réglages de la boutique enregistrés ✓'); $('ss-say').textContent = 'Enregistré ✓'; } catch (err) { $('ss-say').textContent = 'Pas enregistré'; } }
+  });
+  $('p-boutique').addEventListener('change', async e => {
+    if (e.target.id === 'sh-open') { const d = shopSet(); d.ouverte = e.target.checked; await saveShopSet(d, d.ouverte ? 'Boutique ouverte' : 'Boutique fermée'); return; }
+    if (e.target.id === 'ss-logo' && e.target.files[0]) { SH.setOpen = true; try { const u = await shopUpload(e.target.files[0], 'logo'); const d = readShopForm(); const old = d.logo; d.logo = u; await saveShopSet(d, 'Logo enregistré ✓'); if (old) shopDelPhoto(old); renderShop(); } catch (err) { toast(err.message || 'Envoi impossible', true); } }
+  });
+  $('p-boutique').addEventListener('input', e => { if (e.target.id === 'sh-q') { SH.q = e.target.value; clearTimeout(SH.qT); SH.qT = setTimeout(() => { const pos = e.target.selectionStart; renderShop(); const i = $('sh-q'); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (err) { } } }, 200); } });
+  $('p-boutique').addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('sh-set')) SH.setOpen = e.target.open; }, true);
+
+  // ---- Commande : détail, expédition, remboursement
+  let CMD_ID = null;
+  function openCommande(id) {
+    const c = S.raw.find(x => x._id === id && x.kind === 'commande');
+    if (!c) { if (!S.raw.length) { setTimeout(() => openCommande(id), 1500); return; } toast('Commande introuvable (synchronisation en cours ?)', true); return; }
+    CMD_ID = id; $('cmdv').hidden = false; document.body.classList.add('ov-open'); renderCommande();
+    setTimeout(() => { try { $('cm-x').focus({ preventScroll: true }); } catch (e) { } }, 30);
+  }
+  function closeCommande() { CMD_ID = null; $('cmdv').hidden = true; if ($('nset').hidden && $('fiche').hidden) document.body.classList.remove('ov-open'); }
+  function renderCommande() {
+    const c = S.raw.find(x => x._id === CMD_ID); if (!c) { closeCommande(); return; }
+    const ventes = of('tcg').filter(t => t.commande === c._id), marge = cents(ventes.reduce((s, t) => s + (t.montant || 0) - (typeof t.cout === 'number' ? t.cout : 0), 0));
+    const a = c.adresse, adr = a ? [c.client && c.client.nom, a.l1, a.l2, `${a.cp || ''} ${a.ville || ''}`.trim(), a.pays].filter(Boolean).join('\n') : '';
+    const st = ST_L[c.statut] || [c.statut, ''];
+    $('cmdv-in').innerHTML = `<div class="ov-bar"><button type="button" class="btn ov-back" id="cm-x">${svgI('<path d="M15 18l-6-6 6-6"/>')}Retour</button><h2 id="cm-t">Commande ${nEsc(c.num || '')}</h2><span class="pill ${st[1]}">${st[0]}</span></div>
+      <div class="fi-kpi"><div><span>Payé par le client</span><b>${eur(c.total)}</b><small>dont livraison ${eur((c.livraison && c.livraison.prix) || 0)}</small></div>
+        <div><span>Frais Stripe</span><b>${eur(c.frais)}</b><small>${c.fraisReels ? 'réels' : 'estimés'}</small></div>
+        <div><span>Bénéfice</span><b class="${marge >= 0 ? 'pos' : 'neg'}">${marge >= 0 ? '+' : '−'}${eur(Math.abs(marge))}</b><small>${c.coutEnvoi ? 'envoi ' + eur(c.coutEnvoi) + ' compris' : 'hors coût d’envoi'}</small></div>
+        <div><span>Date</span><b>${nEsc(new Date(c.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }))}</b><small>${nEsc(new Date(c.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }))}</small></div></div>
+      <section class="ns-sec"><h3>Articles</h3><ul class="fi-hist">${(c.lignes || []).map(l => `<li><span>${l.q > 1 ? l.q + ' × ' : ''}${nEsc(l.titre)}</span><b>${eur(l.pu * l.q)}</b></li>`).join('')}<li><span>${nEsc((c.livraison && c.livraison.nom) || 'Livraison')}</span><b>${eur((c.livraison && c.livraison.prix) || 0)}</b></li></ul></section>
+      <section class="ns-sec"><h3>Client</h3><p class="cm-adr">${nEsc(adr || (c.client && c.client.nom) || '—')}</p>
+        <p class="hint">${c.client && c.client.email ? `<a class="linkbtn" href="mailto:${nEsc(c.client.email)}">${nEsc(c.client.email)}</a>` : ''}${c.client && c.client.tel ? ` · <a class="linkbtn" href="tel:${nEsc(c.client.tel)}">${nEsc(c.client.tel)}</a>` : ''}</p>
+        ${adr ? '<div class="fi-acts"><button type="button" class="btn" data-cm="copy">Copier l’adresse</button></div>' : ''}</section>
+      ${c.statut === 'payee' ? `<section class="ns-sec"><h3>Expédition</h3><div class="fs-grid"><label>Transporteur<input id="cm-tr" placeholder="La Poste, Mondial Relay…" value="${nEsc(c.transporteur || '')}"></label><label>Numéro de suivi<input id="cm-suivi" value="${nEsc(c.suivi || '')}" autocapitalize="characters"></label>
+          <label>Coût de l’envoi (€)<input id="cm-cout" type="number" inputmode="decimal" step="0.01" min="0" value="${c.coutEnvoi || ''}" placeholder="pour un bénéfice exact"></label></div>
+          <div class="fi-acts"><button type="button" class="btn primary" data-cm="ship">Marquer comme expédiée</button></div></section>`
+        : c.statut === 'expediee' ? `<section class="ns-sec"><h3>Expédition</h3><p>${nEsc(c.transporteur || 'Envoyée')}${c.suivi ? ' · suivi ' + nEsc(c.suivi) : ''} · le ${nEsc(new Date(c.expedieeLe || c.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }))}</p><div class="fi-acts"><button type="button" class="btn" data-cm="unship">Annuler « expédiée »</button></div></section>` : ''}
+      <section class="ns-sec"><h3>Paiement</h3><p class="hint">Pour rembourser, passe par Stripe : la commande se met à jour toute seule (vente annulée et article remis en boutique si elle n’était pas encore expédiée).</p>
+        <div class="fi-acts">${c.pi ? `<a class="btn" href="https://dashboard.stripe.com/payments/${encodeURIComponent(c.pi)}" target="_blank" rel="noopener">Voir le paiement dans Stripe ↗</a>` : ''}</div>
+        ${c.remb ? `<p class="hint">Remboursé : ${eur(c.remb)}${c.remisEnStock ? ' · articles remis en stock' : ''}.</p>` : ''}</section>`;
+  }
+  $('cmdv').addEventListener('click', async e => {
+    const c = S.raw.find(x => x._id === CMD_ID); if (!c) return;
+    if (e.target.closest('#cm-x')) { closeCommande(); return; }
+    const b = e.target.closest('[data-cm]'); if (!b) return;
+    if (b.dataset.cm === 'copy') { const a = c.adresse; const t = [c.client && c.client.nom, a.l1, a.l2, `${a.cp || ''} ${a.ville || ''}`.trim(), a.pays].filter(Boolean).join('\n'); try { await navigator.clipboard.writeText(t); toast('Adresse copiée ✓'); } catch (err) { toast('Copie impossible', true); } return; }
+    if (b.dataset.cm === 'ship' || b.dataset.cm === 'unship') {
+      const ship = b.dataset.cm === 'ship', d = strip(c), cout = ship ? cents(num($('cm-cout').value)) : 0;
+      if (ship) Object.assign(d, { statut: 'expediee', transporteur: $('cm-tr').value.trim().slice(0, 60), suivi: $('cm-suivi').value.trim().slice(0, 80), expedieeLe: new Date().toISOString(), coutEnvoi: cout || undefined });
+      else { d.statut = 'payee'; delete d.expedieeLe; }
+      // Le coût d'envoi entre dans le prix de revient de la première vente (bénéfice exact)
+      const v0 = of('tcg').find(t => t.commande === c._id);
+      const prev = c.coutEnvoi || 0, next = ship ? cout : 0;
+      try {
+        await S.col.doc(c._id).set(JSON.parse(JSON.stringify(d)));
+        if (v0 && prev !== next) { const dv = strip(v0); dv.cout = cents((typeof dv.cout === 'number' ? dv.cout : 0) - prev + next); dv.cpu = cents(dv.cout / qteOf(dv)); await S.col.doc(v0._id).set(dv); }
+        if (!ship) { const d2 = strip(S.raw.find(x => x._id === c._id)); delete d2.coutEnvoi; await S.col.doc(c._id).set(d2); }
+        toast(ship ? 'Commande marquée comme expédiée ✓' : 'Commande remise « à expédier »');
+      } catch (err) { toast('Pas enregistré', true); }
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('cmdv').hidden) closeCommande(); });
+  (S.onData = S.onData || []).push(() => { if (CMD_ID && !$('cmdv').hidden) renderCommande(); });
+  (S.onData = S.onData || []).push(() => { if (S.tab === 'boutique' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#p-boutique'))) renderShop(); });
 
   $('ns-open-foot').addEventListener('click', openNset);
 

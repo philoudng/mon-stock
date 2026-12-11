@@ -1,5 +1,5 @@
 // Stock Philou — fonctionnement hors connexion. Changer VERSION à chaque mise à jour.
-const VERSION = 'v78';
+const VERSION = 'v79';
 const CACHE = 'monstock-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/logo-32.png', './icons/logo-192.png', './icons/logo-512.png', './icons/logo-apple-180.png', './icons/badge-96.png'];
 
@@ -13,6 +13,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin === location.origin && url.pathname.includes('/boutique/')) return;   // vitrine publique : réseau direct
   // La page : réseau d'abord (pour recevoir les mises à jour), sinon la copie locale
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req.url, { cache: 'no-store' }).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; })
@@ -58,7 +59,7 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil((async () => {
     if (d.id && d.k) { try { await fetch(`${NOTIF_FN}?task=read&id=${encodeURIComponent(d.id)}&k=${encodeURIComponent(d.k)}`, { method: 'POST' }); } catch (_) { /* hors ligne */ } }
     const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    const mine = cs.find(c => c.url.startsWith(self.registration.scope));
+    const mine = cs.find(c => c.url.startsWith(self.registration.scope) && !c.url.includes('/boutique/'));
     if (mine) { try { await mine.focus(); } catch (_) { } mine.postMessage({ type: 'open', url }); return; }
     await self.clients.openWindow(url);
   })());
