@@ -22,7 +22,7 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1206x2622.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1320x2868.png">
 <script>if(location.protocol==="http:"&&location.hostname==="stock.philoudng.fr")location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script>
-<script>try{var C={"":["#f9fafa","#0a0b0c"],"vert":["#f3f5f4","#0f1513"],"philou":["#f8f4f3","#150d0d"],"holo":["#f6f4fb","#100d17"],"ocean":["#f2f5f9","#0a111d"],"or":["#f6f3eb","#0c0b09"],"kraft":["#f3ede2","#15110c"]},F={"holo":"Space+Grotesk:wght@500;700","or":"Fraunces:opsz,wght@9..144,500;9..144,700","kraft":"Bitter:wght@500;700"},P=localStorage.getItem("stock-palette")||"",T=localStorage.getItem("stock-mode"),R=document.documentElement;if(localStorage.getItem("stock-da")!=="2"){if(P)localStorage.removeItem("stock-palette");P="";localStorage.setItem("stock-da","2");}if(!C[P])P="";if(P)R.dataset.palette=P;if(T==="light"||T==="dark")R.dataset.mode=T;else T="";if(F[P]){var l=document.createElement("link");l.rel="stylesheet";l.id="pal-font-"+P;l.href="https://fonts.googleapis.com/css2?family="+F[P]+"&display=swap";document.head.appendChild(l);}if(P||T)document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var d=T?T==="dark":/dark/.test(m.media);m.content=C[P][d?1:0];});}catch(e){}</script>
+<script>try{var C={"":["#f9fafa","#0a0b0c"],"vert":["#f3f5f4","#0f1513"],"philou":["#f8f4f3","#150d0d"],"holo":["#f6f4fb","#100d17"],"ocean":["#f2f5f9","#0a111d"],"or":["#f6f3eb","#0c0b09"],"kraft":["#f3ede2","#15110c"]},F={"holo":"Space+Grotesk:wght@500;700","or":"Fraunces:opsz,wght@9..144,500;9..144,700","kraft":"Bitter:wght@500;700"},P=localStorage.getItem("stock-palette")||"",T=localStorage.getItem("stock-mode"),R=document.documentElement;if(localStorage.getItem("stock-discret")==="1"||localStorage.getItem("stock-discret-auto")==="1")R.setAttribute("data-dz","1");if(localStorage.getItem("stock-da")!=="2"){if(P)localStorage.removeItem("stock-palette");P="";localStorage.setItem("stock-da","2");}if(!C[P])P="";if(P)R.dataset.palette=P;if(T==="light"||T==="dark")R.dataset.mode=T;else T="";if(F[P]){var l=document.createElement("link");l.rel="stylesheet";l.id="pal-font-"+P;l.href="https://fonts.googleapis.com/css2?family="+F[P]+"&display=swap";document.head.appendChild(l);}if(P||T)document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var d=T?T==="dark":/dark/.test(m.media);m.content=C[P][d?1:0];});}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/logo-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/logo-192.png">
@@ -1142,6 +1142,161 @@ body.ov-open{overflow:hidden}
 .stu-saved .linkbtn{text-decoration:none;color:var(--muted);font-size:1rem;padding:0 4px}
 #stu-name{flex:1;min-width:140px;font:inherit;font-size:.88rem;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--fg)}
 .fi-acts .btn.filebtn{display:inline-flex;align-items:center}
+/* ======== v81 · Icônes fines, navigation mobile, « À faire », objectifs repliés, mode discret */
+.ui-i{flex:none;display:inline-block;vertical-align:-.22em}
+.vh81{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Pastille de synchronisation : gabarit fixe, l'état change sans faire bouger l'en-tête */
+.sync-chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:7.6em;height:26px;box-sizing:border-box;padding:0 10px}
+.sync-chip .ui-i{width:14px;height:14px}
+
+/* Bouton œil (mode discret), même gabarit que la cloche */
+.dz-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--fg);cursor:pointer;align-self:center;flex:none;transition:background-color var(--t) var(--ease),border-color var(--t) var(--ease),color var(--t) var(--ease)}
+.dz-btn:hover{border-color:var(--line-strong)}
+.dz-btn[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.dz-btn:focus-visible,.tbar button:focus-visible,.more-in button:focus-visible,.todo button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+/* Mode discret : les montants deviennent un flou neutre, à la même place (aucun décalage) */
+:root{--dz-c:rgba(120,122,126,.75)}
+@supports (color:color-mix(in srgb,red 50%,transparent)){:root{--dz-c:color-mix(in srgb,var(--fg) 55%,transparent)}}
+html[data-dz] .dz{color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:0 0 .5em var(--dz-c)!important;-webkit-user-select:none;user-select:none}
+html[data-dz] :is(input[inputmode="decimal"],input[type="number"][step="0.01"],input[data-money]):not(:focus){color:transparent;-webkit-text-fill-color:transparent;text-shadow:0 0 .5em var(--dz-c)}
+html[data-dz] #studio canvas{filter:blur(14px)}
+@media print{html[data-dz] .dz,html[data-dz] input{color:inherit!important;-webkit-text-fill-color:currentColor;text-shadow:none!important}html[data-dz] #studio canvas{filter:none}}
+
+/* Objectifs : icône fine, objectifs atteints rangés dans une ligne repliable */
+.goal .gemo{width:18px;height:18px;color:var(--muted);font-size:inherit}
+.goal-done{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%}
+.goal-dt{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.82rem;font-weight:500;color:var(--muted);background:none;border:0;padding:3px 0;cursor:pointer;border-radius:6px}
+.goal-dt:hover{color:var(--fg)}
+.goal-dt .ok{color:var(--good)}
+.goal-dt .chev{transition:transform var(--t) var(--ease);color:var(--faint)}
+.goal-dt[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.goal-done .goal-row{padding-left:2px}
+.ico-pick{display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex-basis:100%}
+.ico-pick > span{font-size:.78rem;color:var(--muted);margin-right:2px}
+.ico-pick button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:.78rem;font-weight:500;height:34px;min-width:34px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--muted);cursor:pointer;transition:border-color var(--t) var(--ease),color var(--t) var(--ease),background-color var(--t) var(--ease)}
+.ico-pick button:hover{color:var(--fg);border-color:var(--line-strong)}
+.ico-pick button[aria-pressed="true"]{border-color:var(--fg);background:var(--sunk);color:var(--fg)}
+.ico-pick .auto{padding:0 10px}
+
+/* Bloc « À faire » */
+.todo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 10px}
+.todo[hidden]{display:none}
+.todo-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.todo-h h2{font-size:.9375rem;font-weight:600;letter-spacing:-.011em;margin:0}
+.todo-n{font-size:.72rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted);background:var(--sunk);border-radius:99px;padding:1px 7px}
+.todo-ok{display:flex;align-items:center;gap:8px;margin:2px 0 6px;font-size:.85rem;color:var(--muted)}
+.todo-ok .ui-i{color:var(--good)}
+.todo-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.todo-l li{display:flex;align-items:center;border-top:1px solid var(--line-soft)}
+.todo-l li:first-child{border-top:0}
+.todo-i{flex:1;min-width:0;display:flex;align-items:center;gap:12px;font:inherit;text-align:left;color:var(--fg);background:none;border:0;padding:10px 4px;cursor:pointer;border-radius:8px;transition:background-color var(--t) var(--ease)}
+.todo-i:hover{background:var(--sunk)}
+.todo-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--sunk);color:var(--muted)}
+.todo-ic.hi{color:var(--fg)}
+.todo-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.todo-tx b{font-weight:600;font-size:.875rem;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todo-tx small{font-size:.78rem;color:var(--muted);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todo-go{color:var(--faint)}
+.todo-x{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;background:none;color:var(--faint);border-radius:8px;cursor:pointer}
+.todo-x:hover{color:var(--fg);background:var(--sunk)}
+.todo-more{font:inherit;font-size:.8rem;font-weight:500;color:var(--muted);background:none;border:0;padding:6px 4px 2px;cursor:pointer}
+.todo-more:hover{color:var(--fg)}
+.pill.miss{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+
+/* Les vues Balance, Whatnot et Vinted n'affichent pas l'accueil */
+body:is(.view-bal,.view-wn,.view-vt) .wrap > .todo{display:none!important}
+.dz-opts{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+
+/* Titre des pages ouvertes depuis « Plus » (téléphone) */
+.sec-h{display:none}
+
+/* Barre du bas et feuille « Plus » : téléphone seulement */
+.tbar,.more{display:none}
+@media (max-width:760px){
+  body.tb .views,body.tb .hdr-r .date,body.tb .hdr-r .bell-btn,body.tb .hdr-r .mode-btn{display:none}
+  body.tb header{flex-wrap:nowrap;align-items:center;gap:12px}
+  body.tb header h1{min-width:0;white-space:nowrap}
+  body.tb .hdr-r{flex-wrap:nowrap;gap:8px}
+  body.tb .sync-chip{min-width:0;width:32px;height:32px;padding:0;border-radius:99px}
+  body.tb .sync-chip .sc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  body.tb .sync-chip .ui-i{width:16px;height:16px}
+  body.tb .wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  body.tb .toast{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  body.tb.kb .toast{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+
+  .tbar{position:fixed;left:0;right:0;bottom:0;z-index:82;display:grid;grid-template-columns:repeat(var(--tb-n,5),1fr);padding:5px max(6px,env(safe-area-inset-left,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-right,0px));
+    background:var(--surface);border-top:1px solid var(--line);transition:transform .2s var(--ease)}
+  @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+    .tbar{background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px)}
+  }
+  body:not(.tb) .tbar{display:none}
+  body.kb .tbar{transform:translateY(110%)}
+  body:is(.ov-open,.rep-open) .tbar,body:has(#launch:not([hidden])) .tbar,body:has(#cam:not([hidden])) .tbar{display:none}
+  body.tb .goal{margin-top:0}
+  .tbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;font:inherit;font-size:.6875rem;font-weight:500;letter-spacing:.005em;color:var(--faint);background:none;border:0;padding:3px 0 1px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color var(--t) var(--ease)}
+  .tbar button .ui-i{width:24px;height:24px;stroke-width:1.6;transition:transform .12s var(--ease)}
+  .tbar button:active .ui-i{transform:scale(.92)}
+  .tbar button[aria-current="page"]{color:var(--fg)}
+  .tbar button[aria-current="page"] .ui-i{stroke-width:2}
+  .tbar button[aria-current="page"]::before{content:"";position:absolute;top:-5px;left:50%;width:18px;height:2px;margin-left:-9px;border-radius:0 0 2px 2px;background:var(--fg)}
+  .tb-n{position:absolute;top:1px;left:calc(50% + 5px);min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:99px;background:var(--fg);color:var(--bg);font:600 .625rem/16px var(--f-body);text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--surface)}
+  .tb-n[hidden]{display:none}
+
+  /* Notifications : page au-dessus de la barre (la barre reste visible, onglet actif) */
+  body.tb .np{bottom:calc(58px + env(safe-area-inset-bottom,0px));padding-bottom:0}
+
+  /* Feuille « Plus » */
+  .more{position:fixed;inset:0;z-index:81;display:block}
+  .more[hidden]{display:none}
+  .more-bd{position:absolute;inset:0;background:rgba(10,11,12,.32);animation:ds-fade .18s var(--ease)}
+  .more-in{position:absolute;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 120px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;
+    background:var(--surface);border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:var(--sh-2);padding:8px 12px 12px;outline:none;animation:more-up .2s var(--ease)}
+  @keyframes more-up{from{transform:translateY(12px);opacity:.6}to{transform:none;opacity:1}}
+  .more-grab{width:36px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 8px}
+  .more-g{padding:4px 0 6px}
+  .more-g + .more-g{border-top:1px solid var(--line-soft);margin-top:4px;padding-top:8px}
+  .more-g h3{font-size:.6875rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);margin:2px 8px 4px}
+  .more-in button,.more-in .more-sw{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:46px;font:inherit;font-size:.9375rem;font-weight:500;text-align:left;color:var(--fg);background:none;border:0;border-radius:10px;padding:6px 8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .more-in button:active,.more-in .more-sw:active{background:var(--sunk)}
+  .more-in button[aria-current="page"]{background:var(--sunk)}
+  .more-in .m-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--sunk);color:var(--fg)}
+  .more-in .m-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+  .more-in .m-tx small{font-size:.75rem;font-weight:400;color:var(--muted)}
+  .more-in .m-go{color:var(--faint)}
+  .more-mode{display:flex;align-items:center;gap:12px;padding:6px 8px;min-height:46px}
+  .more-mode .m-tx{font-size:.9375rem;font-weight:500}
+  .more-seg{display:flex;gap:2px;padding:2px;background:var(--sunk);border-radius:9px}
+  .more-in .more-seg button{min-height:0;width:auto;padding:5px 10px;font-size:.8125rem;border-radius:7px;color:var(--muted)}
+  .more-in .more-seg button[aria-pressed="true"]{background:var(--raised);color:var(--fg);box-shadow:var(--sh-1)}
+  body.more-open{overflow:hidden}
+
+  /* Sections : chaque onglet de la barre affiche sa partie de la page */
+  body.tb[data-sec="accueil"] .wrap > :is(.tabs,.panel,.bilan,.foot){display:none!important}
+  body.tb[data-sec="cartes"] .wrap > :is(.goal,.todo,#welcome,#bk-remind,.tiles,.month,.foot){display:none!important}
+  body.tb[data-sec="cartes"] #tabs .tab:not(.is-game){display:none}
+  body.tb[data-sec="cartes"] #tabs{position:sticky;top:0;z-index:5;background:var(--bg);margin-inline:-16px;padding-inline:16px}
+  body.tb[data-sec="tab"] .wrap > :is(.goal,.todo,#welcome,#bk-remind,.tiles,.month,.tabs,.foot){display:none!important}
+  body.tb[data-sec="reglages"] .wrap > :is(.goal,.todo,#welcome,#bk-remind,.tiles,.month,.tabs,.panel,.bilan){display:none!important}
+  body.tb[data-sec="vue"] .wrap > .foot{display:none!important}
+  body.tb .sec-h:not([hidden]){display:flex;align-items:center;gap:6px;margin:-8px 0 -10px}
+  .sec-back{display:inline-flex;align-items:center;gap:2px;font:inherit;font-size:.875rem;font-weight:500;color:var(--muted);background:none;border:0;padding:6px 8px 6px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .sec-back:active{color:var(--fg)}
+  .sec-t{margin:0 0 0 auto;font-size:.875rem;font-weight:600;color:var(--fg)}
+  .sec-h.no-t .sec-t{display:none}
+  body.tb[data-sec="reglages"] .foot{margin-top:0}
+
+  /* Changement de section : apparition courte */
+  .wrap.sec-in > :not(header):not(.np):not(.more):not(.tbar){animation:sec-in .18s var(--ease)}
+  @keyframes sec-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+  .wrap.sec-in > *{animation:none!important}
+  .more-in,.more-bd{animation:none}
+  .tbar{transition:none}
+}
+#bk-remind{display:none!important}
 </style>
 </head>
 <body>
@@ -1161,7 +1316,7 @@ body.ov-open{overflow:hidden}
 <div class="wrap">
   <header>
     <h1><img class="logo" src="icons/logo-192.png" alt="" width="40" height="40">Stock Philou</h1>
-    <span class="hdr-r"><span class="date" id="today"></span><button type="button" class="bell-btn" id="bell-btn" aria-label="Notifications" aria-expanded="false" aria-controls="np" title="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bell-n" id="bell-n" hidden></span></button><button type="button" class="mode-btn" id="mode-btn" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button><button type="button" class="sync-chip" id="sync-chip" hidden></button></span>
+    <span class="hdr-r"><span class="date" id="today"></span><button type="button" class="dz-btn" id="dz-btn" aria-pressed="false" aria-label="Masquer les montants (mode discret)" title="Masquer les montants (mode discret)"><svg class="ui-i" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></button><button type="button" class="bell-btn" id="bell-btn" aria-label="Notifications" aria-expanded="false" aria-controls="np" title="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bell-n" id="bell-n" hidden></span></button><button type="button" class="mode-btn" id="mode-btn" aria-label="Passer en mode sombre" title="Passer en mode sombre"><svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button><button type="button" class="sync-chip" id="sync-chip" hidden></button></span>
   </header>
   <div class="np" id="np" hidden role="dialog" aria-modal="false" aria-labelledby="np-t">
     <div class="np-h"><h2 id="np-t">Notifications</h2>
@@ -1184,7 +1339,9 @@ body.ov-open{overflow:hidden}
     <button type="button" data-view="whatnot" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Whatnot</button>
     <button type="button" data-view="vinted" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Vinted</button>
   </nav>
+  <div class="sec-h" id="sec-h" hidden><button type="button" class="sec-back"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>Plus</button><h2 class="sec-t"></h2></div>
   <div class="goal" id="goal" aria-label="Objectif financier"></div>
+  <section class="todo" id="todo" aria-labelledby="todo-t" hidden></section>
 
   <p class="banner" id="banner" hidden></p>
   <section class="banner welcome" id="welcome" hidden>
@@ -1211,7 +1368,7 @@ body.ov-open{overflow:hidden}
       <span class="m-sum" id="m-sum" hidden></span>
       <button class="btn" id="m-today" type="button">Ce mois-ci</button>
       <button class="btn" id="m-toggle" type="button" aria-expanded="true" aria-controls="m-body">Réduire</button>
-      <button class="btn" id="m-big" type="button" aria-pressed="false"><span aria-hidden="true">⤢</span> Agrandir</button>
+      <button class="btn" id="m-big" type="button" aria-pressed="false"><svg class="ui-i" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg> Agrandir</button>
     </div>
     <div class="m-kpis" id="m-kpis" aria-label="Chiffres du mois"></div>
     <div class="chips" id="m-chips"></div>
@@ -1290,7 +1447,7 @@ body.ov-open{overflow:hidden}
         <button type="button" id="s-vente" aria-pressed="false">Vente</button>
       </div>
       <div class="scan" id="scan-box">
-        <button type="button" class="btn" id="scan-cam"><span aria-hidden="true">📷</span> Scanner une carte</button>
+        <button type="button" class="btn" id="scan-cam"><svg class="ui-i" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg> Scanner une carte</button>
         <label class="linkish" for="scan-file" id="scan-pick">ou importer une photo</label>
         <input type="file" id="scan-file-cam" class="vh" accept="image/*" capture="environment" aria-label="Prendre une photo de la carte">
         <input type="file" id="scan-file" class="vh" accept="image/*" aria-label="Importer une photo de la carte">
@@ -1601,6 +1758,13 @@ body.ov-open{overflow:hidden}
       </div>
       <p class="hint">Auto suit le réglage clair/sombre du téléphone ou de l’ordinateur. Le bouton soleil/lune en haut de page bascule aussi d’un mode à l’autre.</p>
     </section>
+    <section class="backup" aria-label="Confidentialité">
+      <div class="bk-row"><strong>Confidentialité</strong><span class="hint">Le mode discret masque les montants à l’écran. C’est une protection visuelle : tes données ne changent pas.</span></div>
+      <div class="dz-opts">
+        <label class="vt-sw"><input type="checkbox" class="dz-sw" id="foot-dz"><span class="vt-sw-k" aria-hidden="true"></span><span class="vt-sw-t"><b>Mode discret</b><small>Aussi avec l’œil en haut de page</small></span></label>
+        <label class="vt-sw"><input type="checkbox" id="dz-auto"><span class="vt-sw-k" aria-hidden="true"></span><span class="vt-sw-t"><b>L’activer à chaque ouverture</b><small>Les montants restent masqués tant que tu ne les affiches pas</small></span></label>
+      </div>
+    </section>
     <section class="backup acct" id="acct" aria-label="Compte en ligne">
       <div class="bk-row"><strong>Compte en ligne</strong><span class="hint" id="ac-state"></span></div>
       <div class="ac-box" id="ac-setup" hidden>
@@ -1666,8 +1830,9 @@ body.ov-open{overflow:hidden}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 80 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 81 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v81</span><span>Nouvelle navigation sur téléphone : une barre en bas (Accueil, Stock, Boutique, Notifications, Plus), une section par onglet qui garde ta position de défilement, les licences regroupées dans Stock avec un sélecteur, et une feuille « Plus » (Trésorerie, Abonnements, Bilan, Balance, Whatnot, Vinted, thème, réglages). Accueil plus calme : les objectifs atteints sont rangés dans une ligne repliable et un bloc « À faire » liste ce qui demande une action (commandes à expédier, alertes de prix, synchronisation, paiements en attente, fiches à compléter, sauvegarde), chaque ligne mène au bon endroit. Filtre « À compléter » dans les registres. Icônes fines à la place des emojis. Mode discret (œil en haut de page) : tous les montants sont masqués à l’écran, sans décalage, avec l’option de l’activer à chaque ouverture.</span></li>
         <li><span class="v">v80</span><span>Studio Instagram : un visuel prêt à poster en un clic depuis la fiche d’un article (bouton « Visuel Insta ») ou pour tous les articles en boutique d’un coup. Formats carré 1080 × 1080, portrait 1080 × 1350 et story 1080 × 1920 ; 4 modèles sobres (Épuré, Vitrine, Étiquette, Nuit) ; photo, titre, caractéristiques, prix, statut (disponible, réservé, vendu), logo, compte Instagram et appel à l’action modifiables ou masquables ; couleurs, fond uni ou photo floutée, 4 polices ; aperçu en direct ; modèles enregistrés ; téléchargement PNG ou JPEG haute qualité (sur téléphone : partage direct vers Photos ou Instagram) ; légende suggérée avec les bons hashtags.</span></li>
         <li><span class="v">v79</span><span>Boutique en ligne publique sur stock.philoudng.fr/boutique/ (lien à mettre dans ta bio Instagram) : vitrine sobre avec recherche, catégories, tri, fiche produit avec photos, panier et paiement Stripe. Chaque article se met en vente depuis sa fiche (prix, quantité, état, description, photos depuis le téléphone) ; disponibilité affichée toute seule, article réservé pendant le paiement (impossible de vendre deux fois le dernier exemplaire), épuisés retirés d’office. Paiement confirmé par Stripe : vente enregistrée, stock mis à jour, bénéfice réel calculé avec les frais Stripe et le coût d’envoi, commande « à expédier » avec l’adresse du client, notification. Remboursement fait dans Stripe : vente annulée et article remis en boutique s’il n’était pas parti. Nouvel onglet « Boutique » : lien, commandes, articles en vente, mise en vente rapide, réglages (nom, logo, Instagram, infos, modes de livraison, pays, frais).</span></li>
         <li><span class="v">v78</span><span>Notifications : une cloche en haut à droite avec le nombre de non lues, et un centre pour tout retrouver (filtres par catégorie, date et importance, lu ou non lu, archives, suppression ; un appui ouvre la page concernée). Alertes de prix automatiques sur tes cartes (hausse ou baisse de 20 % en 7 jours par défaut, d’après la tendance Cardmarket relevée chaque matin ou tes cotes), prix visé et prix de rachat par carte, valeur du stock, mouvements du marché, articles qui dorment, infos manquantes, stock faible, achats remboursés, objectifs atteints, récap de la semaine, problèmes de synchronisation ou d’intégration. Réglages complets : chaque type activable, canaux au choix (appli, push, Discord, e-mail), tout de suite ou en récap groupé, importance, seuils, heures calmes, pause « Ne pas déranger », délai entre deux alertes identiques. Notifications push sur iPhone (appli installée) et Android, même appli fermée, avec pastille sur l’icône, appareils gérables et notification de test. Nouvelle fiche article (bouton « Fiche ») : valeur dans le temps, plus-value, réglages et historique des alertes.</span></li>
@@ -1750,10 +1915,58 @@ body.ov-open{overflow:hidden}
     </details>
   </footer>
 </div>
+<nav class="tbar" id="tbar" aria-label="Navigation principale">
+  <button type="button" data-tb="accueil"><svg class="ui-i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Accueil</span></button>
+  <button type="button" data-tb="cartes"><svg class="ui-i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg><span>Stock</span></button>
+  <button type="button" data-tb="boutique"><svg class="ui-i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg><span>Boutique</span></button>
+  <button type="button" data-tb="notifs" aria-controls="np"><svg class="ui-i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><span>Notifications</span><b class="tb-n" id="tb-n" hidden></b></button>
+  <button type="button" data-tb="plus" aria-controls="more"><svg class="ui-i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M17 12h.01"/><path d="M12 12h.01"/><path d="M7 12h.01"/></svg><span>Plus</span></button>
+</nav>
+<div class="more" id="more" hidden>
+  <div class="more-bd" data-more-x></div>
+  <div class="more-in" role="dialog" aria-modal="true" aria-label="Plus" tabindex="-1">
+    <div class="more-grab" aria-hidden="true"></div>
+    <div class="more-g"><h3>Gestion</h3>
+      <button type="button" data-go="tresorerie"><span class="m-ic"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span class="m-tx">Trésorerie<small>Comptes et soldes</small></span><svg class="ui-i m-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" data-go="abonnements"><span class="m-ic"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><span class="m-tx">Abonnements et dépenses<small>Mensuels, annuels, achats ponctuels</small></span><svg class="ui-i m-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" data-go="bilan"><span class="m-ic"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><span class="m-tx">Bilan<small>Par jeu et par année, rapport imprimable</small></span><svg class="ui-i m-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <div class="more-g"><h3>Outils</h3>
+      <button type="button" data-go="balance"><span class="m-ic"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg></span><span class="m-tx">Balance<small>Peser tes boosters</small></span><svg class="ui-i m-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" data-go="whatnot"><span class="m-ic"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></svg></span><span class="m-tx">Whatnot<small>Lives et statistiques</small></span><svg class="ui-i m-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" data-go="vinted"><span class="m-ic"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><span class="m-tx">Vinted<small>Annonces et ventes</small></span><svg class="ui-i m-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button type="button" data-act="studio"><span class="m-ic"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><span class="m-tx">Visuels Instagram<small>Pour les articles en boutique</small></span><svg class="ui-i m-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <div class="more-g"><h3>Préférences</h3>
+      <label class="vt-sw more-sw"><span class="m-ic"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></span><span class="m-tx">Mode discret<small>Masque les montants à l’écran</small></span><input type="checkbox" class="dz-sw" id="more-dz"><span class="vt-sw-k" aria-hidden="true"></span></label>
+      <div class="more-mode"><span class="m-ic"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg></span><span class="m-tx">Thème</span><span class="more-seg" role="group" aria-label="Thème"><button type="button" data-mmode="">Auto</button><button type="button" data-mmode="light">Clair</button><button type="button" data-mmode="dark">Sombre</button></span></div>
+      <button type="button" data-go="reglages"><span class="m-ic"><svg class="ui-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></span><span class="m-tx">Réglages<small>Apparence, compte, sauvegarde, notifications</small></span><svg class="ui-i m-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
   const $ = id => document.getElementById(id);
+  // ======== v81 · Icônes vectorielles fines (Lucide, licence ISC © Lucide Contributors, https://lucide.dev)
+  var ICN = {"house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","circle-ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M17 12h.01\"/><path d=\"M12 12h.01\"/><path d=\"M7 12h.01\"/>","wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","repeat":"<path d=\"m17 2 4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"m7 22-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","radio":"<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\"/><path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\"/><path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\"/><path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","sun-moon":"<path d=\"M12 2v2\"/><path d=\"M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715\"/><path d=\"M16 12a4 4 0 0 0-4-4\"/><path d=\"m19 5-1.256 1.256\"/><path d=\"M20 12h2\"/>","download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","file-up":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 12v6\"/><path d=\"m15 15-3-3-3 3\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","chevron-up":"<path d=\"m18 15-6-6-6 6\"/>","chevron-left":"<path d=\"m15 18-6-6 6-6\"/>","arrow-up-right":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","shopping-bag":"<path d=\"M16 10a4 4 0 0 1-8 0\"/><path d=\"M3.103 6.034h17.794\"/><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/>","receipt":"<path d=\"M12 17V7\"/><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","credit-card":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/><path d=\"M6 14h2\"/>","package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","cloud":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9\"/>","cloud-off":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>","cloud-check":"<path d=\"m17 15-5.5 5.5L9 18\"/><path d=\"M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327\"/>","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","trending-down":"<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>","image-off":"<line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"/><path d=\"M10.41 10.41a2 2 0 1 1-2.83-2.83\"/><line x1=\"13.5\" x2=\"6\" y1=\"13.5\" y2=\"21\"/><line x1=\"18\" x2=\"21\" y1=\"12\" y2=\"15\"/><path d=\"M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59\"/><path d=\"M21 15V5a2 2 0 0 0-2-2H9\"/>","link":"<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","undo-2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\"/>","trash":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>","restore":"<path d=\"M12 13v8\"/><path d=\"M20 8v11a2 2 0 0 1-2 2h-2\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h2\"/><path d=\"m9 16 3-3 3 3\"/><rect x=\"2\" y=\"3\" width=\"20\" height=\"5\" rx=\"1\"/>","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","percent":"<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","list":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","grid-2x2":"<path d=\"M12 3v18\"/><path d=\"M3 12h18\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>","grid-3x3":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>","list-filter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","arrow-up-down":"<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>","square-check":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","square":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>","fingerprint":"<path d=\"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4\"/><path d=\"M14 13.12c0 2.38 0 6.38-1 8.88\"/><path d=\"M17.29 21.02c.12-.6.43-2.3.5-3.02\"/><path d=\"M2 12a10 10 0 0 1 18-6\"/><path d=\"M2 16h.01\"/><path d=\"M21.8 16c.2-2 .131-5.354 0-6\"/><path d=\"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2\"/><path d=\"M8.65 22c.21-.66.45-1.32.57-2\"/><path d=\"M9 6.8a6 6 0 0 1 9 5.2v2\"/>","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","lock-open":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 9.9-1\"/>","key-round":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","smartphone":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","laptop":"<path d=\"M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z\"/><path d=\"M20.054 15.987H3.946\"/>","log-out":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","piggy-bank":"<path d=\"M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z\"/><path d=\"M16 10h.01\"/><path d=\"M2 8v1a2 2 0 0 0 2 2h1\"/>","car":"<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>","moto":"<path d=\"m18 14-1-3\"/><path d=\"m3 9 6 2a2 2 0 0 1 2-2h2a2 2 0 0 1 1.99 1.81\"/><path d=\"M8 17h3a1 1 0 0 0 1-1 6 6 0 0 1 6-6 1 1 0 0 0 1-1v-.75A5 5 0 0 0 17 5\"/><circle cx=\"19\" cy=\"17\" r=\"3\"/><circle cx=\"5\" cy=\"17\" r=\"3\"/>","velo":"<path d=\"M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17\"/><circle cx=\"16\" cy=\"5\" r=\"1\" fill=\"currentColor\"/><circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/>","plane":"<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2\"/>","gamepad-2":"<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"/><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"/><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"/><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"/><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5\"/>","watch":"<path d=\"M12 10v2.2l1.6 1\"/><path d=\"m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05\"/><path d=\"m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/>","gem":"<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/><path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/><path d=\"M2 9h20\"/>","life-buoy":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>","spade":"<path d=\"M12 18v4\"/><path d=\"M2 14.499a5.5 5.5 0 0 0 9.591 3.675.6.6 0 0 1 .818.001A5.5 5.5 0 0 0 22 14.5c0-2.29-1.5-4-3-5.5l-5.492-5.312a2 2 0 0 0-3-.02L5 8.999c-1.5 1.5-3 3.2-3 5.5\"/>","graduation-cap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","gift":"<path d=\"M12 7v14\"/><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"/><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"/>","footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","shirt":"<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23\"/>","tv":"<path d=\"m17 2-5 5-5-5\"/><rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\"/>","guitar":"<path d=\"m11.9 12.1 4.514-4.514\"/><path d=\"M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z\"/><path d=\"m6 16 2 2\"/><path d=\"M8.23 9.85A3 3 0 0 1 11 8a5 5 0 0 1 5 5 3 3 0 0 1-1.85 2.77l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4 6 6 0 0 1-6-6 4 4 0 0 1 4-4 2 2 0 0 0 1.85-1.23z\"/>","dog":"<path d=\"M11.25 16.25h1.5L12 17z\"/><path d=\"M16 14v.5\"/><path d=\"M4.42 11.247A13.2 13.2 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.7 11.7 0 0 0-.493-3.309\"/><path d=\"M8 14v.5\"/><path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.5 7.5 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>","cat":"<path d=\"M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7s4.72.23 6.5 2.23A9 9 0 0 1 12 5\"/><path d=\"M8 14v.5\"/><path d=\"M16 14v.5\"/><path d=\"M11.25 16.25h1.5L12 17z\"/>","baby":"<path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/><path d=\"M15 12h.01\"/><path d=\"M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/><path d=\"M9 12h.01\"/>","dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","ticket":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M13 5v2\"/><path d=\"M13 17v2\"/><path d=\"M13 11v2\"/>","utensils":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\"/>","sofa":"<path d=\"M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3\"/><path d=\"M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/><path d=\"M4 18v2\"/><path d=\"M20 18v2\"/><path d=\"M12 4v9\"/>","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","briefcase":"<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/>","coins":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>","banknote":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>","landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","scan-line":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 12h10\"/>","mail":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","calendar":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/>","calendar-clock":"<path d=\"M16 2v3\"/><path d=\"M17 15.5v1.7l1 .625\"/><path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\"/><path d=\"M3 9h9.873\"/><path d=\"M8 2v3\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/>","maximize-2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","minimize-2":"<path d=\"m14 10 7-7\"/><path d=\"M20 10h-6V4\"/><path d=\"m3 21 7-7\"/><path d=\"M4 14h6v6\"/>","external-link":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","command":"<path d=\"M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3\"/>","corner-down-left":"<path d=\"M20 4v7a4 4 0 0 1-4 4H4\"/><path d=\"m9 10-5 5 5 5\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","circle-alert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","circle-x":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","sliders-horizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","bell-off":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742\"/><path d=\"m2 2 20 20\"/><path d=\"M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05\"/>","hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","hand-coins":"<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\"/><path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 16 6 6\"/><circle cx=\"16\" cy=\"9\" r=\"2.9\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/>","music":"<path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/><circle cx=\"6\" cy=\"19\" r=\"3\"/>","camera2":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","box":"<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\"/>","send":"<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\"/><path d=\"M20.7 3.3 9.34 14.66\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","zap":"<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
+  function uiIcon(n, s, cls) { return '<svg class="ui-i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" width="' + (s || 18) + '" height="' + (s || 18) + '" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICN[n] || ICN.circle || '') + '</svg>'; }
+  function uiIconEl(n, s, cls) { var t = document.createElement('template'); t.innerHTML = uiIcon(n, s, cls); return t.content.firstChild; }
+  // Objectifs : une icône fine à la place de l'emoji (l'emoji reste enregistré : le bot Discord l'affiche)
+  var EMO_ICON = { '🎯': 'target', '💰': 'piggy-bank', '🪙': 'coins', '💶': 'banknote', '💵': 'banknote', '🏦': 'landmark', '🚗': 'car', '🏍': 'moto', '🚲': 'velo', '🏠': 'house', '🏡': 'house', '✈': 'plane',
+    '🎮': 'gamepad-2', '💻': 'laptop', '🖥': 'monitor', '📱': 'smartphone', '⌚': 'watch', '💍': 'gem', '💎': 'gem', '🛟': 'life-buoy', '🃏': 'spade', '🎓': 'graduation-cap', '🎁': 'gift',
+    '👟': 'footprints', '👕': 'shirt', '📷': 'camera', '📺': 'tv', '🎸': 'guitar', '🎵': 'music', '🎶': 'music', '🐶': 'dog', '🐱': 'cat', '👶': 'baby', '🏋': 'dumbbell', '🎟': 'ticket',
+    '🧾': 'receipt', '🍽': 'utensils', '📈': 'trending-up', '🛋': 'sofa', '❤': 'heart', '💼': 'briefcase' };
+  var GOAL_ICONS = [['target', '🎯', 'Objectif'], ['piggy-bank', '💰', 'Épargne'], ['car', '🚗', 'Voiture'], ['house', '🏠', 'Logement'], ['plane', '✈️', 'Voyage'], ['gamepad-2', '🎮', 'Jeux vidéo'],
+    ['laptop', '💻', 'Ordinateur'], ['monitor', '🖥️', 'Écran'], ['smartphone', '📱', 'Téléphone'], ['spade', '🃏', 'Cartes'], ['gift', '🎁', 'Cadeau'], ['life-buoy', '🛟', 'Sécurité'],
+    ['trending-up', '📈', 'Investissement'], ['footprints', '👟', 'Sneakers'], ['graduation-cap', '🎓', 'Études'], ['gem', '💍', 'Bijou'], ['watch', '⌚', 'Montre'], ['moto', '🏍️', 'Moto'],
+    ['ticket', '🎟️', 'Concert'], ['briefcase', '💼', 'Pro']];
+  function emoIcon(e) { e = String(e || '').replace(/️/g, '').trim(); return EMO_ICON[e] || ''; }
+  function goalIcon(g) {
+    if (g && g.icone && ICN[g.icone]) return g.icone;
+    if (g && g.emoji) return emoIcon(g.emoji) || 'target';
+    return emoIcon(autoEmoji(g && g.nom)) || 'target';
+  }
   const eur = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n||0);
   const sgn = n => (n>0?'+':'')+eur(n);
   const MCOURT = ['Janv.','Févr.','Mars','Avr.','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.'];
@@ -1858,7 +2071,7 @@ body.ov-open{overflow:hidden}
   function renderTabs(){
     const nav=$('tabs'); nav.replaceChildren();
     tabsList().forEach(t=>{
-      const b=document.createElement('button'); b.className='tab'+(t.sep?' sep':''); b.setAttribute('role','tab'); b.id='tab-'+t.id.replace(':','-');
+      const b=document.createElement('button'); b.className='tab'+(t.sep?' sep':'')+(t.game?' is-game':''); b.setAttribute('role','tab'); b.id='tab-'+t.id.replace(':','-');
       const cur = t.game ? (S.tab==='tcg' && S.game===t.game) : S.tab===t.id;
       b.setAttribute('aria-selected',String(cur));
       if(t.game){ b.style.setProperty('--tc', gcolor(t.game)); const d=document.createElement('span'); d.className='dot'; b.append(d); }
@@ -1872,7 +2085,7 @@ body.ov-open{overflow:hidden}
     S.tab=t;
     ['tresorerie','abonnements','tcg','boutique','bilan'].forEach(k=>{ $('p-'+k).hidden = k!==t; });
     try{ localStorage.setItem('stock-tab', t==='tcg' ? 'g:'+S.game : t); }catch(e){}
-    render();
+    render(); secOnTab(t);
   }
 
   // ---- Rendu
@@ -1882,7 +2095,7 @@ body.ov-open{overflow:hidden}
     ['a-compte','g-compte','sell-compte'].forEach(id=>{ const el=$(id); if(el) fillComptes(el); });
   }
   function render(){
-    refreshCompteSelects(); renderGoal(); renderTabs(); renderTiles(); renderMonth();
+    refreshCompteSelects(); renderGoal(); renderTodo(); renderTabs(); renderTiles(); renderMonth();
     if(S.tab==='tresorerie') renderComptes();
     if(S.tab==='abonnements') renderAchats();
     if(S.tab==='tcg') renderTcg();
@@ -1949,7 +2162,7 @@ body.ov-open{overflow:hidden}
     // Grande vue
     const big=!!S.monthBig; $('m-body').classList.toggle('big', big);
     $('m-toggle').hidden = big; sum.hidden = big || !S.monthCollapsed;
-    const mb=$('m-big'); mb.setAttribute('aria-pressed',String(big)); mb.replaceChildren(); { const ic=document.createElement('span'); ic.setAttribute('aria-hidden','true'); ic.textContent= big?'✕':'⤢'; mb.append(ic, document.createTextNode(big?' Fermer la grande vue':' Agrandir')); }
+    const mb=$('m-big'); mb.setAttribute('aria-pressed',String(big)); mb.replaceChildren(uiIconEl(big?'minimize-2':'maximize-2',15), document.createTextNode(big?' Fermer la grande vue':' Agrandir'));
     document.documentElement.style.overflow = big ? 'hidden' : '';
     const kp=$('m-kpis'); kp.replaceChildren();
     if(big){
@@ -1997,19 +2210,17 @@ body.ov-open{overflow:hidden}
     const src=document.createElement('select'); src.id='goal-source';
     [['total','Toute ma trésorerie (stock compris)'],['cash','Mon argent seulement (sans le stock)'],...comptes.map(c=>[c._id,c.nom])].forEach(([v,l])=>{ const o=document.createElement('option'); o.value=v; o.textContent=l; src.append(o); });
     src.value = g?.source && (g.source==='total'||g.source==='cash'||comptes.some(c=>c._id===g.source)) ? g.source : 'total'; mk('Calculé sur',src);
-    // Emoji : auto d'après le nom, modifiable
-    let chosen = g?.emoji || null;
-    const pick=document.createElement('div'); pick.className='emo-pick';
-    const lab=document.createElement('span'); lab.textContent='Emoji :';
+    // Icône : automatique d'après le nom, ou choisie (l'emoji correspondant reste enregistré pour Discord)
+    let chosen = g && (g.icone || g.emoji) ? goalIcon(g) : null;
+    const pick=document.createElement('div'); pick.className='ico-pick';
+    const lab=document.createElement('span'); lab.textContent='Icône :';
     const autoB=document.createElement('button'); autoB.type='button'; autoB.className='auto';
-    const custom=document.createElement('input'); custom.id='goal-emoji'; custom.maxLength=8; custom.placeholder='autre'; custom.setAttribute('aria-label','Taper un autre emoji');
-    const picks=EMO_PICKS.map(e=>{ const b=document.createElement('button'); b.type='button'; b.textContent=e; b.setAttribute('aria-label','Choisir '+e); b.addEventListener('click',()=>{ chosen=e; custom.value=''; sync(); }); return b; });
-    autoB.addEventListener('click',()=>{ chosen=null; custom.value=''; sync(); });
-    custom.addEventListener('input',()=>{ const v=custom.value.trim(); chosen = v || null; sync(); });
-    function sync(){ const a=autoEmoji(nom.value); autoB.textContent=`Auto ${a}`; autoB.setAttribute('aria-pressed',String(!chosen)); picks.forEach(b=>b.setAttribute('aria-pressed',String(chosen===b.textContent))); }
+    const defs = GOAL_ICONS.slice(); if(chosen && !defs.some(x=>x[0]===chosen)) defs.unshift([chosen, g && g.emoji || '', 'Icône actuelle']);
+    const picks=defs.map(([ic,em,l])=>{ const b=document.createElement('button'); b.type='button'; b.dataset.ic=ic; b.innerHTML=uiIcon(ic,17); b.title=l; b.setAttribute('aria-label','Icône '+l); b.addEventListener('click',()=>{ chosen=ic; sync(); }); return b; });
+    autoB.addEventListener('click',()=>{ chosen=null; sync(); });
+    function sync(){ const a=emoIcon(autoEmoji(nom.value))||'target'; autoB.innerHTML='Auto '+uiIcon(a,15); autoB.setAttribute('aria-pressed',String(!chosen)); picks.forEach(b=>b.setAttribute('aria-pressed',String(chosen===b.dataset.ic))); }
     nom.addEventListener('input',sync);
-    if(chosen && !EMO_PICKS.includes(chosen)) custom.value=chosen;
-    pick.append(lab, autoB, ...picks, custom); f.append(pick); sync();
+    pick.append(lab, autoB, ...picks); f.append(pick); sync();
     const ok=document.createElement('button'); ok.type='submit'; ok.className='btn primary'; ok.textContent='Enregistrer';
     const no=document.createElement('button'); no.type='button'; no.className='btn'; no.textContent='Annuler';
     no.addEventListener('click',()=>{ S.goalEdit=null; render(); });
@@ -2018,7 +2229,7 @@ body.ov-open{overflow:hidden}
       del.addEventListener('click',async()=>{ if(S.col){ try{ await S.col.doc(g._id).delete(); }catch(e){ showBanner(errText(e)); } } S.goalEdit=null; render(); }); f.append(del); }
     f.addEventListener('submit',async ev=>{ ev.preventDefault(); const m=num(mt.value); if(!(m>0)){ mt.focus(); return; }
       const d={kind:'objectif', nom:nom.value.trim(), montant:cents(m), source:src.value, createdAt:g?.createdAt||Date.now()};
-      if(chosen) d.emoji=chosen;
+      if(chosen){ d.icone=chosen; const keep = g && g.emoji && emoIcon(g.emoji)===chosen ? g.emoji : null, em=(GOAL_ICONS.find(x=>x[0]===chosen)||[])[1]; if(keep||em) d.emoji=keep||em; }
       ok.disabled=true; const done=await save(g?g._id:null, d); ok.disabled=false;
       if(done){ S.goalEdit=null; render(); } });
     f.addEventListener('keydown',e=>{ if(e.key==='Escape'){ S.goalEdit=null; render(); } });
@@ -2029,11 +2240,11 @@ body.ov-open{overflow:hidden}
   function goalRow(g){
     const row=document.createElement('div'); row.className='goal-row';
     const have=goalValue(g), pct=g.montant>0 ? Math.max(0, have/g.montant*100) : 0, shown=Math.min(100,pct);
-    const em=document.createElement('span'); em.className='gemo'; em.textContent=goalEmoji(g); em.setAttribute('aria-hidden','true');
+    const em=uiIconEl(goalIcon(g), 18, 'gemo');
     const nm=document.createElement('span'); nm.className='gname'; nm.textContent=g.nom||'Objectif';
     const bar=document.createElement('span'); bar.className='gbar'+(pct>=100?' done':''); bar.setAttribute('role','progressbar'); bar.setAttribute('aria-label',g.nom||'Objectif'); bar.setAttribute('aria-valuemin','0'); bar.setAttribute('aria-valuemax','100'); bar.setAttribute('aria-valuenow',String(Math.round(shown)));
     const fill=document.createElement('i'); fill.style.width=shown+'%'; bar.append(fill);
-    const pc=document.createElement('span'); pc.className='gpct'+(pct>=100?' pos':''); pc.textContent = pct>=100 ? '100 % ✓' : `${pct<10?pct.toFixed(1).replace('.',','):Math.floor(pct)} %`;
+    const pc=document.createElement('span'); pc.className='gpct'+(pct>=100?' pos':''); pc.textContent = pct>=100 ? '100 %' : `${pct<10?pct.toFixed(1).replace('.',','):Math.floor(pct)} %`;
     const am=document.createElement('span'); am.className='gamt'; am.textContent = pct>=100 ? `${eur(have)} / ${eur(g.montant)} · atteint` : `${eur(have)} / ${eur(g.montant)} · reste ${eur(g.montant-have)}`;
     row.append(em, nm, bar, pc, am);
     const srcName = g.source==='cash' ? 'argent seulement' : g.source && g.source!=='total' ? of('compte').find(c=>c._id===g.source)?.nom : '';
@@ -2047,9 +2258,20 @@ body.ov-open{overflow:hidden}
     if(S.goalEdit && box.querySelector('.goal-form')) return; // ne pas effacer une saisie en cours
     box.replaceChildren();
     const goals=of('objectif').slice().sort((a,b)=>(a.montant||0)-(b.montant||0) || (a.createdAt||0)-(b.createdAt||0));
-    goals.forEach(g=>box.append(S.goalEdit===g._id ? goalForm(g) : goalRow(g)));
+    const done = g => g.montant>0 && goalValue(g) >= g.montant;
+    goals.filter(g=>!done(g)).forEach(g=>box.append(S.goalEdit===g._id ? goalForm(g) : goalRow(g)));
+    const ok = goals.filter(done);
+    if(ok.length){
+      const open = goalsDoneOpen() || ok.some(g=>S.goalEdit===g._id);
+      const w=document.createElement('div'); w.className='goal-done';
+      const t=document.createElement('button'); t.type='button'; t.className='goal-dt'; t.setAttribute('aria-expanded',String(open));
+      t.innerHTML = uiIcon('circle-check',16,'ok') + `<span>${ok.length} objectif${ok.length>1?'s':''} atteint${ok.length>1?'s':''}</span>` + uiIcon('chevron-right',14,'chev');
+      t.addEventListener('click',()=>{ goalsDoneOpen(!open); render(); });
+      w.append(t); if(open) ok.forEach(g=>w.append(S.goalEdit===g._id ? goalForm(g) : goalRow(g)));
+      box.append(w);
+    }
     if(S.goalEdit==='new') box.append(goalForm(null));
-    else { const a=btn(goals.length?'＋ Ajouter un objectif':'＋ Définir un objectif financier',()=>{ S.goalEdit='new'; render(); }); a.classList.add('add'); box.append(a); }
+    else { const a=btn(goals.length?'Ajouter un objectif':'Définir un objectif financier',()=>{ S.goalEdit='new'; render(); }); a.classList.add('add'); a.prepend(uiIconEl('plus',14)); box.append(a); }
   }
 
   function renderTiles(){
@@ -2154,9 +2376,10 @@ body.ov-open{overflow:hidden}
     const mk=(id,label,n,pressed,fn,disabled)=>{ const b=document.createElement('button'); b.type='button'; b.className='fchip'; b.id=id; b.setAttribute('aria-pressed',String(pressed));
       b.append(document.createTextNode(label)); if(n!==null){ const x=document.createElement('span'); x.className='n'; x.textContent=n; b.append(x); }
       if(disabled) b.disabled=true; b.addEventListener('click',fn); return b; };
-    box.append(mk('f-tout','Tout',all_.length,types.size===0,()=>{ types.clear(); S.sellFor=null; S.coteFor=null; render(); }));
+    box.append(mk('f-tout','Tout',all_.length,types.size===0 && !S.tcgMissing,()=>{ types.clear(); S.tcgMissing=false; S.sellFor=null; S.coteFor=null; render(); }));
     [['achat','Achats'],['obtenu','Obtenus'],['vente','Ventes']].forEach(([k,label])=>{ const n=count(k);
       box.append(mk('f-'+k,label,n,types.has(k),()=>{ if(types.has(k)) types.delete(k); else types.add(k); if(types.size===3) types.clear(); S.sellFor=null; S.coteFor=null; render(); }, n===0 && !types.has(k))); });
+    { const nm=all_.filter(t=>tcgMissing(t)).length; if(nm || S.tcgMissing) box.append(mk('f-miss','À compléter',nm,!!S.tcgMissing,()=>{ S.tcgMissing=!S.tcgMissing; S.sellFor=null; S.coteFor=null; render(); })); }
     if(had && $(had)) $(had).focus();
   }
 
@@ -2183,9 +2406,9 @@ body.ov-open{overflow:hidden}
     const typeOf = t => t.obtenu ? 'obtenu' : t.sens;
     const types = S.tcgTypes || (S.tcgTypes = new Set());
     renderFilters(all_, typeOf);
-    const rows = all_.filter(t=>{ if(types.size && !types.has(typeOf(t))) return false; if(!words.length) return true; const h=hay(t); return words.every(w=>h.includes(w)); });
+    const rows = all_.filter(t=>{ if(S.tcgMissing && !tcgMissing(t)) return false; if(types.size && !types.has(typeOf(t))) return false; if(!words.length) return true; const h=hay(t); return words.every(w=>h.includes(w)); });
     if(!all_.length){ l.append(empty(`Aucun mouvement ${name}`,'Note tes achats (boosters, displays, cartes) et tes ventes : le bilan se calcule tout seul.')); return; }
-    const filtering = words.length || types.size;
+    const filtering = words.length || types.size || S.tcgMissing;
     if(filtering && rows.length){ const p=document.createElement('p'); p.className='note'; p.style.margin='0 0 6px'; p.textContent = `${rows.length} ligne${rows.length>1?'s':''} affichée${rows.length>1?'s':''} sur ${all_.length}`; l.append(p); }
     if(!rows.length){ const what=[...types].map(x=>({achat:'achats',obtenu:'objets obtenus',vente:'ventes'})[x]).join(' + ');
       l.append(empty('Aucun résultat', words.length ? `Rien ne correspond à « ${S.tcgQuery.trim()} »${what?` parmi les ${what}`:''} dans ${name}.` : `Aucune ligne de ce type (${what}) dans ${name}.`)); return; }
@@ -2194,6 +2417,7 @@ body.ov-open{overflow:hidden}
       const meta=[t.obtenu ? pill('Obtenu','on') : pill(v?'Vente':'Achat', v?'in':'out'), ...(t.categorie?[pill(t.categorie)]:[]), text(fdate(t.date))]; if(t.plateforme) meta.push(text(t.plateforme)); { const pi=payInfo(t); if(pi) meta.push(text(pi)); }
       if(qteOf(t)>1) meta.push(pill(t.obtenu ? `${qteOf(t)} exemplaires` : detailLabel(t)));
       if(t.lien) meta.push(cmLink(t.lien));
+      if(S.tcgMissing){ const ms=tcgMissing(t); if(ms) meta.push(pill(ms,'miss')); }
       let sub='', subCls='';
       let trade=null;
       if(v){
@@ -3559,7 +3783,7 @@ body.ov-open{overflow:hidden}
     if(S.view==='balance') renderBal();
     if(S.view==='whatnot') renderWn();
     if(S.view==='vinted') renderVt();
-    window.scrollTo(0,0);
+    window.scrollTo(0,0); secOnView(S.view);
   }
   document.querySelectorAll('.views button, .launch-ch button').forEach(b=>b.addEventListener('click', ()=>setView(b.dataset.view)));
   { const lg=document.querySelector('h1 .logo'); if(lg) $('launch-logo').src=lg.src; else $('launch-logo').hidden=true; }
@@ -4414,9 +4638,10 @@ body.ov-open{overflow:hidden}
     const chip=$('sync-chip');
     if(chip){ chip.hidden=!ses;
       if(ses){ const pend=pendingCount();
-        chip.textContent = SY.state==='sync' ? '☁ Synchro…' : SY.state==='err' ? (navigator.onLine===false?'☁ Hors ligne':'☁ Pas à jour') : pend ? '☁ En attente' : '☁ À jour';
+        { const sc = SY.state==='sync' ? ['refresh-cw','Synchro…'] : SY.state==='err' ? ['cloud-off', navigator.onLine===false?'Hors ligne':'Pas à jour'] : pend ? ['cloud','En attente'] : ['cloud-check','À jour']; chip.innerHTML = uiIcon(sc[0],14) + '<span class="sc-t">' + sc[1] + '</span>'; }
         chip.className='sync-chip'+(SY.state==='err'?' err':SY.state==='sync'||pend?' busy':'');
         chip.title = t; } }
+    renderTodo();
   }
   // Œil : voir ou cacher le mot de passe pendant qu'on l'écrit
   function pwShow(btn,on){ const inp=btn.parentNode.querySelector('input'); if(!inp) return;
@@ -4932,7 +5157,7 @@ const NotifEngine = (() => {
       add({ type: 'objectif_benef', title: 'Objectif de bénéfice du mois atteint', body: `${eur(mt.net)} de bénéfice net ce mois-ci pour un objectif de ${eur(th('objectif_benef').montant)}.`, link: linkOf(base, 'vue=stock'), data: { net: cents(mt.net) }, dedupe: `benef:${mk}`, cd: 24 * 40 });
     if (on('objectif_epargne')) C.of('objectif').forEach(g => {
       if (!(g.montant > 0)) return; const have = C.goalValue(g);
-      if (have >= g.montant) add({ type: 'objectif_epargne', title: `Objectif « ${g.nom || 'objectif'} » atteint 🎉`, body: `${eur(have)} pour ${eur(g.montant)} visés.`, link: linkOf(base, 'vue=stock'), data: { goal: g._id }, dedupe: `objectif:${g._id}:${g.montant}` });
+      if (have >= g.montant) add({ type: 'objectif_epargne', title: `Objectif « ${g.nom || 'objectif'} » atteint`, body: `${eur(have)} pour ${eur(g.montant)} visés.`, link: linkOf(base, 'vue=stock'), data: { goal: g._id }, dedupe: `objectif:${g._id}:${g.montant}` });
     });
     if (on('rentabilite_var')) {
       const vs = C.of('tcg').filter(t => t.sens === 'vente' && typeof t.cout === 'number' && t.montant > 0 && t.date);
@@ -5052,6 +5277,7 @@ const NotifEngine = (() => {
     c.hidden = !n; c.textContent = n > 99 ? '99+' : String(n); c.classList.toggle('imp', imp);
     b.setAttribute('aria-label', n ? `Notifications, ${n} non lue${n > 1 ? 's' : ''}` : 'Notifications');
     try { if (navigator.setAppBadge) { n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } } catch (e) { }
+    tbSync(); renderTodo();
   }
 
   // ---- Panneau
@@ -5060,7 +5286,8 @@ const NotifEngine = (() => {
     $('np').hidden = !NX.open; $('bell-btn').setAttribute('aria-expanded', String(NX.open));
     document.body.classList.toggle('np-open', NX.open);
     if (NX.open) { NX.view = 'list'; NX.more = null; ncRender(); ncLoad(true); setTimeout(() => { try { $('np-x').focus({ preventScroll: true }); } catch (e) { } }, 30); }
-    else { try { $('bell-btn').focus({ preventScroll: true }); } catch (e) { } }
+    else if (!isMob()) { try { $('bell-btn').focus({ preventScroll: true }); } catch (e) { } }
+    tbSync();
   }
   const ncAgo = iso => {
     const t = Date.parse(iso), s = Math.max(0, (Date.now() - t) / 1000);
@@ -6098,6 +6325,329 @@ const NotifEngine = (() => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && STU && !$('studio').hidden) closeStudio(); });
 
   $('ns-open-foot').addEventListener('click', openNset);
+
+  // ======== v81 · Navigation mobile (barre du bas), accueil « À faire », objectifs repliés, mode discret
+  // Sur téléphone, la page est découpée en sections (Accueil, Stock, Boutique, pages de « Plus ») au lieu d'une seule longue page.
+  // Les sections réutilisent les vues et onglets existants (setView / setTab) : rien n'est dupliqué, l'ordinateur garde sa mise en page.
+  var TB = null;                         // état de la navigation (créé plus bas, à l'initialisation)
+  var TD = null;                         // état du bloc « À faire »
+  var MQ_MOB = window.matchMedia ? matchMedia('(max-width: 760px)') : { matches: false };
+  var SEC_GROUP = { accueil: 'accueil', cartes: 'cartes', boutique: 'tab', tresorerie: 'tab', abonnements: 'tab', bilan: 'tab', balance: 'vue', whatnot: 'vue', vinted: 'vue', reglages: 'reglages' };
+  var SEC_TITLE = { tresorerie: 'Trésorerie', abonnements: 'Abonnements et dépenses', bilan: 'Bilan', balance: 'Balance', whatnot: 'Whatnot', vinted: 'Vinted', reglages: 'Réglages' };
+  var SEC_TABS = ['tresorerie', 'abonnements', 'boutique', 'bilan'], SEC_VUES = ['balance', 'whatnot', 'vinted'];
+  var HAS_SHOP = typeof renderShop === 'function';
+  function isMob() { return !!(MQ_MOB && MQ_MOB.matches); }
+  function firstGame() { var t = tabsList().find(function (x) { return x.game; }); return S.game || (t && t.game) || 'pokemon'; }
+
+  function goSec(sec, o) {
+    o = o || {};
+    if (!SEC_GROUP[sec]) sec = 'accueil';
+    if (sec === 'boutique' && !HAS_SHOP) sec = 'accueil';
+    var prev = S.sec, mob = isMob();
+    if (TB && prev && prev !== sec) TB.y[prev] = window.scrollY;
+    if (TB) TB.busy = true;
+    try {
+      moreOpen(false);
+      if (typeof NX !== 'undefined' && NX.open) ncOpen(false);
+      if (SEC_VUES.indexOf(sec) >= 0) { if (S.view !== sec) setView(sec); }
+      else {
+        if (S.view !== 'stock') setView('stock');
+        if (sec === 'cartes') setTab('tcg', o.game || (S.tab === 'tcg' ? S.game : '') || firstGame());
+        else if (SEC_TABS.indexOf(sec) >= 0 && S.tab !== sec) setTab(sec);
+        else if (sec === 'boutique') render();
+      }
+    } finally { if (TB) TB.busy = false; }
+    S.sec = sec;
+    try { sessionStorage.setItem('stock-sec', sec); } catch (e) { }
+    secApply(prev !== sec);
+    if (mob) {
+      var y = o.top || prev === sec ? 0 : (TB && TB.y[sec]) || 0;
+      requestAnimationFrame(function () { if (prev === sec && window.scrollY > 0) window.scrollTo({ top: 0, behavior: TB && TB.reduce ? 'auto' : 'smooth' }); else window.scrollTo(0, y); });
+    } else if (o.scroll !== false && sec !== 'accueil') {
+      // sur ordinateur : on amène la page sur l'onglet ou la vue concernés
+      var tgt = SEC_GROUP[sec] === 'vue' ? $(sec === 'balance' ? 'bal' : sec === 'whatnot' ? 'wn' : 'vt') : sec === 'reglages' ? document.querySelector('.foot') : $('tabs');
+      if (tgt) requestAnimationFrame(function () { tgt.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    }
+  }
+  // Appelés à la fin de setTab / setView : un lien interne (liste, notification…) garde la barre du bas cohérente
+  function secOnTab(t) {
+    if (!TB || TB.busy || S.view !== 'stock') return;
+    var s = t === 'tcg' ? 'cartes' : t;
+    if (S.sec !== s && SEC_GROUP[s]) { if (S.sec) TB.y[S.sec] = window.scrollY; S.sec = s; secApply(true); }
+  }
+  function secOnView(v) {
+    if (!TB || TB.busy) return;
+    var s = v === 'stock' ? (SEC_GROUP[S.sec] === 'vue' || !S.sec ? 'accueil' : S.sec) : v;
+    if (S.sec !== s) { S.sec = s; secApply(true); }
+  }
+  function tbCurrent() {
+    if (typeof NX !== 'undefined' && NX.open) return 'notifs';
+    if (TB && TB.more) return 'plus';
+    var s = S.sec || 'accueil';
+    return s === 'accueil' || s === 'cartes' || s === 'boutique' ? s : 'plus';
+  }
+  function secApply(anim) {
+    if (!TB) return;
+    var sec = S.sec || 'accueil', b = document.body;
+    b.dataset.sec = SEC_GROUP[sec] || 'accueil';
+    tbSync();
+    // Pages ouvertes depuis « Plus » : petit retour + titre
+    var h = $('sec-h'), sub = SEC_GROUP[sec] === 'vue' || sec === 'reglages' || sec === 'tresorerie' || sec === 'abonnements' || sec === 'bilan';
+    h.hidden = !sub;
+    if (sub) { h.querySelector('.sec-t').textContent = SEC_TITLE[sec] || ''; h.classList.toggle('no-t', SEC_GROUP[sec] === 'vue' || sec === 'bilan'); }
+    if (anim && isMob() && !TB.reduce) { var w = document.querySelector('.wrap'); w.classList.remove('sec-in'); void w.offsetWidth; w.classList.add('sec-in'); }
+  }
+  function tbSync() {
+    if (!TB) return;
+    var cur = tbCurrent();
+    TB.bar.querySelectorAll('[data-tb]').forEach(function (x) { if (x.dataset.tb === cur) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+    var n = typeof ncUnread === 'function' ? ncUnread().length : 0, c = $('tb-n');
+    if (c) { c.hidden = !n; c.textContent = n > 99 ? '99+' : String(n); }
+    var nb = TB.bar.querySelector('[data-tb="notifs"]'); if (nb) nb.setAttribute('aria-label', n ? 'Notifications, ' + n + ' non lue' + (n > 1 ? 's' : '') : 'Notifications');
+  }
+
+  // ---- Feuille « Plus » (pages secondaires, réglages rapides)
+  function moreOpen(on) {
+    if (!TB) return;
+    var m = $('more'); on = !!on;
+    if (TB.more === on) return;
+    TB.more = on; m.hidden = !on; document.body.classList.toggle('more-open', on);
+    if (on) { moreRender(); setTimeout(function () { try { m.querySelector('.more-in').focus({ preventScroll: true }); } catch (e) { } }, 20); }
+    tbSync();
+  }
+  function moreRender() {
+    var d = $('more-dz'); if (d) d.checked = !!DZ.on;
+    var t = document.documentElement.dataset.mode || '';
+    $('more').querySelectorAll('[data-mmode]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.mmode || '') === t)); });
+    var cur = S.sec || '';
+    $('more').querySelectorAll('[data-go]').forEach(function (b) { if (b.dataset.go === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  }
+
+  // ---- Bloc « À faire » (accueil) : ce qui demande une action, chaque ligne mène au bon endroit
+  var TCG_CARDS = ['pokemon', 'onepiece', 'lorcana', 'riftbound'];
+  var MISS = { raw: null, sold: null };
+  // Raisons pour lesquelles une ligne est « à compléter » ('' si rien ne manque). Même règle que l'alerte « Informations incomplètes ».
+  function tcgMissing(t) {
+    if (!t || t.kind !== 'tcg') return '';
+    if (t.sens === 'vente') {
+      if (typeof t.cout === 'number' || t.achatId) return '';
+      var d = Date.parse((t.date || '') + 'T12:00:00'); return d && Date.now() - d <= 120 * 864e5 ? 'prix d’achat manquant' : '';
+    }
+    if (typeof sbApi !== 'function' || TCG_CARDS.indexOf(t.jeu) < 0) return '';   // version Claude : ni images ni liens Cardmarket
+    if (MISS.raw !== S.raw) { MISS.raw = S.raw; MISS.sold = soldMap(); }
+    if (qteOf(t) - (MISS.sold.get(t._id) || 0) <= 0) return '';
+    var r = [];
+    if (!(Array.isArray(t.img) && t.img.length)) r.push('sans image');
+    if (!t.lien && !(t.cm && t.cm.id)) r.push('sans lien Cardmarket');
+    return r.join(' · ');
+  }
+  function todoHide() { try { return JSON.parse(localStorage.getItem('stock-todo-hide') || '{}') || {}; } catch (e) { return {}; } }
+  function todoList() {
+    var L = [], one = function (n, a, b) { return n > 1 ? n + ' ' + b : a; };
+    // Commandes de la boutique payées, pas encore envoyées
+    if (HAS_SHOP) {
+      var cm = of('commande').filter(function (c) { return c.statut === 'payee'; }).sort(function (a, b) { return String(a.date || '').localeCompare(String(b.date || '')); });
+      if (cm.length) L.push({ k: 'cmd', ic: 'truck', w: 5, t: one(cm.length, 'Une commande à expédier', 'commandes à expédier'),
+        s: cm.slice(0, 2).map(function (c) { return (c.num ? c.num + ' · ' : '') + ((c.client && (c.client.nom || c.client.email)) || 'client'); }).join(' · ') + (cm.length > 2 ? ' · …' : ''),
+        go: function () { if (cm.length === 1) openCommande(cm[0]._id); else { SH.filt = 'todo'; goSec('boutique'); } } });
+    }
+    // Notifications non lues : alertes de prix, puis les importantes
+    var nl = typeof NX !== 'undefined' ? NX.list : [], un = nl.filter(function (n) { return !n.read_at; });
+    var px = un.filter(function (n) { return n.cat === 'marche' && (n.prio || 1) >= 2; });
+    if (px.length) L.push({ k: 'prix', ic: 'trending-up', w: 4, t: px.length > 1 ? px.length + ' alertes de prix' : px[0].title, s: px.length > 1 ? px.slice(0, 2).map(function (n) { return n.title; }).join(' · ') : (px[0].body || ''),
+      go: function () { if (px.length === 1) ncOpenItem(px[0].id); else { NX.filt = { cat: 'marche', unread: true, imp: false, when: '' }; ncOpen(true); } } });
+    var imp = un.filter(function (n) { return (n.prio || 1) >= 3 && n.cat !== 'marche' && n.type !== 'commande' && n.type !== 'a_expedier'; });
+    if (imp.length) L.push({ k: 'imp', ic: 'bell', w: 4, t: imp.length > 1 ? imp.length + ' notifications importantes' : imp[0].title, s: imp.length > 1 ? imp.slice(0, 2).map(function (n) { return n.title; }).join(' · ') : (imp[0].body || ''),
+      go: function () { if (imp.length === 1) ncOpenItem(imp[0].id); else { NX.filt = { cat: '', unread: true, imp: true, when: '' }; ncOpen(true); } } });
+    // Synchronisation en échec (compte en ligne)
+    if (typeof isIn === 'function' && isIn() && typeof SY !== 'undefined' && SY.state === 'err') {
+      var pend = pendingCount();
+      L.push({ k: 'sync', ic: 'cloud-off', w: 5, t: navigator.onLine === false ? 'Hors ligne : rien n’est envoyé' : 'La synchronisation a échoué',
+        s: (pend ? pend + ' changement' + (pend > 1 ? 's' : '') + ' en attente · ' : '') + 'appuie pour réessayer', go: function () { syncNow(); toast('Synchronisation relancée…'); } });
+    }
+    // Paiements en attente : annonces Vinted réservées
+    var res = of('vinted').filter(function (v) { return v.statut === 'reserve'; });
+    if (res.length) L.push({ k: 'vres:' + res.length, ic: 'hourglass', w: 3, t: one(res.length, 'Un paiement Vinted en attente', 'paiements Vinted en attente'),
+      s: res.slice(0, 2).map(function (v) { return v.titre || 'Article'; }).join(' · ') + ' · réservé' + (res.length > 1 ? 's' : ''), hide: true, go: function () { goSec('vinted'); } });
+    // Fiches à compléter (cartes en stock sans image ou sans lien Cardmarket, ventes récentes sans prix d'achat)
+    var miss = of('tcg').filter(function (t) { return tcgMissing(t); });
+    if (miss.length) {
+      var byG = {}; miss.forEach(function (t) { byG[t.jeu] = (byG[t.jeu] || 0) + 1; });
+      var g = Object.keys(byG).sort(function (a, b) { return byG[b] - byG[a]; })[0];
+      var nImg = miss.filter(function (t) { return /image/.test(tcgMissing(t)); }).length, nLnk = miss.filter(function (t) { return /lien/.test(tcgMissing(t)); }).length, nCost = miss.filter(function (t) { return t.sens === 'vente'; }).length;
+      L.push({ k: 'miss:' + miss.length, ic: 'list-checks', w: 1, t: one(miss.length, 'Une fiche à compléter', 'fiches à compléter'), hide: true,
+        s: [nImg ? nImg + ' sans image' : '', nLnk ? nLnk + ' sans lien Cardmarket' : '', nCost ? nCost + ' vente' + (nCost > 1 ? 's' : '') + ' sans prix d’achat' : ''].filter(Boolean).join(' · '),
+        go: function () { S.tcgMissing = true; S.tcgTypes && S.tcgTypes.clear(); goSec('cartes', { game: g, top: true }); } });
+    }
+    // Sauvegarde (même règle que l'ancien bandeau)
+    if (typeof lastBackup === 'function') {
+      var sy = typeof syncState === 'function' ? syncState() : {}, online = typeof isIn === 'function' && isIn() && (!sy.lastOk || Date.now() - sy.lastOk < 7 * 864e5), lb = lastBackup();
+      if (!online && S.raw.length && (!lb || Date.now() - lb > 14 * 864e5)) L.push({ k: 'backup', ic: 'download', w: 2, t: 'Sauvegarder tes données', s: lb ? 'Dernier fichier de sauvegarde ' + fmtAgo(lb) : 'Aucun fichier de sauvegarde pour l’instant', go: function () { doBackup(); } });
+    }
+    (TD && TD.extra || []).forEach(function (f) { try { (f() || []).forEach(function (x) { L.push(x); }); } catch (e) { } });
+    var hid = todoHide();
+    return L.filter(function (x) { return !(x.hide && hid[x.k.split(':')[0]] === x.k); }).sort(function (a, b) { return b.w - a.w; });
+  }
+  function renderTodo() {
+    if (!TD) return;
+    var box = $('todo'); if (!box) return;
+    var L = todoList(); TD.items = L;
+    var max = TD.all ? L.length : 4, shown = L.slice(0, max);
+    var h = '<div class="todo-h"><h2 id="todo-t">À faire</h2>' + (L.length ? '<span class="todo-n">' + L.length + '</span>' : '') + '</div>';
+    if (!L.length) h += '<p class="todo-ok">' + uiIcon('circle-check', 16) + 'Rien à faire pour l’instant, tout est à jour.</p>';
+    else {
+      h += '<ul class="todo-l">' + shown.map(function (x, i) {
+        return '<li><button type="button" class="todo-i" data-ti="' + i + '"><span class="todo-ic' + (x.w >= 4 ? ' hi' : '') + '">' + uiIcon(x.ic, 17) + '</span><span class="todo-tx"><b>' + nEsc(x.t) + '</b>' + (x.s ? '<small>' + nEsc(x.s) + '</small>' : '') + '</span>' + uiIcon('chevron-right', 16, 'todo-go') + '</button>' +
+          (x.hide ? '<button type="button" class="todo-x" data-tx="' + i + '" aria-label="Ignorer : ' + nEsc(x.t) + '" title="Ignorer jusqu’au prochain changement">' + uiIcon('x', 15) + '</button>' : '') + '</li>';
+      }).join('') + '</ul>';
+      if (L.length > 4) h += '<button type="button" class="todo-more" data-tall>' + (TD.all ? 'Réduire' : 'Voir les ' + L.length + ' tâches') + '</button>';
+    }
+    if (h !== TD.html) { box.innerHTML = h; TD.html = h; }
+    box.hidden = false;
+  }
+
+  // ---- Objectifs : ceux en cours restent visibles, ceux atteints sont rangés dans une ligne repliable
+  function goalsDoneOpen(v) { if (v !== undefined) { try { localStorage.setItem('stock-goals-done', v ? '1' : '0'); } catch (e) { } } try { return localStorage.getItem('stock-goals-done') === '1'; } catch (e) { return false; } }
+
+  // ---- Mode discret : masque les montants à l'écran (protection visuelle seulement, les données ne changent pas)
+  var DZ = { on: false, mo: null, auto: null };
+  var DZ_RE = /(?:≈\s?)?[−+\-]?\s?\d{1,3}(?:[   .]\d{3})*(?:,\d{1,2})?[   ]?(?:k|M)?\s?€/g;
+  var DZ_NUM = /^\s*[−+\-]?\s?\d[\d   .,]*\s?(?:k|M)?\s?€?\s*$/;
+  var DZ_SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
+  var dzDots = function (s) { return s.replace(/\d/g, '•'); };
+  function dzText(n) {
+    var p = n.parentNode; if (!p || DZ_SKIP[p.nodeName] || (p.classList && p.classList.contains('dz'))) return;
+    var v = n.nodeValue; if (!v || !/\d/.test(v)) return;
+    var svg = p.namespaceURI === 'http://www.w3.org/2000/svg';
+    if (svg || p.nodeName === 'OPTION' || p.nodeName === 'TITLE') {
+      // SVG, listes déroulantes, infobulles : on remplace les chiffres (et on garde le texte d'origine pour le rétablir)
+      var hit = DZ_RE.test(v) || (svg && p.nodeName.toLowerCase() === 'text' && DZ_NUM.test(v)); DZ_RE.lastIndex = 0;
+      if (!hit || p.hasAttribute('data-dzo')) return;
+      p.setAttribute('data-dzo', v); n.nodeValue = svg && p.nodeName.toLowerCase() === 'text' ? dzDots(v) : v.replace(DZ_RE, function (m) { return dzDots(m); });
+      return;
+    }
+    DZ_RE.lastIndex = 0; if (!DZ_RE.test(v)) { DZ_RE.lastIndex = 0; return; } DZ_RE.lastIndex = 0;
+    var f = document.createDocumentFragment(), last = 0, m;
+    while ((m = DZ_RE.exec(v))) {
+      if (m.index > last) f.append(v.slice(last, m.index));
+      var s = document.createElement('span'); s.className = 'dz'; s.textContent = m[0]; f.append(s); last = m.index + m[0].length;
+    }
+    if (last < v.length) f.append(v.slice(last));
+    p.replaceChild(f, n);
+  }
+  function dzTitle(el) {
+    var t = el.getAttribute('title'); if (!t || el.hasAttribute('data-dzt')) return;
+    DZ_RE.lastIndex = 0; if (!DZ_RE.test(t)) { DZ_RE.lastIndex = 0; return; } DZ_RE.lastIndex = 0;
+    el.setAttribute('data-dzt', t); el.setAttribute('title', t.replace(DZ_RE, function (m) { return dzDots(m); }));
+  }
+  function dzScan(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { dzText(root); return; }
+    if (root.nodeType !== 1 || DZ_SKIP[root.nodeName]) return;
+    if (root.classList && root.classList.contains('dz')) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [], n;
+    while ((n = w.nextNode())) if (/\d/.test(n.nodeValue)) list.push(n);
+    list.forEach(dzText);
+    if (root.hasAttribute && root.hasAttribute('title')) dzTitle(root);
+    if (root.querySelectorAll) root.querySelectorAll('[title]').forEach(dzTitle);
+  }
+  function dzSet(on, quiet) {
+    on = !!on; DZ.on = on;
+    var r = document.documentElement;
+    if (on) {
+      r.setAttribute('data-dz', '1');
+      dzScan(document.body);
+      if (!DZ.mo && window.MutationObserver) {
+        DZ.mo = new MutationObserver(function (recs) {
+          for (var i = 0; i < recs.length; i++) {
+            var rc = recs[i];
+            if (rc.type === 'characterData') dzText(rc.target);
+            else for (var j = 0; j < rc.addedNodes.length; j++) dzScan(rc.addedNodes[j]);
+          }
+        });
+        DZ.mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+      }
+    } else {
+      r.removeAttribute('data-dz');
+      if (DZ.mo) { DZ.mo.disconnect(); DZ.mo = null; }
+      document.querySelectorAll('[data-dzo]').forEach(function (el) { el.textContent = el.getAttribute('data-dzo'); el.removeAttribute('data-dzo'); });
+      document.querySelectorAll('[data-dzt]').forEach(function (el) { el.setAttribute('title', el.getAttribute('data-dzt')); el.removeAttribute('data-dzt'); });
+    }
+    try { localStorage.setItem('stock-discret', on ? '1' : '0'); } catch (e) { }
+    if (S.prefSave && !quiet) S.prefSave({ discret: { on: on, auto: dzAuto() } });
+    var b = $('dz-btn');
+    if (b) { b.setAttribute('aria-pressed', String(on)); var l = on ? 'Afficher les montants' : 'Masquer les montants (mode discret)'; b.setAttribute('aria-label', l); b.title = l; b.innerHTML = uiIcon(on ? 'eye-off' : 'eye', 17); }
+    document.querySelectorAll('.dz-sw').forEach(function (x) { x.checked = on; });
+    if (!quiet) toast(on ? 'Mode discret activé : les montants sont masqués' : 'Montants affichés');
+  }
+  function dzAuto(v) {
+    if (v !== undefined) { DZ.auto = !!v; try { localStorage.setItem('stock-discret-auto', v ? '1' : '0'); } catch (e) { } if (S.prefSave) S.prefSave({ discret: { on: DZ.on, auto: DZ.auto } }); return DZ.auto; }
+    if (DZ.auto === null) { try { DZ.auto = localStorage.getItem('stock-discret-auto') === '1'; } catch (e) { DZ.auto = false; } }
+    return DZ.auto;
+  }
+  // version Claude : préférences relues depuis ton espace de données
+  S.dzApply = function (p) {
+    if (!p) return; DZ.auto = !!p.auto; var au = $('dz-auto'); if (au) au.checked = DZ.auto;
+    var tgt = !!p.on || DZ.auto; if (tgt !== DZ.on && !(TB && TB.dzTouched)) dzSet(tgt, true);
+  };
+
+  // ---- Initialisation
+  (function v81Init() {
+    TB = { y: {}, busy: false, more: false, bar: $('tbar'), reduce: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), dzTouched: false };
+    TD = { html: '', items: [], all: false, extra: [] };
+    if (!HAS_SHOP) { var sb = TB.bar.querySelector('[data-tb="boutique"]'); if (sb) sb.remove(); TB.bar.style.setProperty('--tb-n', '4'); var si = $('more').querySelector('[data-act="studio"]'); if (si && typeof openStudio !== 'function') si.remove(); }
+    document.body.classList.add('tb');
+    // Notifications en cache : le bloc « À faire » et le compteur s'affichent tout de suite, sans attendre le réseau
+    if (typeof NX !== 'undefined' && !NX.list.length) { try { var c = JSON.parse(localStorage.getItem('monstock-notifs') || '[]'); if (Array.isArray(c) && c.length) { NX.list = c; if (typeof ncBell === 'function') ncBell(); } } catch (e) { } }
+    // Section de départ : la vue demandée dans l'adresse, sinon celle de la session, sinon l'accueil
+    var s0 = S.view !== 'stock' ? S.view : '';
+    if (!s0) { try { s0 = sessionStorage.getItem('stock-sec') || ''; } catch (e) { } }
+    if (!SEC_GROUP[s0] || SEC_GROUP[s0] === 'vue' && S.view === 'stock') s0 = 'accueil';
+    S.sec = s0;
+    if (s0 === 'cartes' && S.tab !== 'tcg') { TB.busy = true; setTab('tcg', firstGame()); TB.busy = false; }
+    else if (SEC_TABS.indexOf(s0) >= 0 && S.tab !== s0) { TB.busy = true; setTab(s0); TB.busy = false; }
+    secApply(false);
+    // Barre du bas
+    TB.bar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tb]'); if (!b) return;
+      var k = b.dataset.tb;
+      if (k === 'notifs') { if (TB.more) moreOpen(false); ncOpen(); tbSync(); return; }
+      if (k === 'plus') { if (typeof NX !== 'undefined' && NX.open) ncOpen(false); moreOpen(!TB.more); return; }
+      goSec(k, { top: S.sec === k && !TB.more && !(typeof NX !== 'undefined' && NX.open) });
+    });
+    // Feuille « Plus »
+    $('more').addEventListener('click', function (e) {
+      if (e.target.closest('[data-more-x]')) { moreOpen(false); return; }
+      var g = e.target.closest('[data-go]'); if (g) { goSec(g.dataset.go, { top: S.sec !== g.dataset.go }); return; }
+      var m = e.target.closest('[data-mmode]'); if (m) { setLook('stock-mode', 'mode', m.dataset.mmode || ''); moreRender(); return; }
+      var a = e.target.closest('[data-act]'); if (!a) return;
+      if (a.dataset.act === 'studio') { moreOpen(false); openStudio(HAS_SHOP && typeof shopKpis === 'function' ? shopKpis().items.map(function (x) { return x.t._id; }) : []); }
+    });
+    $('more').addEventListener('keydown', function (e) { if (e.key === 'Escape') { moreOpen(false); try { TB.bar.querySelector('[data-tb="plus"]').focus(); } catch (_) { } } });
+    $('sec-h').querySelector('.sec-back').addEventListener('click', function () { moreOpen(true); });
+    // Champ de saisie actif : la barre s'efface pour laisser la place au clavier
+    var kbT = 0;
+    document.addEventListener('focusin', function (e) { var t = e.target; if (t && t.matches && t.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]),textarea,select,[contenteditable]')) { clearTimeout(kbT); document.body.classList.add('kb'); } });
+    document.addEventListener('focusout', function () { clearTimeout(kbT); kbT = setTimeout(function () { var a = document.activeElement; if (!a || !a.matches || !a.matches('input,textarea,select,[contenteditable]')) document.body.classList.remove('kb'); }, 120); });
+    if (MQ_MOB.addEventListener) MQ_MOB.addEventListener('change', function () { secApply(false); if (!isMob()) moreOpen(false); });
+    // Bloc « À faire »
+    $('todo').addEventListener('click', function (e) {
+      var x = e.target.closest('[data-tx]');
+      if (x) { var it = TD.items[+x.dataset.tx]; if (it) { var hd = todoHide(); hd[it.k.split(':')[0]] = it.k; try { localStorage.setItem('stock-todo-hide', JSON.stringify(hd)); } catch (_) { } toast('Tâche masquée jusqu’au prochain changement'); renderTodo(); } return; }
+      if (e.target.closest('[data-tall]')) { TD.all = !TD.all; renderTodo(); return; }
+      var b = e.target.closest('[data-ti]'); if (!b) return; var t = TD.items[+b.dataset.ti]; if (t && t.go) t.go();
+    });
+    // Mode discret : bouton œil en haut, réglages (Plus et bas de page)
+    $('dz-btn').addEventListener('click', function () { TB.dzTouched = true; dzSet(!DZ.on); });
+    document.addEventListener('change', function (e) {
+      if (e.target.classList && e.target.classList.contains('dz-sw')) { TB.dzTouched = true; dzSet(e.target.checked); }
+      if (e.target.id === 'dz-auto') { dzAuto(e.target.checked); toast(e.target.checked ? 'Le mode discret s’activera à chaque ouverture' : 'Le mode discret ne s’activera plus tout seul'); }
+    });
+    var au = $('dz-auto'); if (au) au.checked = dzAuto();
+    var on0 = dzAuto() || (function () { try { return localStorage.getItem('stock-discret') === '1'; } catch (e) { return false; } })();
+    dzSet(on0, true);
+    renderTodo();
+  })();
 
   // ---- Application installable (fonctionne hors connexion)
   if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
