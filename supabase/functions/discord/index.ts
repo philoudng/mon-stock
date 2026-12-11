@@ -1,5 +1,5 @@
-// Mon Stock — bot Discord (Supabase Edge Function « discord »)
-// Commandes : /tresorerie /mois /carte /objectifs /reglage
+// Stock Philou — bot Discord (Supabase Edge Function « discord »)
+// Commandes : /tresorerie /mois /carte /objectifs /reglage — et un récap automatique le 1er du mois (?task=recap)
 // Discord envoie chaque commande ici (Interactions Endpoint URL). La signature Ed25519 de Discord est vérifiée,
 // puis les chiffres sont calculés comme sur stock.philoudng.fr à partir de la copie en ligne (table stock_entries).
 // Réglages dans la table bot_config (accessible seulement côté serveur) ; jeton du bot dans le secret DISCORD_BOT_TOKEN.
@@ -181,8 +181,9 @@ async function loadData(uid) {
 }
 
 // ---- Réponses Discord
-const COLOR = 0x1f5c4a;
-const FOOT = { text: 'Mon Stock · stock.philoudng.fr' };
+// Couleurs de la DA « Ardoise » du site : accent bleu ardoise, vert et rouge adoucis
+const COLOR = 0x3c69aa, GOOD = 0x3d8f5f, BAD = 0xb54d43;
+const FOOT = { text: 'Stock Philou · stock.philoudng.fr' };
 function reply(content, eph, embeds, components) {
   const data = { content: content || '', embeds: embeds || [], flags: eph ? 64 : 0, allowed_mentions: { parse: [] } };
   if (components) data.components = components;
@@ -238,7 +239,7 @@ function cmdMois(C, it) {
   if (L.inn.length) fields.push({ name: `Détail des ventes (${L.inn.length})`, value: joinLines(L.inn.sort(byAmt).map(r => `+${eur(r.a)} · ${clip(r.t, 50)}${r.m !== null ? ` *(marge ${sgn(r.m)})*` : ''}`), 1024) });
   if (L.obt.length) fields.push({ name: `Obtenu (${L.obt.length})`, value: joinLines(L.obt.map(r => `${clip(r.t, 50)}${r.q > 1 ? ` ×${r.q}` : ''}${r.a ? ` · ≈ ${eur(r.a)}` : ''} *(${r.d})*`), 1024) });
   const empty = !L.out.length && !L.inn.length && !L.obt.length;
-  return [{ title: `📅 ${MOIS[M]} ${Y}`, color: t.net >= 0 ? 0x1d7a4f : 0xb3402f, description: empty ? 'Rien d’enregistré ce mois-ci.' : undefined, fields: empty ? [] : fields, footer: FOOT }];
+  return [{ title: `📅 ${MOIS[M]} ${Y}`, color: t.net >= 0 ? GOOD : BAD, description: empty ? 'Rien d’enregistré ce mois-ci.' : undefined, fields: empty ? [] : fields, footer: FOOT }];
 }
 
 // ---- /carte : séries d'abord, tri, et grande fiche de carte avec navigation (boutons et menus)
@@ -310,7 +311,7 @@ function sortItems(list, tri) {
   const owned = x => (x.rem > 0 ? 0 : 1);  // ce que tu as encore d'abord, puis le vendu
   return list.slice().sort((a, b) => owned(a) - owned(b) || by(a, b) || String(b.t.date || '').localeCompare(String(a.t.date || '')));
 }
-const GCOLOR = { pokemon: 0xE3B323, onepiece: 0xC8352B, lorcana: 0x5B4BA8, riftbound: 0x2A7AB8, babaticket: 0xD9637E, divers: 0x6B7A75, autre: 0x6B7A75 };
+const GCOLOR = { pokemon: 0xbf9932, onepiece: 0xad4c42, lorcana: 0x8a68b8, riftbound: 0x339797, babaticket: 0xc97b98, divers: 0x7a8699, autre: 0x83868b };
 function bigImg(t) {
   const u = (Array.isArray(t.img) ? t.img : []).find(x => /^https:\/\//.test(x || ''));
   if (!u) return '';
@@ -539,7 +540,7 @@ function access(it, cfg) {
   if (!guilds.length) return { ok: false, msg: 'Pas encore de serveur choisi : un administrateur doit d’abord faire /reglage.' };
   const roleId = cfg['role:' + g], roles = (it.member && it.member.roles) || [];
   if (!(isAdmin(it) || (roleId && roles.includes(roleId)))) return { ok: false, msg: roleId ? `Commande réservée aux membres qui ont le rôle <@&${roleId}>.` : 'Pas encore de rôle choisi : un administrateur doit d’abord faire /reglage.' };
-  if (!cfg.owner_user_id) return { ok: false, msg: 'Le bot n’est pas encore relié à ton compte Mon Stock.' };
+  if (!cfg.owner_user_id) return { ok: false, msg: 'Le bot n’est pas encore relié à ton compte Stock Philou.' };
   const salon = cfg['salon:' + g];
   return { ok: true, eph: !!salon && it.channel_id !== salon };
 }
@@ -623,6 +624,81 @@ async function autocomplete(it) {
   } catch (_) { return []; }
 }
 
+
+// ---- Récap automatique du mois écoulé : posté une fois par mois dans le salon choisi avec /reglage
+// Appelé le 1er du mois par la planification de la base (pg_cron) sur ?task=recap. Rien n'est renvoyé
+// à l'appelant : le récap part seulement dans ton salon Discord, et une seule fois par mois.
+const dayGap = (a, b) => (a && b) ? Math.round((Date.UTC(+b.slice(0, 4), +b.slice(5, 7) - 1, +b.slice(8, 10)) - Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, +a.slice(8, 10))) / 864e5) : null;
+function recapEmbed(C, k) {
+  const Y = Math.floor(k / 12), M = k % 12, prevLbl = MOIS[(k + 11) % 12].toLowerCase(), today = parisToday();
+  const t = C.monthTotals(k), p = C.monthTotals(k - 1);
+  const fields = [
+    { name: '💳 Dépenses', value: `**${eur(t.out)}**\n${eur(t.abos)} abonnements · ${eur(t.tcgOut + t.autres)} achats`, inline: true },
+    { name: '🃏 Ventes TCG', value: `**${eur(t.tcgIn)}**\n${t.nV} vente${t.nV > 1 ? 's' : ''}${t.marge ? ` · marge ${sgn(t.marge)}` : ''}`, inline: true },
+    { name: '📊 Net du mois', value: `**${sgn(t.net)}**\nventes − dépenses\n${prevLbl} : ${sgn(p.net)}`, inline: true },
+  ];
+  // Whatnot
+  const wnFee = l => typeof l.frais === 'number' ? l.frais : cents(l.ca * 0.109 + 0.30 * (l.nb || 0));
+  const lives = C.all.filter(e => e.kind === 'whatnot' && typeof e.ca === 'number' && mkey(e.date) === k);
+  if (lives.length) {
+    const ca = lives.reduce((s, l) => s + l.ca, 0), net = lives.reduce((s, l) => s + l.ca - wnFee(l), 0);
+    fields.push({ name: '🔴 Whatnot', value: `**${eur(ca)}** de ventes\n${eur(net)} après frais · ${lives.length} live${lives.length > 1 ? 's' : ''}`, inline: true });
+  }
+  // Vinted
+  const vt = C.all.filter(e => e.kind === 'vinted');
+  const sold = vt.filter(e => e.statut === 'vendu' && typeof e.pv === 'number' && mkey(e.dv) === k);
+  const listed = vt.filter(e => mkey(e.date) === k).length;
+  if (sold.length || listed) {
+    const ca = sold.reduce((s, e) => s + e.pv, 0), wc = sold.filter(e => typeof e.cout === 'number'), prof = wc.reduce((s, e) => s + e.pv - e.cout - (e.frais || 0), 0);
+    fields.push({ name: '👕 Vinted', value: `**${sold.length}** vendu${sold.length > 1 ? 's' : ''} · ${eur(ca)}${wc.length ? `\nbénéfice ${sgn(prof)}` : ''}\n${listed} mis en ligne`, inline: true });
+  }
+  const st = C.stockTotals();
+  fields.push({ name: '💰 Trésorerie', value: `**${eur(C.cashTotal() + st.val)}**\naujourd’hui, stock compris`, inline: true });
+  // Ce qui marche
+  const good = [];
+  const byGame = {};
+  C.of('tcg').filter(e => e.sens === 'vente' && mkey(e.date) === k).forEach(e => { byGame[e.jeu] = (byGame[e.jeu] || 0) + e.montant; });
+  const g1 = Object.entries(byGame).sort((a, b) => b[1] - a[1])[0];
+  if (g1) good.push(`🃏 ${gameName(g1[0])} : ${eur(g1[1])} de ventes`);
+  if (lives.length) { const best = lives.slice().sort((a, b) => b.ca - a.ca)[0]; good.push(`🔴 Meilleur live : ${clip(best.titre || fdate(best.date), 48)} · ${eur(best.ca)}`); }
+  if (sold.length) {
+    const byBrand = {}; sold.forEach(e => { const b = (e.marque || '').trim(); if (b) byBrand[b] = (byBrand[b] || 0) + e.pv; });
+    const b1 = Object.entries(byBrand).sort((a, b) => b[1] - a[1])[0];
+    if (b1) good.push(`👕 ${clip(b1[0], 40)} : ${eur(b1[1])} sur Vinted`);
+    const d = sold.map(e => dayGap(e.date, e.dv)).filter(x => x != null);
+    if (d.length) good.push(`⏱️ Vendu en ${Math.round(d.reduce((s, x) => s + x, 0) / d.length)} j en moyenne sur Vinted`);
+  }
+  if (good.length) fields.push({ name: '✅ Ce qui marche', value: joinLines(good, 1024) });
+  // Ce qui traîne
+  const slow = [];
+  const oldVt = vt.filter(e => e.statut !== 'vendu' && (dayGap(e.date, today) || 0) > 30);
+  if (oldVt.length) slow.push(`👕 ${oldVt.length} annonce${oldVt.length > 1 ? 's' : ''} Vinted en ligne depuis plus de 30 jours`);
+  const noPrice = vt.filter(e => e.statut !== 'vendu' && typeof e.prix !== 'number').length;
+  if (noPrice) slow.push(`🏷️ ${noPrice} annonce${noPrice > 1 ? 's' : ''} Vinted sans prix`);
+  const oldStock = st.items.filter(x => (dayGap(x.t.date, today) || 0) > 90);
+  if (oldStock.length) slow.push(`📦 ${oldStock.length} article${oldStock.length > 1 ? 's' : ''} en stock depuis plus de 3 mois (${eur(oldStock.reduce((s, x) => s + x.cost, 0))} payés)`);
+  if (slow.length) fields.push({ name: '⏳ Ce qui traîne', value: joinLines(slow, 1024) });
+  return { title: `🗓️ Récap de ${MOIS[M].toLowerCase()} ${Y}`, color: COLOR, fields, footer: FOOT, timestamp: new Date().toISOString() };
+}
+async function recapTask() {
+  const page = (msg, ok) => new Response(`${ok ? '✅' : 'ℹ️'} Stock Philou · ${msg}`, { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  const cfg = await config(true);
+  const g = String(cfg.guilds || '').split(',').filter(Boolean)[0];
+  const salon = g && cfg['salon:' + g];
+  if (!cfg.owner_user_id) return page('bot pas encore relié à ton compte.', false);
+  if (!salon) return page('pas de salon choisi : fais /reglage avec un salon pour recevoir le récap.', false);
+  const C = await loadCalc(cfg);
+  const k = C.NOWK - 1, key = `${Math.floor(k / 12)}-${String(k % 12 + 1).padStart(2, '0')}`;
+  if (cfg.recap_last === key) return page(`récap de ${MOIS[k % 12].toLowerCase()} déjà envoyé.`, true);
+  const token = String(Deno.env.get('DISCORD_BOT_TOKEN') || '').trim().replace(/^Bot\s+/i, '').replace(/^["'`]+|["'`]+$/g, '').trim();
+  if (!token) return page('il manque le secret DISCORD_BOT_TOKEN.', false);
+  const r = await fetch(`https://discord.com/api/v10/channels/${salon}/messages`, { method: 'POST', headers: { Authorization: 'Bot ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ embeds: [recapEmbed(C, k)], allowed_mentions: { parse: [] } }) });
+  if (!r.ok) return page(`Discord a refusé le message (${r.status}).`, false);
+  await setConfig('recap_last', key);
+  return page(`récap de ${MOIS[k % 12].toLowerCase()} envoyé dans le salon.`, true);
+}
+
 // ---- Enregistrement des commandes auprès de Discord (une fois, avec ?setup=<clé>)
 const MONTH_CHOICES = MOIS.map((m, i) => ({ name: m, value: i + 1 }));
 const COMMANDS = [
@@ -646,7 +722,7 @@ const COMMANDS = [
 
 async function setup(key) {
   const cfg = await config(true);
-  const page = (msg, ok) => new Response(`${ok ? '✅' : '⚠️'} Mon Stock · ${msg}`, { status: ok ? 200 : 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  const page = (msg, ok) => new Response(`${ok ? '✅' : '⚠️'} Stock Philou · ${msg}`, { status: ok ? 200 : 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   if (!cfg.setup_key || key !== cfg.setup_key) return page('Clé de réglage incorrecte.', false);
   const token = String(Deno.env.get('DISCORD_BOT_TOKEN') || '').trim().replace(/^Bot\s+/i, '').replace(/^["'`]+|["'`]+$/g, '').trim();
   if (!token) return page('Il manque le secret DISCORD_BOT_TOKEN dans Supabase (Edge Functions → Secrets).', false);
@@ -671,7 +747,8 @@ const json = o => new Response(JSON.stringify(o), { headers: { 'Content-Type': '
 Deno.serve(async req => {
   const url = new URL(req.url);
   if (req.method === 'GET' && url.searchParams.has('setup')) return setup(url.searchParams.get('setup'));
-  if (req.method !== 'POST') return new Response('Mon Stock · bot Discord', { status: 200 });
+  if (url.searchParams.get('task') === 'recap') { try { return await recapTask(); } catch (_) { return new Response('récap : erreur', { status: 500 }); } }
+  if (req.method !== 'POST') return new Response('Stock Philou · bot Discord', { status: 200 });
   const body = await req.text();
   let cfg;
   try { cfg = await config(); } catch (_) { return new Response('config', { status: 500 }); }

@@ -859,6 +859,48 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 @media (max-width:640px){ input:not([type="checkbox"]):not([type="radio"]),select,:is(.bal-ops,.vt-ch-c,.goal-form) :is(input,select){font-size:1rem} }
 @media (max-width:420px){ .wrap{padding-inline:16px;gap:22px} h1{font-size:1.125rem} .tile .val{font-size:1.15rem} .tile.lead .val{font-size:1.45rem} .stat .v{font-size:1.05rem} }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important;animation:none!important} }
+/* Rapport de l'année (v77) : une page sobre, à imprimer ou à enregistrer en PDF */
+.bilan-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rep-btn{display:inline-flex;align-items:center;gap:7px}
+.rep-btn svg{width:16px;height:16px}
+.report{position:fixed;inset:0;z-index:85;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.report[hidden]{display:none}
+.report:not([hidden]){animation:ds-fade .2s var(--ease)}
+body.rep-open{overflow:hidden}
+.rep-bar{max-width:880px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rep-bar .hint{flex-basis:100%}
+.rep-doc{max-width:880px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:36px 40px;display:flex;flex-direction:column;gap:16px}
+.rep-h{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 20px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.rep-h h2{font-family:var(--f-display);font-size:1.5rem;font-weight:600;letter-spacing:-.022em;margin:0}
+.rep-h p{margin:2px 0 0;color:var(--muted);font-size:.8125rem}
+.rep-h .rep-brand{font-weight:600;font-size:.875rem;color:var(--fg)}
+.rep-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rep-kpis > div{padding:14px 16px;box-shadow:1px 0 0 var(--line-soft),0 1px 0 var(--line-soft);display:flex;flex-direction:column;gap:2px;min-width:0}
+.rep-kpis span{font-size:.78rem;color:var(--muted);font-weight:500}
+.rep-kpis b{font-size:1.25rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rep-kpis small{font-size:.78rem;color:var(--muted)}
+.rep-doc h3{font-family:var(--f-display);font-size:1rem;font-weight:600;letter-spacing:-.011em;margin:12px 0 0}
+.rep-tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.rep-doc table{min-width:0;font-size:.8125rem}
+.rep-doc th,.rep-doc td{padding:8px 12px}
+.rep-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 28px}
+.rep-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:.875rem}
+.rep-list li span{color:var(--muted);flex:none;white-space:nowrap}
+.rep-list li b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.rep-note{font-size:.78rem;color:var(--muted);margin:8px 0 0;line-height:1.55}
+@media (max-width:600px){ .rep-doc{padding:20px 16px} .rep-h h2{font-size:1.3rem} }
+@media print{
+  @page{margin:14mm}
+  body.rep-open{overflow:visible;background:#fff}
+  body.rep-open .wrap > :not(#report),body.rep-open > :not(.wrap){display:none!important}
+  body.rep-open .wrap{padding:0;max-width:none}
+  .report{position:static;padding:0;overflow:visible;animation:none;background:#fff;
+    --surface:#fff;--bg:#fff;--fg:#15171a;--muted:#5f6268;--line:#dcdee1;--line-soft:#eceef0;--sunk:#f3f4f5;--good:#2f7a4f;--bad:#aa483e;color:#15171a}
+  .rep-bar{display:none}
+  .rep-doc{border:0;padding:0;max-width:none;border-radius:0}
+  .rep-doc tr,.rep-kpis > div,.rep-list li{break-inside:avoid}
+  .rep-doc h3{break-after:avoid}
+}
 </style>
 </head>
 <body>
@@ -1044,13 +1086,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
   <section class="bilan" id="p-bilan" hidden>
     <div class="bilan-head">
       <h2 id="bilan-title">Bilan</h2>
-      <label class="yearpick">Année <select id="year"></select></label>
+      <div class="bilan-act"><label class="yearpick">Année <select id="year"></select></label><button type="button" class="btn rep-btn" id="rep-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span id="rep-btn-t">Rapport de l’année</span></button></div>
     </div>
     <div class="tbl-wrap"><table id="t-mois"></table></div>
     <div class="list-head"><h3>Récapitulatif par jeu</h3></div>
     <div class="tbl-wrap"><table id="t-jeux"></table></div>
     <p class="note">Les abonnements mensuels comptent chaque mois entre leur début et leur résiliation ; les annuels comptent le mois anniversaire. La marge ne porte que sur les ventes où tu as indiqué le prix d'achat.</p>
   </section>
+  <div class="report" id="report" hidden role="dialog" aria-modal="true" aria-labelledby="rep-title">
+    <div class="rep-bar"><button type="button" class="btn" id="rep-close">← Retour</button><button type="button" class="btn primary" id="rep-print">Imprimer ou enregistrer en PDF</button><p class="hint" id="rep-say" aria-live="polite"></p></div>
+    <article class="rep-doc" id="rep-doc"></article>
+  </div>
   <div class="cam" id="cam" hidden role="dialog" aria-modal="true" aria-label="Scanner une carte">
     <video id="cam-video" playsinline muted autoplay></video>
     <div class="cam-frame" id="cam-frame">
@@ -1358,8 +1404,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 76 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 77 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v77</span><span>Bilan : bouton « Rapport de l&#x27;année » — une page propre avec la trésorerie, le mois par mois, le détail par jeu, Whatnot et Vinted, à imprimer ou enregistrer en PDF. Bot Discord aux couleurs de la nouvelle DA, avec un récap automatique du mois écoulé posté le 1er de chaque mois.</span></li>
         <li><span class="v">v76</span><span>Direction artistique premium sur toute l&#x27;interface : police Inter (chiffres alignés), titres plus mesurés, libellés en minuscules, bordures plus fines, chiffres clés regroupés dans un seul bloc, boutons et filtres neutres (la sélection s&#x27;inverse), champs avec halo de focus, transitions courtes, info-bulles et notifications qui apparaissent en douceur, mode sombre en noir profond. Fonctionnalités inchangées.</span></li>
         <li><span class="v">v75</span><span>Nouvelle DA par défaut « Ardoise » : fonds gris neutres, séparations plus discrètes, couleurs unies sans dégradé, un seul accent bleu ardoise réservé aux boutons et aux éléments importants, couleurs des jeux et des graphiques adoucies, en clair comme en sombre. Les autres DA restent au choix, sans dégradés.</span></li>
         <li><span class="v">v74</span><span>Apparence : 4 nouvelles DA au choix en bas de page — Holo (violet et reflets holographiques), Océan (bleu marine, sobre), Noir &amp; or (ivoire ou noir, titres à empattements) et Kraft (papier, rouille, titres façon carnet) — chacune en clair et en sombre. La verte d&#x27;origine reste celle par défaut.</span></li>
@@ -1930,7 +1977,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
     }
     if(!ys.includes(S.year)) S.year=ys[0];
     sel.value=S.year;
-    const Y=S.year; $('bilan-title').textContent = `Bilan ${Y}`;
+    const Y=S.year; $('bilan-title').textContent = `Bilan ${Y}`; $('rep-btn-t').textContent = `Rapport ${Y}`;
 
     const months = MOIS.map((m,i)=>({i, name:m, k:Y*12+i, ...monthTotals(Y*12+i)}));
     const tot = months.reduce((a,m)=>{ ['abos','autres','tcgOut','tcgIn','marge','out','net'].forEach(f=>a[f]+=m[f]); return a; },{abos:0,autres:0,tcgOut:0,tcgIn:0,marge:0,out:0,net:0});
@@ -1973,6 +2020,47 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
     money(f,String(T.nA)); money(f,'−'+eur(T.out)); money(f,String(T.nV)); money(f,'+'+eur(T.in),false,'pos'); money(f,sgn(T.marge),false,T.marge>=0?'pos':'neg'); money(f,sgn(T.bilan),false,T.bilan>=0?'pos':'neg');
   }
   $('year').addEventListener('change',e=>{ S.year=+e.target.value; render(); });
+
+  // ---- Rapport de l'année : chiffres du Bilan, de Whatnot et de Vinted sur une page à garder
+  const repEsc = v => String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const repSum = (a,f) => a.reduce((s,x)=>s+(+f(x)||0),0);
+  function openReport(){
+    const Y=S.year, yr=d=>typeof d==='string' && d.slice(0,4)===String(Y), mk=d=>mkey(d);
+    const months=MOIS.map((m,i)=>({name:m, k:Y*12+i, ...monthTotals(Y*12+i)}));
+    const tot=months.reduce((a,m)=>{ ['abos','autres','tcgOut','tcgIn','marge','out','net'].forEach(f=>a[f]+=m[f]); return a; },{abos:0,autres:0,tcgOut:0,tcgIn:0,marge:0,out:0,net:0});
+    const L=lives().filter(l=>yr(l.date)), wnCA=repSum(L,l=>l.ca), wnF=repSum(L,wnFees);
+    const V=vtItems(), vs=V.filter(a=>vtSold(a) && yr(a.dv)), vCA=repSum(vs,a=>a.pv), vwc=vs.filter(a=>vtProfit(a)!=null), vP=repSum(vwc,vtProfit), vL=V.filter(a=>yr(a.date)).length;
+    const vD=vs.map(a=>vtDays(a.date,a.dv)).filter(x=>x!=null), st=stockTotals(), cash=cashTotal(), cls=v=>v>0?'pos':v<0?'neg':'';
+    const kpi=(l,v,sm,c)=>`<div><span>${l}</span><b class="${c||''}">${v}</b>${sm?`<small>${sm}</small>`:''}</div>`;
+    let h=`<header class="rep-h"><div><p class="rep-brand">Stock Philou</p><h2 id="rep-title">Rapport ${Y}</h2></div><p>Établi le ${fdate(todayISO())}${Y===NOW.getFullYear()?' · année en cours':''}</p></header>`;
+    h+=`<section class="rep-kpis">`+kpi('Trésorerie aujourd’hui', eur(cash+st.val), `${eur(cash)} d’argent · ${eur(st.val)} de stock`)
+      +kpi('Ventes TCG', eur(tot.tcgIn), `marge ${sgn(tot.marge)}`)
+      +kpi('Dépenses', eur(tot.out), `${eur(tot.abos)} abonnements · ${eur(tot.tcgOut+tot.autres)} achats`)
+      +kpi('Net de l’année', sgn(tot.net), 'ventes TCG − dépenses', cls(tot.net))
+      +(L.length?kpi('Whatnot', eur(wnCA), `${eur(wnCA-wnF)} après frais · ${L.length} live${L.length>1?'s':''}`):'')
+      +(vs.length||vL?kpi('Vinted', eur(vCA), `${vs.length} vendu${vs.length>1?'s':''}${vwc.length?` · bénéfice ${sgn(vP)}`:''}`):'')+`</section>`;
+    const wnBy=k=>repSum(L.filter(l=>mk(l.date)===k),l=>l.ca), vtBy=k=>repSum(vs.filter(a=>mk(a.dv)===k),a=>a.pv);
+    const td=(v,c)=>`<td class="${c||''}">${v}</td>`, dash='<span class="zero">—</span>';
+    h+=`<h3>Mois par mois</h3><div class="rep-tw"><table><thead><tr><th>Mois</th><th>Dépenses</th><th>Ventes TCG</th><th>Marge</th><th>Net</th>${L.length?'<th>Whatnot</th>':''}${vs.length?'<th>Vinted</th>':''}</tr></thead><tbody>`
+      +months.map(m=>{ const w=wnBy(m.k), v=vtBy(m.k); return `<tr class="${m.k>NOWK?'future':''}">${td(repEsc(m.name))}${td(m.out?'−'+eur(m.out):dash)}${td(m.tcgIn?'+'+eur(m.tcgIn):dash,m.tcgIn?'pos':'')}${td(m.marge?sgn(m.marge):dash,cls(m.marge))}${td(m.net?sgn(m.net):dash,cls(m.net))}${L.length?td(w?eur(w):dash):''}${vs.length?td(v?eur(v):dash):''}</tr>`; }).join('')
+      +`</tbody><tfoot><tr>${td('Total '+Y)}${td('−'+eur(tot.out))}${td('+'+eur(tot.tcgIn),'pos')}${td(sgn(tot.marge),cls(tot.marge))}${td(sgn(tot.net),cls(tot.net))}${L.length?td(eur(wnCA)):''}${vs.length?td(eur(vCA)):''}</tr></tfoot></table></div>`;
+    const used=new Set(of('tcg').map(t=>t.jeu)), G=GAMES.filter(g=>!g.hiddenUnlessUsed||used.has(g.id)).map(g=>({g, s:gameStats(g.id,Y)})).filter(x=>x.s.nA||x.s.nV);
+    if(G.length) h+=`<h3>Par jeu</h3><div class="rep-tw"><table><thead><tr><th>Jeu</th><th>Achats</th><th>Investi</th><th>Ventes</th><th>Vendu</th><th>Marge</th><th>Bilan</th></tr></thead><tbody>`
+      +G.map(({g,s})=>`<tr>${td(`<span class="dot" style="--tc:${gcolor(g.id)};margin-right:8px"></span>${repEsc(g.name)}`)}${td(s.nA)}${td(s.out?'−'+eur(s.out):dash)}${td(s.nV)}${td(s.in?'+'+eur(s.in):dash,s.in?'pos':'')}${td(s.marge?sgn(s.marge):dash,cls(s.marge))}${td(s.bilan?sgn(s.bilan):dash,cls(s.bilan))}</tr>`).join('')+`</tbody></table></div>`;
+    const li=(a,b)=>`<li><span>${a}</span><b>${b}</b></li>`;
+    if(L.length){ const best=L.slice().sort((a,b)=>b.ca-a.ca)[0];
+      h+=`<h3>Whatnot</h3><ul class="rep-list">${li('Lives',L.length)}${li('Ventes',eur(wnCA))}${li('Frais',eur(wnF))}${li('Gains après frais',eur(wnCA-wnF))}${li('Commandes',repSum(L,l=>l.nb))}${li('Meilleur live',`${repEsc(best.titre||fdate(best.date))} · ${eur(best.ca)}`)}</ul>`; }
+    if(vs.length||vL){ const br={}; vs.forEach(a=>{ const b=(a.marque||'').trim(); if(b) br[b]=(br[b]||0)+a.pv; }); const top=Object.entries(br).sort((a,b)=>b[1]-a[1]).slice(0,3);
+      h+=`<h3>Vinted</h3><ul class="rep-list">${li('Articles vendus',vs.length)}${li('Montant des ventes',eur(vCA))}${vwc.length?li('Bénéfice',sgn(vP)):''}${li('Mises en ligne',vL)}${vD.length?li('Délai de vente moyen',`${Math.round(vD.reduce((a,b)=>a+b,0)/vD.length)} j`):''}${top.length?li('Marques en tête',top.map(([b,v])=>`${repEsc(b)} (${eur(v)})`).join(', ')):''}</ul>`; }
+    h+=`<p class="rep-note">Ventes TCG, dépenses et marge sont comptées comme dans le Bilan ; la marge ne porte que sur les ventes où tu as indiqué le prix d’achat. Whatnot et Vinted sont suivis à part et ne sont pas ajoutés au net. La trésorerie est celle d’aujourd’hui, stock compté à la dernière cote connue.</p>`;
+    $('rep-doc').innerHTML=h; $('rep-say').textContent=''; $('report').hidden=false; document.body.classList.add('rep-open'); $('report').scrollTop=0;
+    try{ $('rep-close').focus({preventScroll:true}); }catch(e){}
+  }
+  function closeReport(){ $('report').hidden=true; document.body.classList.remove('rep-open'); try{ $('rep-btn').focus({preventScroll:true}); }catch(e){} }
+  $('rep-btn').addEventListener('click', openReport);
+  $('rep-close').addEventListener('click', closeReport);
+  $('rep-print').addEventListener('click', ()=>{ try{ window.print(); }catch(e){ $('rep-say').textContent='L’impression n’est pas disponible ici : ouvre le rapport sur stock.philoudng.fr.'; } });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('report').hidden) closeReport(); });
 
   // ---- Constructeurs DOM
   function cell(r,t){ const c=r.insertCell(); c.textContent=t; return c; }
@@ -3795,7 +3883,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
   // ---- Discord : message dans un salon pour chaque carte ajoutée avec le scan (adresse du webhook gardée sur cet appareil)
   const DC_KEY='stock-discord';
   const DC_RE=/^https:\/\/(?:ptb\.|canary\.)?discord(?:app)?\.com\/api\/(?:v\d+\/)?webhooks\/\d+\/[\w-]+\/?(?:\?[\w=&-]*)?$/;
-  const DC_COLORS={pokemon:0xE3B323, onepiece:0xC8352B, lorcana:0x5B4BA8, riftbound:0x2A7AB8, babaticket:0xD9637E, divers:0x6B7A75, autre:0x6B7A75};
+  const DC_COLORS={pokemon:0xBF9932, onepiece:0xAD4C42, lorcana:0x8A68B8, riftbound:0x339797, babaticket:0xC97B98, divers:0x7A8699, autre:0x83868B};   // couleurs adoucies de la DA « Ardoise »
   function dcGet(){ try{ const o=JSON.parse(localStorage.getItem(DC_KEY)||'null'); if(o && DC_RE.test(o.url||'')) return {url:o.url, auto:o.auto!==false, prix:o.prix!==false}; }catch(e){} return null; }
   function dcSet(o){ try{ if(o) localStorage.setItem(DC_KEY, JSON.stringify(o)); else localStorage.removeItem(DC_KEY); return true; }catch(e){ return false; } }
   function dcMsg(t,isErr){ const m=$('dc-msg'); m.textContent=t||''; m.hidden=!t; m.className= isErr?'msg':'hint'; }
@@ -3911,7 +3999,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
     if(!c || (v && v!==c.url)){ c=dcSaveField(); if(!c) return; }
     const b=$('dc-test'); b.disabled=true; dcMsg('Envoi du test…');
     try{ await dcSend(c, { username:'Stock Philou', avatar_url:'https://stock.philoudng.fr/icons/logo-192.png', allowed_mentions:{parse:[]},
-        embeds:[{ title:'Stock Philou est relié à ce salon ✓', description:'Les cartes ajoutées avec le scan arriveront ici.', color:0x1F5C4A, footer:{text:'Stock Philou'}, timestamp:new Date().toISOString() }] });
+        embeds:[{ title:'Stock Philou est relié à ce salon ✓', description:'Les cartes ajoutées avec le scan arriveront ici.', color:0x3C69AA, footer:{text:'Stock Philou'}, timestamp:new Date().toISOString() }] });
       dcMsg('Test envoyé ✓ Regarde le salon sur Discord.'); }
     catch(e){ dcMsg(dcErrText(e).replace('carte non envoyée','test non envoyé').replace(' Vérifie-la en bas de page.',''), true); }
     finally{ b.disabled=false; }
