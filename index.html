@@ -1109,6 +1109,39 @@ body.ov-open{overflow:hidden}
 .sh-guide code{font-family:var(--f-code);font-size:.78rem;background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .cm-adr{white-space:pre-line;margin:0;font-size:.92rem;line-height:1.55}
 .fi-hist li b{font-variant-numeric:tabular-nums;font-weight:500}
+/* ===== v80 · Studio Instagram */
+.stu-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.stu-grid{grid-template-columns:1fr}}
+.stu-prev{position:sticky;top:64px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:860px){.stu-prev{position:static}}
+.stu-canvas{background:var(--sunk);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;justify-content:center}
+.stu-canvas canvas{display:block;max-width:100%;max-height:min(62vh,640px);width:auto;height:auto;border-radius:6px;box-shadow:var(--sh-1)}
+.stu-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--muted)}
+.stu-nav span{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stu-nav .btn{padding:6px 14px}
+.stu-dl{align-items:center}
+.stu-dl .stu-seg{margin-left:auto}
+.stu-ctl{display:flex;flex-direction:column;gap:12px}
+.stu-ctl label{font-size:.8rem}
+.stu-ctl input:not([type=color]):not([type=file]),.stu-ctl select{font:inherit;font-size:.88rem}
+.stu-seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+.stu-dl .stu-seg{width:auto}
+.stu-seg button{padding:7px 12px;white-space:nowrap}
+.stu-show{display:flex;flex-wrap:wrap;gap:6px}
+.stu-phs{display:flex;gap:8px;overflow-x:auto}
+.stu-phs button{flex:none;width:56px;height:70px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--sunk);cursor:pointer}
+.stu-phs button[aria-pressed="true"]{border-color:var(--fg)}
+.stu-phs img{width:100%;height:100%;object-fit:contain}
+.stu-pal .sw{width:14px;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--b) 50%,var(--a) 50%);border:1px solid var(--line);flex:none}
+.stu-pal{display:inline-flex;align-items:center;gap:7px}
+.stu-colors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stu-colors input[type=color]{width:100%;height:36px;padding:2px;border:1px solid var(--line);border-radius:7px;background:var(--field);cursor:pointer}
+@media (max-width:520px){.stu-colors{grid-template-columns:1fr 1fr}}
+.stu-cap textarea{font:inherit;font-size:.86rem;line-height:1.5;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--fg);resize:vertical;min-height:150px}
+.stu-saved{display:inline-flex;align-items:center;gap:2px}
+.stu-saved .linkbtn{text-decoration:none;color:var(--muted);font-size:1rem;padding:0 4px}
+#stu-name{flex:1;min-width:140px;font:inherit;font-size:.88rem;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--field);color:var(--fg)}
+.fi-acts .btn.filebtn{display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -1144,6 +1177,7 @@ body.ov-open{overflow:hidden}
   <div class="ov" id="nset" hidden role="dialog" aria-modal="true" aria-labelledby="nset-t"><div class="ov-in" id="nset-in"></div></div>
   <div class="ov" id="fiche" hidden role="dialog" aria-modal="true" aria-labelledby="fi-t"><div class="ov-in" id="fiche-in"></div></div>
   <div class="ov" id="cmdv" hidden role="dialog" aria-modal="true" aria-labelledby="cm-t"><div class="ov-in" id="cmdv-in"></div></div>
+  <div class="ov" id="studio" hidden role="dialog" aria-modal="true" aria-labelledby="stu-t"><div class="ov-in stu-in" id="studio-in"></div></div>
   <nav class="views" aria-label="Choisir entre le stock, la balance, Whatnot et Vinted">
     <button type="button" data-view="stock" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="12" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/></svg>Stock</button>
     <button type="button" data-view="balance" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16"/><path d="M7 7l-3 7a3 3 0 0 0 6 0z"/><path d="M17 7l-3 7a3 3 0 0 0 6 0z"/></svg>Balance</button>
@@ -1632,8 +1666,9 @@ body.ov-open{overflow:hidden}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 79 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 80 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v80</span><span>Studio Instagram : un visuel prêt à poster en un clic depuis la fiche d’un article (bouton « Visuel Insta ») ou pour tous les articles en boutique d’un coup. Formats carré 1080 × 1080, portrait 1080 × 1350 et story 1080 × 1920 ; 4 modèles sobres (Épuré, Vitrine, Étiquette, Nuit) ; photo, titre, caractéristiques, prix, statut (disponible, réservé, vendu), logo, compte Instagram et appel à l’action modifiables ou masquables ; couleurs, fond uni ou photo floutée, 4 polices ; aperçu en direct ; modèles enregistrés ; téléchargement PNG ou JPEG haute qualité (sur téléphone : partage direct vers Photos ou Instagram) ; légende suggérée avec les bons hashtags.</span></li>
         <li><span class="v">v79</span><span>Boutique en ligne publique sur stock.philoudng.fr/boutique/ (lien à mettre dans ta bio Instagram) : vitrine sobre avec recherche, catégories, tri, fiche produit avec photos, panier et paiement Stripe. Chaque article se met en vente depuis sa fiche (prix, quantité, état, description, photos depuis le téléphone) ; disponibilité affichée toute seule, article réservé pendant le paiement (impossible de vendre deux fois le dernier exemplaire), épuisés retirés d’office. Paiement confirmé par Stripe : vente enregistrée, stock mis à jour, bénéfice réel calculé avec les frais Stripe et le coût d’envoi, commande « à expédier » avec l’adresse du client, notification. Remboursement fait dans Stripe : vente annulée et article remis en boutique s’il n’était pas parti. Nouvel onglet « Boutique » : lien, commandes, articles en vente, mise en vente rapide, réglages (nom, logo, Instagram, infos, modes de livraison, pays, frais).</span></li>
         <li><span class="v">v78</span><span>Notifications : une cloche en haut à droite avec le nombre de non lues, et un centre pour tout retrouver (filtres par catégorie, date et importance, lu ou non lu, archives, suppression ; un appui ouvre la page concernée). Alertes de prix automatiques sur tes cartes (hausse ou baisse de 20 % en 7 jours par défaut, d’après la tendance Cardmarket relevée chaque matin ou tes cotes), prix visé et prix de rachat par carte, valeur du stock, mouvements du marché, articles qui dorment, infos manquantes, stock faible, achats remboursés, objectifs atteints, récap de la semaine, problèmes de synchronisation ou d’intégration. Réglages complets : chaque type activable, canaux au choix (appli, push, Discord, e-mail), tout de suite ou en récap groupé, importance, seuils, heures calmes, pause « Ne pas déranger », délai entre deux alertes identiques. Notifications push sur iPhone (appli installée) et Android, même appli fermée, avec pastille sur l’icône, appareils gérables et notification de test. Nouvelle fiche article (bouton « Fiche ») : valeur dans le temps, plus-value, réglages et historique des alertes.</span></li>
         <li><span class="v">v77</span><span>Bilan : bouton « Rapport de l&#x27;année » — une page propre avec la trésorerie, le mois par mois, le détail par jeu, Whatnot et Vinted, à imprimer ou enregistrer en PDF. Bot Discord aux couleurs de la nouvelle DA, avec un récap automatique du mois écoulé posté le 1er de chaque mois.</span></li>
@@ -5453,7 +5488,7 @@ const NotifEngine = (() => {
         <h3 style="margin-top:6px">Historique des alertes</h3>
         ${FI.alerts === null ? '<p class="hint">Chargement…</p>' : FI.alerts.length ? `<ul class="fi-hist">${FI.alerts.map(a => `<li><span>${nEsc(a.title)}</span><time>${nEsc(new Date(a.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }))}</time></li>`).join('')}</ul>` : '<p class="hint">Aucune alerte pour l’instant.</p>'}</section>
       ${typeof ficheShop === 'function' ? '<div id="fi-shop"></div>' : ''}
-      <div class="fi-acts">${rem && t.sens !== 'vente' ? '<button type="button" class="btn" id="fi-sell">Enregistrer une vente</button>' : ''}<button type="button" class="btn" id="fi-edit">Modifier</button><span id="fi-more"></span></div>`;
+      <div class="fi-acts">${rem && t.sens !== 'vente' ? '<button type="button" class="btn" id="fi-sell">Enregistrer une vente</button>' : ''}<button type="button" class="btn" id="fi-edit">Modifier</button><button type="button" class="btn" id="fi-insta">Visuel Insta</button><span id="fi-more"></span></div>`;
     $('fiche-in').innerHTML = h;
     { const im = $('fiche-in').querySelector('#fi-img img'); if (im) im.addEventListener('error', () => { const b = $('fi-img'); b.classList.add('none'); b.disabled = true; b.innerHTML = svgI(N_ICON.stock, 28); }, { once: true }); }
     if (!soft) $('fiche').scrollTop = 0;
@@ -5465,6 +5500,7 @@ const NotifEngine = (() => {
     if (e.target.closest('#fi-x')) { closeFiche(); return; }
     if (e.target.closest('#fi-img') && Array.isArray(t.img) && t.img.length && typeof openLightbox === 'function') { openLightbox(t.img.map(u => u.replace('/low.webp', '/high.webp')).concat(t.img), t.libelle); return; }
     if (e.target.closest('#fi-nset')) { openNset(); return; }
+    if (e.target.closest('#fi-insta')) { openStudio([t._id]); return; }
     if (e.target.closest('#fi-sell')) { closeFiche(); if (S.view !== 'stock' && typeof setView === 'function') setView('stock'); S.game = t.jeu; setTab('tcg', t.jeu); S.sellFor = t._id; S.coteFor = null; render(); setTimeout(() => { const i = $('sell-prix'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus(); } }, 60); return; }
     if (e.target.closest('#fi-edit')) { closeFiche(); if (S.view !== 'stock' && typeof setView === 'function') setView('stock'); setTab('tcg', t.jeu); if (typeof editTcg === 'function') editTcg(t); return; }
     if (e.target.closest('#fi-save')) {
@@ -5671,7 +5707,7 @@ const NotifEngine = (() => {
       <div class="bal-box"><div class="vt-list-h"><h3>Commandes</h3><div class="filters" role="group" aria-label="Commandes à afficher"><button type="button" class="fchip" data-shf="todo" aria-pressed="${SH.filt === 'todo'}">À expédier <span class="n">${K.todo.length}</span></button><button type="button" class="fchip" data-shf="all" aria-pressed="${SH.filt === 'all'}">Toutes <span class="n">${K.cmds.length}</span></button></div></div>
         ${cmds.length ? `<ul class="sh-list">${cmds.map(c => `<li><button type="button" class="sh-row" data-cmd="${nEsc(c._id)}"><span class="sh-n">${nEsc(c.num || '')}</span><span class="sh-t"><b>${nEsc((c.client && (c.client.nom || c.client.email)) || 'Client')}</b><small>${nEsc(new Date(c.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }))} · ${(c.lignes || []).map(l => nEsc(l.titre)).join(', ')}</small></span><span class="sh-a"><b>${eur(c.total)}</b><span class="pill ${(ST_L[c.statut] || ['', ''])[1]}">${(ST_L[c.statut] || [c.statut])[0]}</span></span></button></li>`).join('')}</ul>`
           : `<p class="hint">${SH.filt === 'todo' ? 'Aucune commande à expédier.' : 'Pas encore de commande. Partage le lien de ta boutique !'}</p>`}</div>
-      <div class="bal-box"><h3>En vente <span class="num" style="font-size:.85rem;color:var(--muted)">${K.items.length}</span></h3>
+      <div class="bal-box"><div class="vt-list-h"><h3>En vente <span class="num" style="font-size:.85rem;color:var(--muted)">${K.items.length}</span></h3>${K.items.length ? `<button type="button" class="btn" data-sh="insta">Visuels Insta</button>` : ''}</div>
         ${K.items.length ? `<ul class="sh-list">${K.items.map(x => { const a = avail.get(x.t._id); const ph = (x.t.shop.photos && x.t.shop.photos[0]) || (Array.isArray(x.t.img) && x.t.img[0]) || '';
           return `<li><button type="button" class="sh-row" data-fiche="${nEsc(x.t._id)}"><span class="sh-img">${ph ? `<img src="${nEsc(ph)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : svgI(N_ICON.stock, 16)}</span><span class="sh-t"><b>${nEsc(x.t.shop.titre || x.t.libelle)}</b><small>${x.rem} en vente${a && a.reserve ? ' · réservé en ce moment' : ''}${x.t.shop.photos && x.t.shop.photos.length ? '' : ' · sans photo'}</small></span><span class="sh-a"><b>${eur(x.t.shop.prix)}</b></span></button></li>`; }).join('')}</ul>`
           : '<p class="hint">Rien en vente : choisis des articles ci-dessous, ou ouvre la fiche d’un article (bouton « Fiche ») → Boutique.</p>'}</div>
@@ -5707,6 +5743,7 @@ const NotifEngine = (() => {
   async function saveShopSet(d, msg) { const { _id, ...rest } = d; await S.col.doc(SHOP_DOC).set({ ...rest, kind: 'boutique' }); SH.pubAt = 0; if (msg) toast(msg); }
   $('p-boutique').addEventListener('click', async e => {
     const b = e.target.closest('[data-sh],[data-shf],[data-cmd],[data-fiche],[data-sell],[data-ss],[data-l-del],[data-ss-logo-del]'); if (!b) return;
+    if (b.dataset.sh === 'insta') { openStudio(shopKpis().items.map(x => x.t._id)); return; }
     if (b.dataset.sh === 'copy') { try { await navigator.clipboard.writeText(SHOP_URL); toast('Lien copié ✓'); } catch (err) { toast(SHOP_URL); } return; }
     if (b.dataset.shf) { SH.filt = b.dataset.shf; renderShop(); return; }
     if (b.dataset.cmd) { openCommande(b.dataset.cmd); return; }
@@ -5778,6 +5815,287 @@ const NotifEngine = (() => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('cmdv').hidden) closeCommande(); });
   (S.onData = S.onData || []).push(() => { if (CMD_ID && !$('cmdv').hidden) renderCommande(); });
   (S.onData = S.onData || []).push(() => { if (S.tab === 'boutique' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#p-boutique'))) renderShop(); });
+
+  // ======== v80 · Studio Instagram : visuels prêts à poster (carré, portrait, story), légende suggérée
+  var STU = null;   // état du studio (null tant qu'il n'est pas ouvert)
+  const STU_FORMATS = { carre: [1080, 1080, 'Carré'], portrait: [1080, 1350, 'Portrait'], story: [1080, 1920, 'Story'] };
+  const STU_FONTS = { Inter: 'Inter', 'Space Grotesk': 'Space Grotesk', Fraunces: 'Fraunces', Bitter: 'Bitter' };
+  const STU_PALETTES = {
+    ardoise: { l: 'Ardoise', bg: '#f6f7f8', fg: '#16181b', accent: '#3c69aa' },
+    nuit: { l: 'Nuit', bg: '#0c0d0f', fg: '#f2f3f5', accent: '#9db7e0' },
+    creme: { l: 'Crème', bg: '#f3eee6', fg: '#221d17', accent: '#a5482a' },
+    marine: { l: 'Marine', bg: '#0f1c2e', fg: '#eef2f7', accent: '#d9b46a' },
+    philou: { l: 'Rouge Philou', bg: '#fbfaf8', fg: '#1a1a1a', accent: '#c8201f' },
+  };
+  const STU_TEMPLATES = { epure: 'Épuré', vitrine: 'Vitrine', etiquette: 'Étiquette', nuit: 'Nuit' };
+  const STU_STATUS = { dispo: 'Disponible', reserve: 'Réservé', vendu: 'Vendu' };
+  const STU_CTAS = ['Lien en bio', 'Dispo sur la boutique', 'Écris-moi en DM', 'Envoi suivi partout en France', 'Remise en main propre à Paris'];
+  const STU_DEF = { tpl: 'epure', fmt: 'portrait', pal: 'ardoise', bg: '#f6f7f8', fg: '#16181b', accent: '#3c69aa', font: 'Inter', bgMode: 'uni', fit: 'contain', type: 'image/png', cta: 'Lien en bio', handle: '',
+    show: { photo: true, title: true, sub: true, price: true, status: true, logo: true, handle: true, cta: true } };
+  function stuDoc() { return S.raw.find(e => e.kind === 'insta') || null; }
+  function stuStyle() { const d = stuDoc(); const shop = S.raw.find(e => e.kind === 'boutique') || {}; const st = { ...STU_DEF, ...((d && d.last) || {}) }; st.show = { ...STU_DEF.show, ...((d && d.last && d.last.show) || {}) }; if (!st.handle) st.handle = shop.insta ? '@' + String(shop.insta).replace(/^@/, '') : ''; return st; }
+  function stuSaved() { const d = stuDoc(); return (d && Array.isArray(d.styles)) ? d.styles : []; }
+  async function stuPersist(patch) { const d = stuDoc() || { kind: 'insta' }; const { _id, ...rest } = d; await S.col.doc('reglages-insta').set({ ...rest, kind: 'insta', ...patch }); }
+
+  // ---- Images : chargées pour le canvas (proxy de la boutique quand le site d'origine refuse le canvas)
+  const stuImgCache = new Map();
+  function stuImg(src) {
+    if (!src) return Promise.resolve(null);
+    if (stuImgCache.has(src)) return stuImgCache.get(src);
+    const load = u => new Promise(res => { const im = new Image(); im.crossOrigin = 'anonymous'; im.referrerPolicy = 'no-referrer'; im.onload = () => res(im.naturalWidth ? im : null); im.onerror = () => res(null); im.src = u; });
+    const p = (async () => {
+      if (/^(blob:|data:)/.test(src)) return load(src);
+      let im = await load(src);
+      if (!im && NX.site && /^https:\/\//.test(src)) im = await load(SUPA_CFG.url + '/functions/v1/boutique?task=img&u=' + encodeURIComponent(src));
+      return im;
+    })();
+    stuImgCache.set(src, p); return p;
+  }
+  async function stuFont(f) {
+    if (f !== 'Inter' && !document.getElementById('stu-fonts')) { const l = document.createElement('link'); l.id = 'stu-fonts'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Bitter:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Space+Grotesk:wght@500;600&display=swap'; document.head.append(l); }
+    try { await Promise.all([document.fonts.load(`600 64px "${f}"`), document.fonts.load(`500 36px "${f}"`)]); } catch (e) { }
+    return document.fonts.check(`600 64px "${f}"`) ? f : 'Inter';
+  }
+
+  // ---- Données d'un article
+  function stuItem(t) {
+    const sh = t.shop || {}, mk = typeof marketOf === 'function' ? marketOf(t) : (() => { const s = NotifEngine.seriesOf(t, {}); const l = s.pts[s.pts.length - 1]; return l ? l.v : null; })();
+    const photos = [].concat(Array.isArray(sh.photos) ? sh.photos : [], Array.isArray(t.img) ? t.img.map(u => String(u).replace('/low.webp', '/high.webp')) : []);
+    const rem = Math.max(0, qteOf(t) - (soldMap().get(t._id) || 0));
+    const price = sh.prix > 0 ? sh.prix : mk || 0;
+    return { id: t._id, t, photos, photo: photos[0] || '', title: sh.titre || t.libelle || 'Article', sub: [sh.etat, gameName(t.jeu)].filter(Boolean).join(' · '),
+      price: price ? stuEur(price) : '', status: rem > 0 ? 'dispo' : 'vendu', jeu: t.jeu, prix: price, desc: sh.desc || '' };
+  }
+  const stuEur = n => { const v = Math.round(n * 100) / 100; return (Number.isInteger(v) ? String(v) : v.toFixed(2).replace('.', ',')) + ' €'; };
+
+  // ---- Dessin
+  function rr(c, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function lines(c, text, maxW, maxLines) {
+    const words = String(text || '').split(/\s+/).filter(Boolean), out = []; let cur = '';
+    for (const w of words) { const t = cur ? cur + ' ' + w : w; if (c.measureText(t).width <= maxW || !cur) cur = t; else { out.push(cur); cur = w; } }
+    if (cur) out.push(cur);
+    if (out.length > maxLines) { const keep = out.slice(0, maxLines); let last = keep[maxLines - 1]; while (last && c.measureText(last + '…').width > maxW) last = last.slice(0, -1); keep[maxLines - 1] = last.trim() + '…'; return keep; }
+    return out;
+  }
+  function drawImg(c, im, x, y, w, h, fit, radius) {
+    if (!im) return;
+    const ir = im.naturalWidth / im.naturalHeight, r = w / h;
+    let dw, dh; if ((fit === 'cover') === (ir > r)) { dh = h; dw = h * ir; } else { dw = w; dh = w / ir; }
+    c.save(); if (radius) { rr(c, x, y, w, h, radius); c.clip(); }
+    c.drawImage(im, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); c.restore();
+  }
+  function lum(hex) { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return 1; const n = parseInt(m[1], 16); const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16 & 255) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); }
+  const onColor = hex => lum(hex) > .4 ? '#16181b' : '#ffffff';
+  function mix(hex, other, k) { const p = h => { const n = parseInt(String(h).replace('#', ''), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }; const a = p(hex), b = p(other); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, '0')).join(''); }
+  function badge(c, x, y, text, bg, fg, font, size, align) {
+    c.font = `600 ${size}px "${font}"`; const w = c.measureText(text).width + size * 1.3, h = size * 2;
+    const bx = align === 'right' ? x - w : x; c.fillStyle = bg; rr(c, bx, y, w, h, h / 2); c.fill();
+    c.fillStyle = fg; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(text, bx + size * .65, y + h / 2 + 1); c.textBaseline = 'alphabetic'; return w;
+  }
+  async function stuDraw(canvas, it, st) {
+    const [W, H] = STU_FORMATS[st.fmt] || STU_FORMATS.portrait;
+    canvas.width = W; canvas.height = H;
+    const c = canvas.getContext('2d'), font = await stuFont(st.font), sh = st.show;
+    const im = sh.photo ? await stuImg(it.photo) : null;
+    const logoSrc = (S.raw.find(e => e.kind === 'boutique') || {}).logo || '';
+    const logo = sh.logo && logoSrc ? await stuImg(logoSrc) : null;
+    const tpl = st.tpl, story = st.fmt === 'story', bg = tpl === 'nuit' ? (lum(st.bg) > .4 ? '#0c0d0f' : st.bg) : st.bg, fg = tpl === 'nuit' ? (lum(st.bg) > .4 ? '#f2f3f5' : st.fg) : st.fg;
+    const muted = mix(fg, bg, .42), line = mix(fg, bg, .82), acc = st.accent;
+    const M = 72, safeT = story ? 220 : 0, safeB = story ? 240 : 0;
+    // Fond
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    if (im && (st.bgMode === 'flou' || tpl === 'nuit')) {
+      c.save(); c.filter = 'blur(48px) saturate(1.1)'; drawImg(c, im, -80, -80, W + 160, H + 160, 'cover'); c.restore();
+      c.fillStyle = tpl === 'nuit' ? 'rgba(8,9,11,.84)' : lum(bg) < .4 ? 'rgba(8,9,11,.66)' : 'rgba(250,250,250,.74)'; c.fillRect(0, 0, W, H);
+    }
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    // En-tête : logo + compte (en haut, ou en bas pour le modèle « Vitrine » dont la photo occupe le haut)
+    let headY = M + safeT;
+    const brand = (x, y, size) => {
+      if (logo) { c.save(); rr(c, x, y, size, size, size * .24); c.clip(); c.drawImage(logo, x, y, size, size); c.restore(); }
+      if (sh.handle && st.handle) { c.fillStyle = fg; c.font = `500 ${Math.round(size * .45)}px "${font}"`; c.textBaseline = 'middle'; c.fillText(st.handle, x + (logo ? size + size * .26 : 0), y + size / 2 + 1); c.textBaseline = 'alphabetic'; }
+    };
+    if (tpl !== 'vitrine') brand(M, headY, 76);
+    const stTxt = STU_STATUS[it.status] || '';
+    const stBg = it.status === 'dispo' ? mix(acc, bg, .82) : it.status === 'reserve' ? mix('#b07a1c', bg, .78) : fg;
+    const stFg = it.status === 'dispo' ? mix(acc, fg, .15) : it.status === 'reserve' ? mix('#b07a1c', fg, .25) : bg;
+    if (sh.status && stTxt && tpl !== 'vitrine') badge(c, W - M, headY + 10, stTxt, stBg, stFg, font, 28, 'right');
+    // Corps selon le modèle
+    const bottom = H - M - safeB;
+    const titleF = s => `600 ${s}px "${font}"`;
+    if (tpl === 'vitrine') {
+      const ph = Math.round(H * (story ? .58 : .64)), top = story ? safeT : 0;
+      c.fillStyle = mix(fg, bg, .94); c.fillRect(0, top, W, ph);
+      if (im) drawImg(c, im, 0, top, W, ph, st.fit === 'contain' ? 'contain' : 'cover');
+      if (sh.status && stTxt) badge(c, W - M, top + M + (story ? 0 : 96), stTxt, stBg, stFg, font, 28, 'right');
+      let y = top + ph + 92;
+      c.fillStyle = fg;
+      if (sh.title) { c.font = titleF(story ? 66 : 60); for (const l of lines(c, it.title, W - 2 * M, 2)) { c.fillText(l, M, y); y += story ? 78 : 70; } }
+      if (sh.sub && it.sub) { c.fillStyle = muted; c.font = `500 34px "${font}"`; c.fillText(lines(c, it.sub, W - 2 * M, 1)[0] || '', M, y + 4); y += 56; }
+      if (sh.price && it.price) { c.fillStyle = fg; c.font = titleF(story ? 96 : 84); c.fillText(it.price, M, Math.min(bottom - ((sh.cta && st.cta) || logo || (sh.handle && st.handle) ? 92 : 0), y + 90)); }
+      if (sh.cta && st.cta) { c.fillStyle = muted; c.font = `500 32px "${font}"`; c.textAlign = 'right'; c.fillText(st.cta + '  →', W - M, bottom); c.textAlign = 'left'; }
+      brand(M, bottom - 46, 56);
+      return;
+    }
+    if (tpl === 'etiquette') {
+      const boxT = headY + 140, boxH = Math.round((bottom - boxT) * .62);
+      if (im) { c.save(); c.shadowColor = 'rgba(0,0,0,.14)'; c.shadowBlur = 40; c.shadowOffsetY = 16; drawImg(c, im, M, boxT, W - 2 * M, boxH, st.fit, 0); c.restore(); }
+      else { c.fillStyle = line; rr(c, M + 120, boxT, W - 2 * M - 240, boxH, 24); c.fill(); }
+      let y = boxT + boxH + 40;
+      if (sh.price && it.price) { c.font = titleF(story ? 92 : 80); const pw = c.measureText(it.price).width + 96, phh = story ? 140 : 124; c.fillStyle = acc; rr(c, (W - pw) / 2, y, pw, phh, phh / 2); c.fill(); c.fillStyle = onColor(acc); c.textAlign = 'center'; c.fillText(it.price, W / 2, y + phh * .7); c.textAlign = 'left'; y += phh + 64; }
+      c.textAlign = 'center';
+      if (sh.title) { c.fillStyle = fg; c.font = titleF(story ? 58 : 52); for (const l of lines(c, it.title, W - 2 * M, 2)) { c.fillText(l, W / 2, y); y += story ? 70 : 62; } }
+      if (sh.sub && it.sub) { c.fillStyle = muted; c.font = `500 32px "${font}"`; c.fillText(lines(c, it.sub, W - 2 * M, 1)[0] || '', W / 2, y + 2); }
+      if (sh.cta && st.cta) { c.fillStyle = muted; c.font = `500 32px "${font}"`; c.fillText(st.cta, W / 2, bottom); }
+      c.textAlign = 'left';
+      return;
+    }
+    // « Épuré » et « Nuit » : photo au centre sur une carte, textes en bas
+    const textH = (sh.title ? 150 : 0) + (sh.sub && it.sub ? 50 : 0) + (sh.price && it.price ? 110 : 0) + (sh.cta && st.cta ? 60 : 0);
+    const boxT = headY + 130, boxB = bottom - textH - 40, boxH = Math.max(200, boxB - boxT);
+    if (im) {
+      if (tpl === 'nuit') { c.save(); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 60; c.shadowOffsetY = 20; drawImg(c, im, M, boxT, W - 2 * M, boxH, st.fit, 0); c.restore(); }
+      else { c.fillStyle = mix(fg, bg, .955); rr(c, M, boxT, W - 2 * M, boxH, 28); c.fill(); drawImg(c, im, M + 40, boxT + 40, W - 2 * M - 80, boxH - 80, st.fit, st.fit === 'cover' ? 18 : 0); }
+    } else if (sh.photo) { c.fillStyle = mix(fg, bg, .955); rr(c, M, boxT, W - 2 * M, boxH, 28); c.fill(); }
+    let y = boxB + 40 + 60;
+    if (sh.title) { c.fillStyle = fg; c.font = titleF(story ? 62 : 56); for (const l of lines(c, it.title, W - 2 * M - (sh.price ? 0 : 0), 2)) { c.fillText(l, M, y); y += story ? 74 : 66; } }
+    if (sh.sub && it.sub) { c.fillStyle = muted; c.font = `500 32px "${font}"`; c.fillText(lines(c, it.sub, W - 2 * M, 1)[0] || '', M, y); y += 50; }
+    if (tpl === 'nuit') { c.fillStyle = acc; c.fillRect(M, y - 18, 64, 4); y += 8; }
+    if (sh.price && it.price) { c.fillStyle = tpl === 'nuit' ? acc : fg; c.font = titleF(story ? 96 : 84); c.fillText(it.price, M, Math.min(bottom - (sh.cta && st.cta ? 64 : 0), y + 78)); }
+    if (sh.cta && st.cta) { c.fillStyle = muted; c.font = `500 32px "${font}"`; c.textAlign = 'right'; c.fillText(st.cta + '  →', W - M, bottom); c.textAlign = 'left'; }
+  }
+
+  // ---- Légende Instagram
+  const STU_TAGS = { pokemon: '#pokemon #pokemontcg #pokemoncards #cartespokemon #pokemonfrance', onepiece: '#onepiececardgame #onepiecetcg #optcg #onepiece', lorcana: '#disneylorcana #lorcana #lorcanatcg',
+    riftbound: '#riftbound #riftboundtcg #leagueoflegends', babaticket: '#concert #billetconcert #placesconcert', divers: '#collection', autre: '#tcg' };
+  function stuCaption(it, st, k) {
+    const shop = S.raw.find(e => e.kind === 'boutique') || {}, liv = Array.isArray(shop.livraisons) ? shop.livraisons : [];
+    const env = liv.length ? liv.map(l => `${l.nom}${l.prix ? ' (' + stuEur(l.prix) + ')' : ''}`).join(' · ') : 'Envoi suivi et soigné';
+    const status = it.status === 'vendu' ? 'VENDU ✅' : it.status === 'reserve' ? 'Réservé ⏳' : '';
+    const v = [
+      `${status ? status + ' · ' : ''}${it.title}${it.sub ? `\n${it.sub}` : ''}${it.price && it.status !== 'vendu' ? `\n💶 ${it.price}` : ''}\n\n📦 ${env}\n👉 ${st.cta || 'Lien en bio'}`,
+      `${it.status === 'vendu' ? 'Parti ! Merci 🙏' : 'Nouveau en boutique ✨'}\n${it.title}${it.price && it.status !== 'vendu' ? ` — ${it.price}` : ''}${it.sub ? `\n${it.sub}` : ''}\n\n${it.status === 'vendu' ? 'D’autres pépites arrivent bientôt, reste à l’affût.' : 'Premier arrivé, premier servi. ' + (st.cta || 'Lien en bio') + '.'}`,
+      `${it.title}${it.price && it.status !== 'vendu' ? `\nPrix : ${it.price}` : ''}${it.desc ? `\n\n${it.desc.slice(0, 280)}` : ''}\n\n✉️ Questions en DM · ${env}${it.status === 'vendu' ? '\nVendu.' : `\n🔗 ${st.cta || 'Lien en bio'}`}`,
+    ][((k || 0) % 3 + 3) % 3];
+    return `${v}\n\n${STU_TAGS[it.jeu] || STU_TAGS.autre} #tcg #collection #vente${st.handle ? ' ' + st.handle.replace(/^@?/, '#').replace(/[^#\w]/g, '') : ''}`;
+  }
+
+  // ---- Enregistrement des fichiers
+  function stuCrc(buf) { let c, crc = 0xFFFFFFFF; if (!stuCrc.t) { stuCrc.t = new Uint32Array(256); for (let n = 0; n < 256; n++) { c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; stuCrc.t[n] = c >>> 0; } } for (let i = 0; i < buf.length; i++) crc = stuCrc.t[(crc ^ buf[i]) & 255] ^ (crc >>> 8); return (crc ^ 0xFFFFFFFF) >>> 0; }
+  async function stuZip(files) {   // ZIP « stocké » (les images sont déjà compressées)
+    const parts = [], central = []; let off = 0; const enc = new TextEncoder();
+    for (const f of files) {
+      const data = new Uint8Array(await f.blob.arrayBuffer()), name = enc.encode(f.name), crc = stuCrc(data);
+      const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+      parts.push(new Uint8Array(h.buffer), name, data);
+      const cdh = new DataView(new ArrayBuffer(46)); cdh.setUint32(0, 0x02014b50, true); cdh.setUint16(4, 20, true); cdh.setUint16(6, 20, true); cdh.setUint32(16, crc, true); cdh.setUint32(20, data.length, true); cdh.setUint32(24, data.length, true); cdh.setUint16(28, name.length, true); cdh.setUint32(42, off, true);
+      central.push(new Uint8Array(cdh.buffer), name); off += 30 + name.length + data.length;
+    }
+    const csize = central.reduce((s, x) => s + x.length, 0), end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csize, true); end.setUint32(16, off, true);
+    return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+  }
+  async function stuDeliver(files) {
+    // Téléphone : feuille de partage (Enregistrer dans Photos, Instagram…) ; sinon téléchargement
+    if (NX.site && navigator.canShare && files.length && navigator.canShare({ files: files.map(f => new File([f.blob], f.name, { type: f.blob.type })) })) {
+      try { await navigator.share({ files: files.map(f => new File([f.blob], f.name, { type: f.blob.type })) }); return 'partage'; } catch (e) { if (e && e.name === 'AbortError') return 'annule'; }
+    }
+    const one = files.length === 1 ? files[0] : { name: `visuels-${todayISO()}.zip`, blob: await stuZip(files) };
+    if (!NX.site) {
+      const dl = await claude.use('downloads'); if (!dl) throw new Error('Téléchargement indisponible ici');
+      await dl.save({ filename: one.name, data: one.blob }); return 'ok';
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(one.blob); a.download = one.name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); return 'ok';
+  }
+  const stuSlug = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'visuel';
+
+  // ---- Interface
+  function openStudio(ids) {
+    const list = (ids || []).map(id => S.raw.find(x => x._id === id)).filter(Boolean).map(stuItem);
+    if (!list.length) { toast('Choisis au moins un article.', true); return; }
+    STU = { items: list, cur: 0, st: stuStyle(), cap: 0, upl: {} };
+    $('studio').hidden = false; document.body.classList.add('ov-open');
+    stuUI(); stuRender();
+    setTimeout(() => { try { $('stu-x').focus({ preventScroll: true }); } catch (e) { } }, 30);
+  }
+  function closeStudio() { STU = null; $('studio').hidden = true; if ($('nset').hidden && $('fiche').hidden && (!$('cmdv') || $('cmdv').hidden)) document.body.classList.remove('ov-open'); }
+  const seg = (k, opts, cur) => `<div class="seg stu-seg" role="group" data-st="${k}">${Object.entries(opts).map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${cur === v}">${Array.isArray(l) ? l[2] : l}</button>`).join('')}</div>`;
+  function stuUI() {
+    const s = STU.st, it = STU.items[STU.cur], saved = stuSaved();
+    $('studio-in').innerHTML = `<div class="ov-bar"><button type="button" class="btn ov-back" id="stu-x">${svgI('<path d="M15 18l-6-6 6-6"/>')}Retour</button><h2 id="stu-t">Visuel Instagram</h2><span class="say" id="stu-say" aria-live="polite"></span></div>
+      <div class="stu-grid"><div class="stu-prev"><div class="stu-canvas"><canvas id="stu-cv" aria-label="Aperçu du visuel"></canvas></div>
+        ${STU.items.length > 1 ? `<div class="stu-nav"><button type="button" class="btn" data-nav="-1" aria-label="Article précédent">‹</button><span>${STU.cur + 1} / ${STU.items.length} · ${nEsc(it.title)}</span><button type="button" class="btn" data-nav="1" aria-label="Article suivant">›</button></div>` : ''}
+        <div class="fi-acts stu-dl"><button type="button" class="btn primary" data-dl="one">Télécharger ${s.type === 'image/png' ? 'PNG' : 'JPEG'}</button>${STU.items.length > 1 ? `<button type="button" class="btn" data-dl="all">Tout télécharger (${STU.items.length})</button>` : ''}
+          ${seg('type', { 'image/png': 'PNG', 'image/jpeg': 'JPEG' }, s.type)}</div>
+        <section class="ns-sec stu-cap"><h3>Légende suggérée</h3><textarea id="stu-cap" rows="8"></textarea><div class="fi-acts"><button type="button" class="btn" data-cap="copy">Copier la légende</button><button type="button" class="linkbtn" data-cap="next">Autre proposition</button></div></section></div>
+      <div class="stu-ctl">
+        <section class="ns-sec"><h3>Format et modèle</h3>${seg('fmt', STU_FORMATS, s.fmt)}${seg('tpl', STU_TEMPLATES, s.tpl)}</section>
+        <section class="ns-sec"><h3>Texte</h3>
+          <label>Titre<input id="stu-title" maxlength="120" value="${nEsc(it.title)}"></label>
+          <label>Caractéristiques<input id="stu-sub" maxlength="90" value="${nEsc(it.sub)}"></label>
+          <div class="fs-grid"><label>Prix<input id="stu-price" maxlength="20" value="${nEsc(it.price)}"></label>
+          <label>Statut<select id="stu-status">${Object.entries(STU_STATUS).map(([v, l]) => `<option value="${v}" ${it.status === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+          <label>Compte Instagram<input id="stu-handle" maxlength="40" value="${nEsc(s.handle)}" placeholder="@toncompte" autocapitalize="off"></label>
+          <label>Appel à l’action<input id="stu-cta" maxlength="60" value="${nEsc(s.cta)}" list="stu-ctas"><datalist id="stu-ctas">${STU_CTAS.map(c => `<option value="${nEsc(c)}">`).join('')}</datalist></label></section>
+        <section class="ns-sec"><h3>Éléments affichés</h3><div class="chips stu-show">${[['photo', 'Photo'], ['title', 'Titre'], ['sub', 'Caractéristiques'], ['price', 'Prix'], ['status', 'Statut'], ['logo', 'Logo'], ['handle', 'Compte'], ['cta', 'Appel à l’action']].map(([k, l]) => `<button type="button" class="fchip" data-show="${k}" aria-pressed="${s.show[k] !== false}">${l}</button>`).join('')}</div></section>
+        <section class="ns-sec"><h3>Photo</h3>
+          ${it.photos.length > 1 ? `<div class="stu-phs">${it.photos.slice(0, 8).map((p, i) => `<button type="button" data-ph="${i}" aria-pressed="${p === it.photo}"><img src="${nEsc(p)}" alt="" referrerpolicy="no-referrer"></button>`).join('')}</div>` : ''}
+          <div class="fi-acts"><label class="btn filebtn">Importer une photo<input type="file" accept="image/*" class="vh" id="stu-file"></label>${seg('fit', { contain: 'Entière', cover: 'Remplir' }, s.fit)}</div>
+          ${seg('bgMode', { uni: 'Fond uni', flou: 'Photo floutée' }, s.bgMode)}</section>
+        <section class="ns-sec"><h3>Couleurs et typographie</h3>
+          <div class="chips">${Object.entries(STU_PALETTES).map(([k, p]) => `<button type="button" class="fchip stu-pal" data-pal="${k}" aria-pressed="${s.pal === k}"><span class="sw" style="--a:${p.accent};--b:${p.bg}" aria-hidden="true"></span>${p.l}</button>`).join('')}</div>
+          <div class="stu-colors"><label>Fond<input type="color" id="stu-bg" value="${nEsc(s.bg)}"></label><label>Texte<input type="color" id="stu-fg" value="${nEsc(s.fg)}"></label><label>Accent<input type="color" id="stu-acc" value="${nEsc(s.accent)}"></label>
+          <label>Police<select id="stu-font">${Object.keys(STU_FONTS).map(f => `<option ${s.font === f ? 'selected' : ''}>${f}</option>`).join('')}</select></label></div></section>
+        <section class="ns-sec"><h3>Mes modèles</h3>
+          ${saved.length ? `<div class="chips">${saved.map((x, i) => `<span class="stu-saved"><button type="button" class="fchip" data-load="${i}">${nEsc(x.nom)}</button><button type="button" class="linkbtn" data-unsave="${i}" aria-label="Supprimer le modèle ${nEsc(x.nom)}">×</button></span>`).join('')}</div>` : '<p class="hint">Enregistre ce réglage pour le retrouver en un clic.</p>'}
+          <div class="fi-acts"><input id="stu-name" maxlength="30" placeholder="Nom du modèle"><button type="button" class="btn" data-save>Enregistrer ce modèle</button></div>
+          <p class="hint">Ton dernier réglage est gardé automatiquement pour les prochains visuels.</p></section>
+      </div></div>`;
+    $('stu-cap').value = stuCaption(it, s, STU.cap);
+  }
+  let stuT = 0;
+  function stuRender() { cancelAnimationFrame(stuT); stuT = requestAnimationFrame(async () => { if (!STU) return; const cv = $('stu-cv'); if (!cv) return; await stuDraw(cv, STU.items[STU.cur], STU.st); }); }
+  function stuSync(caption) { if (!STU) return; if (caption !== false) { const c = $('stu-cap'); if (c) c.value = stuCaption(STU.items[STU.cur], STU.st, STU.cap); } stuRender(); clearTimeout(STU.saveT); STU.saveT = setTimeout(() => { if (STU) stuPersist({ last: STU.st }).catch(() => {}); }, 1200); }
+  async function stuBlob(it) { const cv = document.createElement('canvas'); await stuDraw(cv, it, STU.st); return new Promise(r => cv.toBlob(r, STU.st.type, .93)); }
+  $('studio').addEventListener('click', async e => {
+    if (!STU) return; const s = STU.st, it = STU.items[STU.cur];
+    if (e.target.closest('#stu-x')) { closeStudio(); return; }
+    const sg = e.target.closest('.stu-seg button'); if (sg) { const k = sg.parentElement.dataset.st; s[k] = sg.dataset.v; sg.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === sg))); if (k === 'type') { const b = e.target.closest('.ov-in').querySelector('[data-dl="one"]'); if (b) b.textContent = 'Télécharger ' + (s.type === 'image/png' ? 'PNG' : 'JPEG'); } if (k === 'tpl' && s.tpl === 'nuit' && lum(s.bg) > .4) { Object.assign(s, { pal: 'nuit', bg: STU_PALETTES.nuit.bg, fg: STU_PALETTES.nuit.fg, accent: STU_PALETTES.nuit.accent }); stuUI(); } stuSync(false); return; }
+    const sw2 = e.target.closest('[data-show]'); if (sw2) { const k = sw2.dataset.show; s.show[k] = s.show[k] === false; sw2.setAttribute('aria-pressed', String(s.show[k] !== false)); stuSync(false); return; }
+    const pal = e.target.closest('[data-pal]'); if (pal) { const p = STU_PALETTES[pal.dataset.pal]; Object.assign(s, { pal: pal.dataset.pal, bg: p.bg, fg: p.fg, accent: p.accent }); stuUI(); stuSync(false); return; }
+    const ph = e.target.closest('[data-ph]'); if (ph) { it.photo = it.photos[+ph.dataset.ph]; stuUI(); stuSync(false); return; }
+    const nav = e.target.closest('[data-nav]'); if (nav) { STU.cur = (STU.cur + +nav.dataset.nav + STU.items.length) % STU.items.length; stuUI(); stuSync(); return; }
+    const cap = e.target.closest('[data-cap]'); if (cap) { if (cap.dataset.cap === 'next') { STU.cap++; stuSync(); } else { try { await navigator.clipboard.writeText($('stu-cap').value); toast('Légende copiée ✓'); } catch (err) { $('stu-cap').select(); toast('Sélectionnée : copie-la avec ton clavier'); } } return; }
+    const ld = e.target.closest('[data-load]'); if (ld) { const x = stuSaved()[+ld.dataset.load]; if (x) { const { nom, ...st } = x; STU.st = { ...STU_DEF, ...st, show: { ...STU_DEF.show, ...(st.show || {}) } }; stuUI(); stuSync(false); toast(`Modèle « ${nom} » appliqué`); } return; }
+    const un = e.target.closest('[data-unsave]'); if (un) { const l = stuSaved().slice(); l.splice(+un.dataset.unsave, 1); await stuPersist({ styles: l }); setTimeout(() => { if (STU) stuUI(); }, 80); return; }
+    if (e.target.closest('[data-save]')) { const nom = ($('stu-name').value.trim() || `Modèle ${stuSaved().length + 1}`).slice(0, 30); const l = stuSaved().filter(x => x.nom !== nom).concat([{ nom, ...JSON.parse(JSON.stringify(s)) }]).slice(-12); await stuPersist({ styles: l, last: s }); toast(`Modèle « ${nom} » enregistré ✓`); setTimeout(() => { if (STU) stuUI(); }, 80); return; }
+    const dl = e.target.closest('[data-dl]');
+    if (dl) {
+      dl.disabled = true; const say = $('stu-say'); const all = dl.dataset.dl === 'all' ? STU.items : [it];
+      try {
+        const ext = s.type === 'image/png' ? 'png' : 'jpg', files = [];
+        for (let i = 0; i < all.length; i++) { say.textContent = all.length > 1 ? `Création ${i + 1}/${all.length}…` : 'Création…'; const b = await stuBlob(all[i]); if (!b) throw new Error('image refusée par le navigateur'); files.push({ name: `${stuSlug(all[i].title)}-${s.fmt}.${ext}`, blob: b }); }
+        const r = await stuDeliver(files); say.textContent = r === 'annule' ? '' : r === 'partage' ? 'Partagé ✓' : files.length > 1 ? `${files.length} visuels prêts ✓` : 'Visuel prêt ✓';
+      } catch (err) { say.textContent = ''; toast(err && err.code === 'declined' ? 'Téléchargement annulé' : 'Création impossible : ' + ((err && (err.message || err.code)) || 'erreur'), true); }
+      finally { dl.disabled = false; }
+    }
+  });
+  $('studio').addEventListener('input', e => {
+    if (!STU) return; const s = STU.st, it = STU.items[STU.cur], id = e.target.id;
+    if (id === 'stu-title') it.title = e.target.value; else if (id === 'stu-sub') it.sub = e.target.value; else if (id === 'stu-price') it.price = e.target.value;
+    else if (id === 'stu-handle') s.handle = e.target.value.trim(); else if (id === 'stu-cta') s.cta = e.target.value;
+    else if (id === 'stu-bg') { s.bg = e.target.value; s.pal = ''; } else if (id === 'stu-fg') { s.fg = e.target.value; s.pal = ''; } else if (id === 'stu-acc') { s.accent = e.target.value; s.pal = ''; }
+    else if (id === 'stu-cap') return;
+    else return;
+    stuSync(id !== 'stu-bg' && id !== 'stu-fg' && id !== 'stu-acc');
+  });
+  $('studio').addEventListener('change', async e => {
+    if (!STU) return; const s = STU.st, it = STU.items[STU.cur];
+    if (e.target.id === 'stu-status') { it.status = e.target.value; stuSync(); }
+    if (e.target.id === 'stu-font') { s.font = e.target.value; stuSync(false); }
+    if (e.target.id === 'stu-file' && e.target.files[0]) { const u = URL.createObjectURL(e.target.files[0]); it.photos = [u].concat(it.photos); it.photo = u; s.show.photo = true; stuUI(); stuSync(false); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && STU && !$('studio').hidden) closeStudio(); });
 
   $('ns-open-foot').addEventListener('click', openNset);
 

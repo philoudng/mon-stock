@@ -8,6 +8,7 @@
 //   POST ?task=panier            { lignes:[{id,q}], livraison } → { url } du paiement Stripe
 //   GET  ?task=statut&session=…  état d'une commande (page « merci »)
 //   POST ?task=annule&session=…  paiement abandonné : libère les articles tout de suite
+//   GET  ?task=img&u=…           illustration d'un site de cartes, renvoyée avec CORS (visuels Instagram du site)
 
 const SB_URL = (Deno.env.get('SUPABASE_URL') || '').replace(/\/+$/, '');
 const SITE = 'https://stock.philoudng.fr/', SHOP = SITE + 'boutique/';
@@ -173,6 +174,18 @@ async function annule(url) {
   return json({ ok: true });
 }
 
+// Illustrations des cartes pour le studio Instagram : seuls ces sites, seulement des images (pas un proxy ouvert)
+const IMG_HOSTS = /^(assets\.tcgdex\.net|images\.pokemontcg\.io|[a-z0-9-]+\.supabase\.co|(fr|en|asia-en|www)\.onepiece-cardgame\.com|optcgapi\.com)$/;
+async function img(url) {
+  let p; try { p = new URL(String(url.searchParams.get('u') || '')); } catch (_) { return json({ ok: false }, 400); }
+  if (p.protocol !== 'https:' || !IMG_HOSTS.test(p.hostname)) return json({ ok: false, msg: 'site non autorisé' }, 403);
+  const r = await fetch(p.href, { headers: { Accept: 'image/*', 'User-Agent': 'StockPhilou/1.0' } });
+  const ct = r.headers.get('content-type') || '';
+  if (!r.ok || !/^image\//.test(ct)) return json({ ok: false }, 502);
+  const buf = await r.arrayBuffer(); if (buf.byteLength > 8e6) return json({ ok: false }, 413);
+  return new Response(buf, { headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=604800', ...CORS } });
+}
+
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   const url = new URL(req.url), task = url.searchParams.get('task') || 'liste';
@@ -181,6 +194,7 @@ Deno.serve(async req => {
     if (task === 'panier' && req.method === 'POST') return await panier(req);
     if (task === 'statut') return await statut(url);
     if (task === 'annule' && req.method === 'POST') return await annule(url);
+    if (task === 'img') return await img(url);
     return json({ ok: false, msg: 'tâche inconnue' }, 400);
   } catch (e) { console.error(task, e); return json({ ok: false, msg: 'Erreur du serveur, réessaie dans un instant.' }, 500); }
 });
