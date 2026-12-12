@@ -102,8 +102,9 @@ function makeCalc(raw, today) {
     const s = mkey(a.date); if (s === null || k < s) return 0;
     const end = a.actif === false ? (mkey(a.fin) ?? s) : Infinity;
     if (k > end) return 0;
-    if (a.freq === 'annuel') return ((k - s) % 12 === 0) ? a.montant : 0;
-    return a.montant;
+    let m = a.montant; if (Array.isArray(a.avant)) { const p = a.avant.filter((x: any) => x && k < x.k).sort((x: any, y: any) => x.k - y.k)[0]; if (p && typeof p.m === 'number') m = p.m; }   // v83 : prix successifs
+    if (a.freq === 'annuel') return ((k - s) % 12 === 0) ? m : 0;
+    return m;
   }
   const implicitCost = t => (t.kind === 'tcg' && t.sens === 'vente' && !t.achatId && typeof t.cout === 'number' && t.cout > 0) ? t.cout : 0;
   const costDate = t => t.cdate || t.date;
@@ -111,6 +112,7 @@ function makeCalc(raw, today) {
     if (e.kind === 'tcg') return e.sens === 'vente' ? e.montant : -e.montant;
     if (e.kind === 'achat' && e.cat === 'abonnement') { const s = mkey(e.date); if (s === null) return 0; let t = 0; for (let k = s; k <= NOWK; k++) t += subCost(e, k); return -t; }
     if (e.kind === 'achat') return -e.montant;
+    if (e.kind === 'releve') return cents((Array.isArray(e.ops) ? e.ops : []).reduce((s: number, o: any) => s + (o && !o.x && typeof o.m === 'number' ? o.m : 0), 0));   // v83 : relevés bancaires
     return 0;
   }
   const soldeOf = c => cents((c.solde || 0) + all.filter(e => e.compteId === c._id && e.kind !== 'compte').reduce((s, e) => s + flowOf(e), 0));

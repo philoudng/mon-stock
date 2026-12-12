@@ -182,8 +182,7 @@ async function pushToUser(uid, payload, cat, urgent, onlyId) {
   }
   return { sent, devices: elig.length, errors };
 }
-
-// ===== Stock Philou · moteur des notifications (v78)
+// ===== Stock Philou · moteur des notifications (v78, abonnements et relevés bancaires : v83)
 // Même code côté serveur (fonction Supabase « notif ») et dans la version Claude : à partir des données du stock,
 // des réglages et de l'historique des prix, il propose des notifications. Il ne les envoie pas : chaque
 // proposition porte une clé anti-doublon (dedupe) et un délai minimal (cooldown, en heures).
@@ -234,6 +233,9 @@ const NotifEngine = (() => {
       th: { points: 10 }, f: [{ k: 'points', l: 'Écart de marge', u: 'points', min: 2, max: 100, step: 1 }] },
     recap: { cat: 'finances', l: 'Récapitulatif des performances', d: 'Ventes, bénéfice, stock et cartes qui bougent', ch: ['app', 'discord'], mode: 'instant', prio: 1, cd: 0,
       th: { freq: 'semaine' }, f: [{ k: 'freq', l: 'Fréquence', opts: [['jour', 'Chaque jour'], ['semaine', 'Chaque lundi'], ['mois', 'Le 1er du mois']] }] },
+    abonnement_echeance: { cat: 'finances', l: 'Prélèvement d’abonnement à venir', d: 'Quelques jours avant chaque échéance d’un abonnement actif', ch: ['app'], mode: 'instant', prio: 1, cd: 24 * 20,
+      th: { jours: 2 }, f: [{ k: 'jours', l: 'Prévenir', u: 'jour(s) avant', min: 0, max: 10, step: 1 }] },
+    abonnement_hausse: { cat: 'finances', l: 'Hausse de prix d’un abonnement', d: 'Un prélèvement de ton relevé bancaire est plus cher que le prix enregistré', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 * 300 },
 
     sync_erreur: { cat: 'systeme', l: 'Erreur de synchronisation', d: 'Tes changements n’arrivent pas au serveur', ch: ['app'], mode: 'instant', prio: 2, cd: 24 },
     api_erreur: { cat: 'systeme', l: 'Problème de connexion à une API', d: 'Stripe, Whatnot, Cardmarket… ne répond pas', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 },
@@ -310,8 +312,9 @@ const NotifEngine = (() => {
       const s = mkey(a.date); if (s === null || k < s) return 0;
       const end = a.actif === false ? (mkey(a.fin) ?? s) : Infinity;
       if (k > end) return 0;
-      if (a.freq === 'annuel') return ((k - s) % 12 === 0) ? a.montant : 0;
-      return a.montant;
+      const m = aboPrice(a, k);
+      if (a.freq === 'annuel') return ((k - s) % 12 === 0) ? m : 0;
+      return m;
     }
     const implicitCost = t => (t.kind === 'tcg' && t.sens === 'vente' && !t.achatId && typeof t.cout === 'number' && t.cout > 0) ? t.cout : 0;
     const costDate = t => t.cdate || t.date;
@@ -319,6 +322,7 @@ const NotifEngine = (() => {
       if (e.kind === 'tcg') return e.sens === 'vente' ? e.montant : -e.montant;
       if (e.kind === 'achat' && e.cat === 'abonnement') { const s = mkey(e.date); if (s === null) return 0; let t = 0; for (let k = s; k <= NOWK; k++) t += subCost(e, k); return -t; }
       if (e.kind === 'achat') return -e.montant;
+      if (e.kind === 'releve') return releveFlow(e);
       return 0;
     }
     const soldeOf = c => cents((c.solde || 0) + all.filter(e => e.compteId === c._id && e.kind !== 'compte').reduce((s, e) => s + flowOf(e), 0));
@@ -383,6 +387,81 @@ const NotifEngine = (() => {
   }
 
   const linkOf = (base, q) => base + (base.includes('?') ? '&' : '?') + q;
+
+  // ---- Abonnements : prix en vigueur un mois donné, prochaine échéance
+  function aboPrice(a, k) {
+    let m = a.montant || 0;
+    if (Array.isArray(a.avant) && k != null) { const p = a.avant.filter(x => x && k < x.k).sort((x, y) => x.k - y.k)[0]; if (p && typeof p.m === 'number') m = p.m; }
+    return m;
+  }
+  const pad2 = n => String(n).padStart(2, '0');
+  function addMonths(iso, n) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); if (!m) return null;
+    const y = +m[1], mo = +m[2] - 1 + n, d = +m[3], Y = y + Math.floor(mo / 12), M = ((mo % 12) + 12) % 12;
+    const last = new Date(Date.UTC(Y, M + 1, 0)).getUTCDate();
+    return `${Y}-${pad2(M + 1)}-${pad2(Math.min(d, last))}`;
+  }
+  function nextDue(a, today) {
+    if (!a || a.actif === false || !/^\d{4}-\d{2}-\d{2}/.test(a.date || '')) return null;
+    const step = a.freq === 'annuel' ? 12 : 1, tn = dnum(today);
+    let k = 0, d = a.date;
+    while (dnum(d) < tn && k < 2400) { k += step; d = addMonths(a.date, k); }
+    return d;
+  }
+  // ---- Relevés bancaires : solde, marchands, paiements récurrents
+  const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function releveFlow(e) { return cents((Array.isArray(e.ops) ? e.ops : []).reduce((s, o) => s + (o && !o.x && typeof o.m === 'number' ? o.m : 0), 0)); }
+  const MERCHANTS = [[/netflix/, 'Netflix'], [/spotify/, 'Spotify'], [/deezer/, 'Deezer'], [/disney/, 'Disney+'], [/canal\s?\+|canalplus|canal plus/, 'Canal+'], [/prime\s?video|amazon\s?prime|amzn\s?prime|prime\s?member/, 'Amazon Prime'],
+    [/apple\.com|itunes|icloud|apple services/, 'Apple'], [/google\s?(one|storage|play)|youtube/, 'Google'], [/playstation|\bpsn\b|sony interactive/, 'PlayStation'], [/xbox|microsoft/, 'Microsoft'], [/nintendo/, 'Nintendo'],
+    [/adobe/, 'Adobe'], [/openai|chatgpt/, 'ChatGPT'], [/anthropic|claude\.ai/, 'Claude'], [/basic.?fit/, 'Basic-Fit'], [/fitness\s?park/, 'Fitness Park'], [/crunchyroll/, 'Crunchyroll'], [/twitch/, 'Twitch'], [/patreon/, 'Patreon'],
+    [/dropbox/, 'Dropbox'], [/notion/, 'Notion'], [/canva/, 'Canva'], [/free\s?mobile/, 'Free Mobile'], [/free\s?(telecom|haut debit|box)|freebox/, 'Free'], [/red\s?by\s?sfr/, 'RED by SFR'], [/\bsfr\b/, 'SFR'], [/bouygues|b&you/, 'Bouygues Telecom'],
+    [/\bsosh\b/, 'Sosh'], [/\borange\b/, 'Orange'], [/navigo|comutitres/, 'Navigo'], [/\bedf\b/, 'EDF'], [/engie/, 'Engie'], [/cardmarket|sammelkartenmarkt/, 'Cardmarket'], [/vinted/, 'Vinted'], [/whatnot/, 'Whatnot'],
+    [/stripe/, 'Stripe'], [/paypal/, 'PayPal'], [/uber\s?eats/, 'Uber Eats'], [/deliveroo/, 'Deliveroo'], [/just\s?eat/, 'Just Eat'], [/\buber\b/, 'Uber'], [/\bbolt\b/, 'Bolt'], [/amazon|amzn/, 'Amazon'], [/\bsncf|ouigo/, 'SNCF'], [/\bratp\b/, 'RATP'],
+    [/mcdonald|\bmcdo\b/, 'McDonald’s'], [/burger\s?king/, 'Burger King'], [/\bkfc\b/, 'KFC'], [/starbucks/, 'Starbucks'], [/carrefour/, 'Carrefour'], [/leclerc/, 'E.Leclerc'], [/auchan/, 'Auchan'], [/\blidl\b/, 'Lidl'], [/\baldi\b/, 'Aldi'],
+    [/monoprix/, 'Monoprix'], [/franprix/, 'Franprix'], [/intermarche/, 'Intermarché'], [/super\s?u\b|hyper\s?u\b|u express/, 'Magasins U'], [/picard/, 'Picard'], [/fnac/, 'Fnac'], [/darty/, 'Darty'], [/decathlon/, 'Decathlon'],
+    [/zalando/, 'Zalando'], [/\bshein\b/, 'Shein'], [/\btemu\b/, 'Temu'], [/aliexpress/, 'AliExpress'], [/ebay/, 'eBay'], [/leboncoin/, 'Leboncoin'], [/steam(games|powered)?\b/, 'Steam'], [/ugc\b/, 'UGC'], [/pathe/, 'Pathé'],
+    [/pokemon\s?center/, 'Pokémon Center'], [/ultra\s?jeux/, 'Ultra Jeux'], [/philibert/, 'Philibert'], [/lydia/, 'Lydia'], [/sumeria/, 'Sumeria'], [/revolut/, 'Revolut'], [/doctolib/, 'Doctolib'], [/ameli|cpam/, 'Assurance maladie']];
+  function merchant(label) {
+    const s = fold(label);
+    for (const [re, n] of MERCHANTS) if (re.test(s)) return { n, k: fold(n) };
+    const t = s.replace(/^(paiement|achat|facture|pmt|carte)\s+(par\s+)?(carte|cb)?\b\s*/, '').replace(/^(cb|carte)\s*(x?\*?\d{4})?\s*/, '')
+      .replace(/^(prlv|prelevement|prelev|prel)\s+(sepa\s+)?/, '').replace(/^(vir|virement)\s+(sepa\s+)?(recu|emis|inst(antane)?|permanent|europeen)?\s*(de|vers|a|en faveur de|pour|du|au)?\s*/, '')
+      .replace(/\b\d{1,2}[\/.]\d{1,2}([\/.]\d{2,4})?\b/g, ' ').replace(/\b(ech|ref|id|mdt|rum|emetteur|libelle|motif|nnn|cb|fact|date|tx|trx)\b[\s\/:.\-]*[a-z0-9]*/g, ' ')
+      .replace(/[^a-z&' ]+/g, ' ').replace(/\b(sepa|sas|sarl|eurl|sa|fr|paris|france|com|www)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    const w = t.split(' ').filter(x => x.length > 1).slice(0, 3).join(' ');
+    return { n: w ? w.replace(/(^|\s)\S/g, c => c.toUpperCase()) : 'Opération', k: w || '?' };
+  }
+  function opsOf(raw) { const out = []; (raw || []).forEach(e => { if (e && e.kind === 'releve' && Array.isArray(e.ops)) e.ops.forEach((o, i) => { if (o && o.d) out.push({ ...o, rid: e._id, i, compteId: e.compteId }); }); }); return out; }
+  // Paiements qui reviennent chaque mois ou chaque année (au moins deux, à intervalle régulier, montant stable)
+  function recurrents(raw, today) {
+    const tn = dnum(today), g = new Map();
+    opsOf(raw).filter(o => o.m < 0 && !o.it && o.c !== 'retraits' && o.c !== 'interne' && o.c !== 'virements' && o.c !== 'tcg').forEach(o => {
+      const mk = merchant(o.l || o.n); if (mk.k === '?') return;
+      if (!g.has(mk.k)) g.set(mk.k, { k: mk.k, n: mk.n, ops: [] }); g.get(mk.k).ops.push(o);
+    });
+    const res = [];
+    for (const x of g.values()) {
+      const L = x.ops.slice().sort((a, b) => a.d.localeCompare(b.d) || (a.m - b.m)); if (L.length < 2) continue;
+      const iv = []; for (let i = 1; i < L.length; i++) iv.push(dnum(L[i].d) - dnum(L[i - 1].d));
+      const mi = median(iv); let freq = null;
+      if (mi >= 26 && mi <= 35) freq = 'mensuel'; else if (mi >= 350 && mi <= 380) freq = 'annuel'; else continue;
+      const reg = iv.filter(v => freq === 'mensuel' ? v >= 24 && v <= 38 : v >= 340 && v <= 390).length / iv.length;
+      if (reg < 0.75) continue;
+      const amts = L.map(o => -o.m), med = median(amts), stable = amts.filter(a => Math.abs(a - med) <= Math.max(1, med * 0.25)).length / amts.length;
+      if (stable < 0.7) continue;
+      const lastD = L[L.length - 1].d; if (tn - dnum(lastD) > (freq === 'mensuel' ? 50 : 420)) continue;
+      const last = amts[amts.length - 1], prev = amts.length > 1 ? amts[amts.length - 2] : null;
+      res.push({ key: x.k, nom: x.n, freq, last: cents(last), prev: prev != null ? cents(prev) : null, var: prev != null ? cents(last - prev) : 0, lastDate: lastD, first: L[0].d,
+        next: addMonths(lastD, freq === 'mensuel' ? 1 : 12), n: L.length, mensuel: cents(freq === 'mensuel' ? last : last / 12), annuel: cents(freq === 'mensuel' ? last * 12 : last),
+        conf: L.length >= 3 ? 'sure' : 'probable', compteId: L[L.length - 1].compteId, ops: L.map(o => ({ d: o.d, m: o.m, rid: o.rid, i: o.i })) });
+    }
+    return res.sort((a, b) => b.annuel - a.annuel);
+  }
+  // Abonnement déjà enregistré pour ce paiement récurrent (même marchand)
+  function aboMatch(abos, r) {
+    const nk = fold(r.nom), key = r.key;
+    return (abos || []).find(a => { const al = fold(a.libelle); if (!al) return false; return al === nk || al.includes(nk) || nk.includes(al) || merchant(a.libelle).k === key; }) || null;
+  }
 
   // ---- Évaluation : renvoie les notifications à créer
   // o = { raw, prefs, today, hist, base, ctx:{ market:{updated}, orders:[…], shop:{…} } }
@@ -505,7 +584,7 @@ const NotifEngine = (() => {
       add({ type: 'objectif_benef', title: 'Objectif de bénéfice du mois atteint', body: `${eur(mt.net)} de bénéfice net ce mois-ci pour un objectif de ${eur(th('objectif_benef').montant)}.`, link: linkOf(base, 'vue=stock'), data: { net: cents(mt.net) }, dedupe: `benef:${mk}`, cd: 24 * 40 });
     if (on('objectif_epargne')) C.of('objectif').forEach(g => {
       if (!(g.montant > 0)) return; const have = C.goalValue(g);
-      if (have >= g.montant) add({ type: 'objectif_epargne', title: `Objectif « ${g.nom || 'objectif'} » atteint 🎉`, body: `${eur(have)} pour ${eur(g.montant)} visés.`, link: linkOf(base, 'vue=stock'), data: { goal: g._id }, dedupe: `objectif:${g._id}:${g.montant}` });
+      if (have >= g.montant) add({ type: 'objectif_epargne', title: `Objectif « ${g.nom || 'objectif'} » atteint`, body: `${eur(have)} pour ${eur(g.montant)} visés.`, link: linkOf(base, 'vue=stock'), data: { goal: g._id }, dedupe: `objectif:${g._id}:${g.montant}` });
     });
     if (on('rentabilite_var')) {
       const vs = C.of('tcg').filter(t => t.sens === 'vente' && typeof t.cout === 'number' && t.montant > 0 && t.date);
@@ -532,6 +611,28 @@ const NotifEngine = (() => {
       }
     }
 
+    // 3 bis) Abonnements : échéances proches, hausses de prix vues dans les relevés
+    const frD = iso => { const d = new Date(dnum(iso) * 864e5); return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' }); };
+    const abos = C.of('achat').filter(a => a.cat === 'abonnement' && a.actif !== false && a.montant > 0);
+    if (on('abonnement_echeance')) {
+      const jours = Math.max(0, Math.round(th('abonnement_echeance').jours ?? 2));
+      abos.forEach(a => {
+        const due = nextDue(a, today); if (!due) return; const dd = dnum(due) - todayN;
+        if (dd < 0 || dd > jours) return;
+        const cpt = a.compteId && C.of('compte').find(c => c._id === a.compteId);
+        add({ type: 'abonnement_echeance', title: `Prélèvement ${a.libelle || 'd’abonnement'} ${dd === 0 ? 'aujourd’hui' : dd === 1 ? 'demain' : 'dans ' + dd + ' jours'}`,
+          body: `${eur(aboPrice(a, mkey(due)))} le ${frD(due)}${cpt ? ' sur ' + cpt.nom : ''}.`, link: linkOf(base, 'vue=stock&onglet=abonnements'), data: { abo: a._id, due }, dedupe: `echeance:${a._id}:${due}` });
+      });
+    }
+    if (on('abonnement_hausse')) {
+      recurrents(o.raw, today).forEach(r => {
+        const a = aboMatch(abos, r); if (!a) return;
+        const cur = aboPrice(a, mkey(r.lastDate)); if (!(r.last - cur >= Math.max(0.5, cur * 0.02))) return;
+        add({ type: 'abonnement_hausse', title: `${a.libelle} passe à ${eur(r.last)}`, body: `Prélèvement du ${frD(r.lastDate)} : ${eur(r.last)} au lieu de ${eur(cur)}. Mets à jour le prix dans Abonnements pour garder des totaux justes.`,
+          link: linkOf(base, 'vue=stock&onglet=abonnements'), data: { abo: a._id, prix: r.last, avant: cur, date: r.lastDate }, dedupe: `hausse:${a._id}:${r.lastDate}` });
+      });
+    }
+
     // 4) Ventes : rappels d'expédition (commandes de la boutique)
     if (on('a_expedier') && o.ctx && Array.isArray(o.ctx.orders)) {
       const lim = Math.max(1, th('a_expedier').jours || 2);
@@ -556,9 +657,8 @@ const NotifEngine = (() => {
     return out;
   }
 
-  return { CATS, TYPES, CHANNELS, defaults, prefsOf, calc, evaluate, seriesOf, variation, refOf, imgOf, eur, pctTxt, dnum, dstr, cents, qteOf, puOf, gameName };
+  return { CATS, TYPES, CHANNELS, defaults, prefsOf, calc, evaluate, seriesOf, variation, refOf, imgOf, eur, pctTxt, dnum, dstr, cents, qteOf, puOf, gameName, aboPrice, nextDue, addMonths, merchant, opsOf, recurrents, aboMatch, releveFlow, fold };
 })();
-
 
 // ---- Canaux : Discord (bot) et e-mail (Resend)
 const eur = n => NotifEngine.eur(n);

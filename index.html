@@ -1517,6 +1517,89 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
   .goal-row .gsrc{grid-column:1/3;grid-row:4;font-size:.75rem}
   .goal-row > .ico{grid-column:3;grid-row:3;justify-self:end}
 }
+/* ======== v83 · Relevés bancaires, opérations, abonnements repérés */
+#bank-box{margin-top:22px}
+#bank-box .list-head{align-items:center}
+#bank-box .list-head .btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:.8125rem}
+.bank-e{margin:4px 0 0}
+.bank-k{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:6px 0 12px}
+.bank-k > div{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.bank-k span{font-size:.75rem;color:var(--muted)}
+.bank-k b{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bank-k small{font-size:.72rem;color:var(--faint)}
+.bank-cats{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:7px}
+.bank-cats li{display:grid;grid-template-columns:minmax(0,170px) 1fr auto;align-items:center;gap:10px;font-size:.8125rem}
+.bc-n{display:flex;align-items:center;gap:7px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-n .ui-i{color:var(--muted)}
+.bc-b{height:6px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.bc-b i{display:block;height:100%;border-radius:99px;background:var(--c1)}
+.bc-v{font-variant-numeric:tabular-nums;color:var(--muted)}
+.bank-r{list-style:none;margin:0 0 10px;padding:0}
+.bank-r li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line-soft)}
+.bank-r li > span:first-child{flex:1;min-width:0;display:flex;flex-direction:column;font-size:.85rem}
+.bank-r small{color:var(--muted);font-size:.75rem}
+.bank-ra{display:flex;gap:12px}
+.bank-ra .linkbtn{font-size:.8125rem}
+#bank-box > .btn{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:640px){.bank-k{grid-template-columns:1fr 1fr}.bank-k > div:last-child{grid-column:1/-1}.bank-cats li{grid-template-columns:minmax(0,130px) 1fr auto}}
+
+/* Fenêtre d'import */
+.bki-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:28px 16px;border:1.5px dashed var(--line-strong);border-radius:var(--r);background:var(--surface);color:var(--muted);text-align:center;cursor:pointer;transition:border-color var(--t) var(--ease),background-color var(--t) var(--ease)}
+.bki-drop b{color:var(--fg);font-weight:500}
+.bki-drop:hover,.bki-drop.over{border-color:var(--fg);background:var(--sunk)}
+.bki-drop:focus-within{outline:2px solid var(--ring);outline-offset:2px}
+.bki-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bki-map label{display:flex;flex-direction:column;gap:4px;font-size:.75rem;color:var(--muted);min-width:0}
+.bki-map label > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg);font-weight:500}
+.bki-map select{font-size:.8125rem;height:34px;padding:4px 28px 4px 8px}
+.bki-l{display:flex;flex-direction:column;margin:8px 0}
+.bki-r{display:grid;grid-template-columns:auto 82px minmax(0,1fr) 170px 96px 118px;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid var(--line-soft);font-size:.8125rem}
+.bki-r:first-child{border-top:0}
+.bki-r.off{opacity:.5}
+.bki-ck{display:inline-flex;align-items:center}
+.bki-d{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bki-t{min-width:0;display:flex;flex-direction:column}
+.bki-t b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bki-t small{color:var(--muted);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bki-c{font-size:.78rem;height:30px;padding:2px 26px 2px 8px;min-width:0}
+.bki-m{text-align:right;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.bki-m.pos{color:var(--good)}
+.bki-s{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.bki-s .pill{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bki-sol{display:flex;flex-direction:column;gap:8px}
+.bki-sol b{font-variant-numeric:tabular-nums}
+.bkv-f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bkv-f .search{flex:1 1 220px;margin:0}
+.bkv-f select{height:38px;font-size:.8125rem}
+.bkv-l .bki-r{grid-template-columns:82px minmax(0,1fr) 170px 96px auto}
+.bkv-m{display:flex;justify-content:space-between;align-items:baseline;padding:14px 2px 4px;font-size:.8125rem;border-bottom:1px solid var(--line)}
+.bkv-m span{color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .bki-r{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ck t m" "ck d c" "ck s s";row-gap:4px}
+  .bki-ck{grid-area:ck}.bki-t{grid-area:t}.bki-m{grid-area:m}.bki-d{grid-area:d;font-size:.72rem}.bki-c{grid-area:c;justify-self:end;max-width:170px}.bki-s{grid-area:s}
+  .bkv-l .bki-r{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"t m x" "d c x"}
+  .bkv-l .bki-r .ov-x{grid-area:x}
+}
+
+/* Abonnements repérés dans les relevés */
+.abo-det{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:16px}
+.abo-det[hidden]{display:none}
+.abo-det .list-head{margin:0 0 4px}
+.abo-det h3{display:flex;align-items:center;gap:6px}
+.abo-l{list-style:none;margin:0;padding:0}
+.abo-l li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line-soft)}
+.abo-l li:first-child{border-top:0}
+.abo-t{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:.85rem}
+.abo-t b{font-weight:500}
+.abo-t small{color:var(--muted);font-size:.75rem;line-height:1.45}
+.abo-a{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.abo-a .btn{padding:6px 12px;font-size:.8125rem}
+
+/* Réglages : titre de la section repliable « Historique et corbeille » */
+.hx-det > summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;cursor:pointer;list-style:none}
+.hx-det > summary::-webkit-details-marker{display:none}
+.hx-det > summary::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);margin-right:2px;transition:transform var(--t) var(--ease);align-self:center}
+.hx-det[open] > summary::before{transform:rotate(45deg)}
 </style>
 </head>
 <body>
@@ -1626,6 +1709,7 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
     <div>
       <div class="list-head"><h3>Mes comptes</h3><span class="num" id="l-cash-total"></span></div>
       <div id="l-comptes"></div>
+      <div id="bank-box"></div>
     </div>
   </section>
 
@@ -1652,6 +1736,7 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
       <p class="msg" hidden></p>
     </form>
     <div>
+      <div class="abo-det" id="abo-det" hidden></div>
       <div class="list-head"><h3>Abonnements et dépenses</h3><span class="num" id="l-achats-total"></span></div>
       <div id="l-achats"></div>
     </div>
@@ -2061,8 +2146,9 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 82 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 83 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v83</span><span>Import des relevés bancaires (CSV) dans Trésorerie : formats des banques françaises, de Revolut et de N26 reconnus, colonnes modifiables, aperçu avec doublons, virements internes, rapprochements avec tes achats, ventes et abonnements, et anomalies ; tu coches, corriges les catégories et choisis le solde du compte avant d’importer. Résumé des relevés par mois et par catégorie, liste des opérations modifiable. Abonnements repérés tout seuls dans les relevés (montant, fréquence, dernier et prochain prélèvement, coût par mois et par an, hausses) : tu les ajoutes, les modifies ou les ignores. Nouvelles notifications : prélèvement d’abonnement à venir et hausse de prix ; le prix d’un abonnement peut changer sans réécrire les mois passés.</span></li>
         <li><span class="v">v82</span><span>Recherche globale et palette de commandes (⌘K ou Ctrl+K, loupe en haut) : cartes, stock, ventes, commandes, dépenses, abonnements, comptes, Vinted, Whatnot, pages et actions, tolérante aux fautes de frappe, au clavier. Bouton « + » flottant pour créer en deux gestes (achat, vente, dépense, carte, article Vinted, scan, commande, abonnement). « Annuler » pendant 10 secondes après une suppression ou une modification, corbeille de 30 jours et historique (Réglages → Historique et corbeille). Vue galerie du stock avec tri, filtres, taille des vignettes et détails, mémorisés. Sélection multiple (appui long ou « Sélectionner ») et actions groupées : mise en vente, prix (fixe, %, cote), caractéristiques, visuels Instagram, alertes, export CSV, archivage, suppression. Commande manuelle pour les ventes directes (Instagram, main propre). </span></li>
         <li><span class="v">v81</span><span>Nouvelle navigation sur téléphone : une barre en bas (Accueil, Stock, Boutique, Notifications, Plus), une section par onglet qui garde ta position de défilement, les licences regroupées dans Stock avec un sélecteur, et une feuille « Plus » (Trésorerie, Abonnements, Bilan, Balance, Whatnot, Vinted, thème, réglages). Accueil plus calme : les objectifs atteints sont rangés dans une ligne repliable et un bloc « À faire » liste ce qui demande une action (commandes à expédier, alertes de prix, synchronisation, paiements en attente, fiches à compléter, sauvegarde), chaque ligne mène au bon endroit. Filtre « À compléter » dans les registres. Icônes fines à la place des emojis. Mode discret (œil en haut de page) : tous les montants sont masqués à l’écran, sans décalage, avec l’option de l’activer à chaque ouverture.</span></li>
         <li><span class="v">v80</span><span>Studio Instagram : un visuel prêt à poster en un clic depuis la fiche d’un article (bouton « Visuel Insta ») ou pour tous les articles en boutique d’un coup. Formats carré 1080 × 1080, portrait 1080 × 1350 et story 1080 × 1920 ; 4 modèles sobres (Épuré, Vitrine, Étiquette, Nuit) ; photo, titre, caractéristiques, prix, statut (disponible, réservé, vendu), logo, compte Instagram et appel à l’action modifiables ou masquables ; couleurs, fond uni ou photo floutée, 4 polices ; aperçu en direct ; modèles enregistrés ; téléchargement PNG ou JPEG haute qualité (sur téléphone : partage direct vers Photos ou Instagram) ; légende suggérée avec les bons hashtags.</span></li>
@@ -2176,6 +2262,8 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
     </div>
   </div>
 </div>
+<div class="ov" id="bki" hidden role="dialog" aria-modal="true" aria-labelledby="bki-t"><div class="ov-in" id="bki-in"></div></div>
+<div class="ov" id="bkv" hidden role="dialog" aria-modal="true" aria-labelledby="bkv-t"><div class="ov-in" id="bkv-in"></div></div>
 <div class="ck" id="ck" hidden>
   <div class="ck-bd"></div>
   <div class="ck-in" role="dialog" aria-modal="true" aria-label="Rechercher et agir">
@@ -2304,8 +2392,9 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
     const s = mkey(a.date); if(s===null || k<s) return 0;
     const end = a.actif===false ? (mkey(a.fin) ?? s) : Infinity;
     if(k>end) return 0;
-    if(a.freq==='annuel') return ((k - s) % 12 === 0) ? a.montant : 0;
-    return a.montant;
+    let m=a.montant; if(Array.isArray(a.avant)){ const p=a.avant.filter(x=>x && k<x.k).sort((x,y)=>x.k-y.k)[0]; if(p && typeof p.m==='number') m=p.m; }
+    if(a.freq==='annuel') return ((k - s) % 12 === 0) ? m : 0;
+    return m;
   }
   // Vente saisie directement (pas issue d'un achat du registre) avec prix d'achat : ce prix compte comme une dépense
   const implicitCost = t => (t.kind==='tcg' && t.sens==='vente' && !t.achatId && typeof t.cout==='number' && t.cout>0) ? t.cout : 0;
@@ -2375,8 +2464,8 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
   }
   function render(){
     refreshCompteSelects(); renderGoal(); renderTodo(); renderTabs(); renderTiles(); renderMonth();
-    if(S.tab==='tresorerie') renderComptes();
-    if(S.tab==='abonnements') renderAchats();
+    if(S.tab==='tresorerie'){ renderComptes(); renderBank(); }
+    if(S.tab==='abonnements'){ renderAchats(); renderAboDet(); }
     if(S.tab==='tcg'){ renderTcg(); galAfterTcg(); }
     if(S.tab==='bilan') renderBilan();
     if(S.tab==='boutique' && typeof renderShop==='function') renderShop();
@@ -2871,6 +2960,7 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
     if(e.kind==='tcg') return e.sens==='vente' ? e.montant : -e.montant;
     if(e.kind==='achat' && e.cat==='abonnement'){ const s=mkey(e.date); if(s===null) return 0; let t=0; for(let k=s;k<=NOWK;k++) t+=subCost(e,k); return -t; }
     if(e.kind==='achat') return -e.montant;
+    if(e.kind==='releve') return cents((Array.isArray(e.ops)?e.ops:[]).reduce((s,o)=>s+(o&&!o.x&&typeof o.m==='number'?o.m:0),0));
     return 0;
   }
   function linked(id){ return all().filter(e=>e.compteId===id && e.kind!=='compte'); }
@@ -5116,7 +5206,7 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
   if(isIn()) scheduleSync(0);
 
   // ======== Moteur des notifications (même code que la fonction Supabase « notif »)
-// ===== Stock Philou · moteur des notifications (v78)
+// ===== Stock Philou · moteur des notifications (v78, abonnements et relevés bancaires : v83)
 // Même code côté serveur (fonction Supabase « notif ») et dans la version Claude : à partir des données du stock,
 // des réglages et de l'historique des prix, il propose des notifications. Il ne les envoie pas : chaque
 // proposition porte une clé anti-doublon (dedupe) et un délai minimal (cooldown, en heures).
@@ -5167,6 +5257,9 @@ const NotifEngine = (() => {
       th: { points: 10 }, f: [{ k: 'points', l: 'Écart de marge', u: 'points', min: 2, max: 100, step: 1 }] },
     recap: { cat: 'finances', l: 'Récapitulatif des performances', d: 'Ventes, bénéfice, stock et cartes qui bougent', ch: ['app', 'discord'], mode: 'instant', prio: 1, cd: 0,
       th: { freq: 'semaine' }, f: [{ k: 'freq', l: 'Fréquence', opts: [['jour', 'Chaque jour'], ['semaine', 'Chaque lundi'], ['mois', 'Le 1er du mois']] }] },
+    abonnement_echeance: { cat: 'finances', l: 'Prélèvement d’abonnement à venir', d: 'Quelques jours avant chaque échéance d’un abonnement actif', ch: ['app'], mode: 'instant', prio: 1, cd: 24 * 20,
+      th: { jours: 2 }, f: [{ k: 'jours', l: 'Prévenir', u: 'jour(s) avant', min: 0, max: 10, step: 1 }] },
+    abonnement_hausse: { cat: 'finances', l: 'Hausse de prix d’un abonnement', d: 'Un prélèvement de ton relevé bancaire est plus cher que le prix enregistré', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 * 300 },
 
     sync_erreur: { cat: 'systeme', l: 'Erreur de synchronisation', d: 'Tes changements n’arrivent pas au serveur', ch: ['app'], mode: 'instant', prio: 2, cd: 24 },
     api_erreur: { cat: 'systeme', l: 'Problème de connexion à une API', d: 'Stripe, Whatnot, Cardmarket… ne répond pas', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 },
@@ -5243,8 +5336,9 @@ const NotifEngine = (() => {
       const s = mkey(a.date); if (s === null || k < s) return 0;
       const end = a.actif === false ? (mkey(a.fin) ?? s) : Infinity;
       if (k > end) return 0;
-      if (a.freq === 'annuel') return ((k - s) % 12 === 0) ? a.montant : 0;
-      return a.montant;
+      const m = aboPrice(a, k);
+      if (a.freq === 'annuel') return ((k - s) % 12 === 0) ? m : 0;
+      return m;
     }
     const implicitCost = t => (t.kind === 'tcg' && t.sens === 'vente' && !t.achatId && typeof t.cout === 'number' && t.cout > 0) ? t.cout : 0;
     const costDate = t => t.cdate || t.date;
@@ -5252,6 +5346,7 @@ const NotifEngine = (() => {
       if (e.kind === 'tcg') return e.sens === 'vente' ? e.montant : -e.montant;
       if (e.kind === 'achat' && e.cat === 'abonnement') { const s = mkey(e.date); if (s === null) return 0; let t = 0; for (let k = s; k <= NOWK; k++) t += subCost(e, k); return -t; }
       if (e.kind === 'achat') return -e.montant;
+      if (e.kind === 'releve') return releveFlow(e);
       return 0;
     }
     const soldeOf = c => cents((c.solde || 0) + all.filter(e => e.compteId === c._id && e.kind !== 'compte').reduce((s, e) => s + flowOf(e), 0));
@@ -5316,6 +5411,81 @@ const NotifEngine = (() => {
   }
 
   const linkOf = (base, q) => base + (base.includes('?') ? '&' : '?') + q;
+
+  // ---- Abonnements : prix en vigueur un mois donné, prochaine échéance
+  function aboPrice(a, k) {
+    let m = a.montant || 0;
+    if (Array.isArray(a.avant) && k != null) { const p = a.avant.filter(x => x && k < x.k).sort((x, y) => x.k - y.k)[0]; if (p && typeof p.m === 'number') m = p.m; }
+    return m;
+  }
+  const pad2 = n => String(n).padStart(2, '0');
+  function addMonths(iso, n) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); if (!m) return null;
+    const y = +m[1], mo = +m[2] - 1 + n, d = +m[3], Y = y + Math.floor(mo / 12), M = ((mo % 12) + 12) % 12;
+    const last = new Date(Date.UTC(Y, M + 1, 0)).getUTCDate();
+    return `${Y}-${pad2(M + 1)}-${pad2(Math.min(d, last))}`;
+  }
+  function nextDue(a, today) {
+    if (!a || a.actif === false || !/^\d{4}-\d{2}-\d{2}/.test(a.date || '')) return null;
+    const step = a.freq === 'annuel' ? 12 : 1, tn = dnum(today);
+    let k = 0, d = a.date;
+    while (dnum(d) < tn && k < 2400) { k += step; d = addMonths(a.date, k); }
+    return d;
+  }
+  // ---- Relevés bancaires : solde, marchands, paiements récurrents
+  const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function releveFlow(e) { return cents((Array.isArray(e.ops) ? e.ops : []).reduce((s, o) => s + (o && !o.x && typeof o.m === 'number' ? o.m : 0), 0)); }
+  const MERCHANTS = [[/netflix/, 'Netflix'], [/spotify/, 'Spotify'], [/deezer/, 'Deezer'], [/disney/, 'Disney+'], [/canal\s?\+|canalplus|canal plus/, 'Canal+'], [/prime\s?video|amazon\s?prime|amzn\s?prime|prime\s?member/, 'Amazon Prime'],
+    [/apple\.com|itunes|icloud|apple services/, 'Apple'], [/google\s?(one|storage|play)|youtube/, 'Google'], [/playstation|\bpsn\b|sony interactive/, 'PlayStation'], [/xbox|microsoft/, 'Microsoft'], [/nintendo/, 'Nintendo'],
+    [/adobe/, 'Adobe'], [/openai|chatgpt/, 'ChatGPT'], [/anthropic|claude\.ai/, 'Claude'], [/basic.?fit/, 'Basic-Fit'], [/fitness\s?park/, 'Fitness Park'], [/crunchyroll/, 'Crunchyroll'], [/twitch/, 'Twitch'], [/patreon/, 'Patreon'],
+    [/dropbox/, 'Dropbox'], [/notion/, 'Notion'], [/canva/, 'Canva'], [/free\s?mobile/, 'Free Mobile'], [/free\s?(telecom|haut debit|box)|freebox/, 'Free'], [/red\s?by\s?sfr/, 'RED by SFR'], [/\bsfr\b/, 'SFR'], [/bouygues|b&you/, 'Bouygues Telecom'],
+    [/\bsosh\b/, 'Sosh'], [/\borange\b/, 'Orange'], [/navigo|comutitres/, 'Navigo'], [/\bedf\b/, 'EDF'], [/engie/, 'Engie'], [/cardmarket|sammelkartenmarkt/, 'Cardmarket'], [/vinted/, 'Vinted'], [/whatnot/, 'Whatnot'],
+    [/stripe/, 'Stripe'], [/paypal/, 'PayPal'], [/uber\s?eats/, 'Uber Eats'], [/deliveroo/, 'Deliveroo'], [/just\s?eat/, 'Just Eat'], [/\buber\b/, 'Uber'], [/\bbolt\b/, 'Bolt'], [/amazon|amzn/, 'Amazon'], [/\bsncf|ouigo/, 'SNCF'], [/\bratp\b/, 'RATP'],
+    [/mcdonald|\bmcdo\b/, 'McDonald’s'], [/burger\s?king/, 'Burger King'], [/\bkfc\b/, 'KFC'], [/starbucks/, 'Starbucks'], [/carrefour/, 'Carrefour'], [/leclerc/, 'E.Leclerc'], [/auchan/, 'Auchan'], [/\blidl\b/, 'Lidl'], [/\baldi\b/, 'Aldi'],
+    [/monoprix/, 'Monoprix'], [/franprix/, 'Franprix'], [/intermarche/, 'Intermarché'], [/super\s?u\b|hyper\s?u\b|u express/, 'Magasins U'], [/picard/, 'Picard'], [/fnac/, 'Fnac'], [/darty/, 'Darty'], [/decathlon/, 'Decathlon'],
+    [/zalando/, 'Zalando'], [/\bshein\b/, 'Shein'], [/\btemu\b/, 'Temu'], [/aliexpress/, 'AliExpress'], [/ebay/, 'eBay'], [/leboncoin/, 'Leboncoin'], [/steam(games|powered)?\b/, 'Steam'], [/ugc\b/, 'UGC'], [/pathe/, 'Pathé'],
+    [/pokemon\s?center/, 'Pokémon Center'], [/ultra\s?jeux/, 'Ultra Jeux'], [/philibert/, 'Philibert'], [/lydia/, 'Lydia'], [/sumeria/, 'Sumeria'], [/revolut/, 'Revolut'], [/doctolib/, 'Doctolib'], [/ameli|cpam/, 'Assurance maladie']];
+  function merchant(label) {
+    const s = fold(label);
+    for (const [re, n] of MERCHANTS) if (re.test(s)) return { n, k: fold(n) };
+    const t = s.replace(/^(paiement|achat|facture|pmt|carte)\s+(par\s+)?(carte|cb)?\b\s*/, '').replace(/^(cb|carte)\s*(x?\*?\d{4})?\s*/, '')
+      .replace(/^(prlv|prelevement|prelev|prel)\s+(sepa\s+)?/, '').replace(/^(vir|virement)\s+(sepa\s+)?(recu|emis|inst(antane)?|permanent|europeen)?\s*(de|vers|a|en faveur de|pour|du|au)?\s*/, '')
+      .replace(/\b\d{1,2}[\/.]\d{1,2}([\/.]\d{2,4})?\b/g, ' ').replace(/\b(ech|ref|id|mdt|rum|emetteur|libelle|motif|nnn|cb|fact|date|tx|trx)\b[\s\/:.\-]*[a-z0-9]*/g, ' ')
+      .replace(/[^a-z&' ]+/g, ' ').replace(/\b(sepa|sas|sarl|eurl|sa|fr|paris|france|com|www)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    const w = t.split(' ').filter(x => x.length > 1).slice(0, 3).join(' ');
+    return { n: w ? w.replace(/(^|\s)\S/g, c => c.toUpperCase()) : 'Opération', k: w || '?' };
+  }
+  function opsOf(raw) { const out = []; (raw || []).forEach(e => { if (e && e.kind === 'releve' && Array.isArray(e.ops)) e.ops.forEach((o, i) => { if (o && o.d) out.push({ ...o, rid: e._id, i, compteId: e.compteId }); }); }); return out; }
+  // Paiements qui reviennent chaque mois ou chaque année (au moins deux, à intervalle régulier, montant stable)
+  function recurrents(raw, today) {
+    const tn = dnum(today), g = new Map();
+    opsOf(raw).filter(o => o.m < 0 && !o.it && o.c !== 'retraits' && o.c !== 'interne' && o.c !== 'virements' && o.c !== 'tcg').forEach(o => {
+      const mk = merchant(o.l || o.n); if (mk.k === '?') return;
+      if (!g.has(mk.k)) g.set(mk.k, { k: mk.k, n: mk.n, ops: [] }); g.get(mk.k).ops.push(o);
+    });
+    const res = [];
+    for (const x of g.values()) {
+      const L = x.ops.slice().sort((a, b) => a.d.localeCompare(b.d) || (a.m - b.m)); if (L.length < 2) continue;
+      const iv = []; for (let i = 1; i < L.length; i++) iv.push(dnum(L[i].d) - dnum(L[i - 1].d));
+      const mi = median(iv); let freq = null;
+      if (mi >= 26 && mi <= 35) freq = 'mensuel'; else if (mi >= 350 && mi <= 380) freq = 'annuel'; else continue;
+      const reg = iv.filter(v => freq === 'mensuel' ? v >= 24 && v <= 38 : v >= 340 && v <= 390).length / iv.length;
+      if (reg < 0.75) continue;
+      const amts = L.map(o => -o.m), med = median(amts), stable = amts.filter(a => Math.abs(a - med) <= Math.max(1, med * 0.25)).length / amts.length;
+      if (stable < 0.7) continue;
+      const lastD = L[L.length - 1].d; if (tn - dnum(lastD) > (freq === 'mensuel' ? 50 : 420)) continue;
+      const last = amts[amts.length - 1], prev = amts.length > 1 ? amts[amts.length - 2] : null;
+      res.push({ key: x.k, nom: x.n, freq, last: cents(last), prev: prev != null ? cents(prev) : null, var: prev != null ? cents(last - prev) : 0, lastDate: lastD, first: L[0].d,
+        next: addMonths(lastD, freq === 'mensuel' ? 1 : 12), n: L.length, mensuel: cents(freq === 'mensuel' ? last : last / 12), annuel: cents(freq === 'mensuel' ? last * 12 : last),
+        conf: L.length >= 3 ? 'sure' : 'probable', compteId: L[L.length - 1].compteId, ops: L.map(o => ({ d: o.d, m: o.m, rid: o.rid, i: o.i })) });
+    }
+    return res.sort((a, b) => b.annuel - a.annuel);
+  }
+  // Abonnement déjà enregistré pour ce paiement récurrent (même marchand)
+  function aboMatch(abos, r) {
+    const nk = fold(r.nom), key = r.key;
+    return (abos || []).find(a => { const al = fold(a.libelle); if (!al) return false; return al === nk || al.includes(nk) || nk.includes(al) || merchant(a.libelle).k === key; }) || null;
+  }
 
   // ---- Évaluation : renvoie les notifications à créer
   // o = { raw, prefs, today, hist, base, ctx:{ market:{updated}, orders:[…], shop:{…} } }
@@ -5465,6 +5635,28 @@ const NotifEngine = (() => {
       }
     }
 
+    // 3 bis) Abonnements : échéances proches, hausses de prix vues dans les relevés
+    const frD = iso => { const d = new Date(dnum(iso) * 864e5); return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' }); };
+    const abos = C.of('achat').filter(a => a.cat === 'abonnement' && a.actif !== false && a.montant > 0);
+    if (on('abonnement_echeance')) {
+      const jours = Math.max(0, Math.round(th('abonnement_echeance').jours ?? 2));
+      abos.forEach(a => {
+        const due = nextDue(a, today); if (!due) return; const dd = dnum(due) - todayN;
+        if (dd < 0 || dd > jours) return;
+        const cpt = a.compteId && C.of('compte').find(c => c._id === a.compteId);
+        add({ type: 'abonnement_echeance', title: `Prélèvement ${a.libelle || 'd’abonnement'} ${dd === 0 ? 'aujourd’hui' : dd === 1 ? 'demain' : 'dans ' + dd + ' jours'}`,
+          body: `${eur(aboPrice(a, mkey(due)))} le ${frD(due)}${cpt ? ' sur ' + cpt.nom : ''}.`, link: linkOf(base, 'vue=stock&onglet=abonnements'), data: { abo: a._id, due }, dedupe: `echeance:${a._id}:${due}` });
+      });
+    }
+    if (on('abonnement_hausse')) {
+      recurrents(o.raw, today).forEach(r => {
+        const a = aboMatch(abos, r); if (!a) return;
+        const cur = aboPrice(a, mkey(r.lastDate)); if (!(r.last - cur >= Math.max(0.5, cur * 0.02))) return;
+        add({ type: 'abonnement_hausse', title: `${a.libelle} passe à ${eur(r.last)}`, body: `Prélèvement du ${frD(r.lastDate)} : ${eur(r.last)} au lieu de ${eur(cur)}. Mets à jour le prix dans Abonnements pour garder des totaux justes.`,
+          link: linkOf(base, 'vue=stock&onglet=abonnements'), data: { abo: a._id, prix: r.last, avant: cur, date: r.lastDate }, dedupe: `hausse:${a._id}:${r.lastDate}` });
+      });
+    }
+
     // 4) Ventes : rappels d'expédition (commandes de la boutique)
     if (on('a_expedier') && o.ctx && Array.isArray(o.ctx.orders)) {
       const lim = Math.max(1, th('a_expedier').jours || 2);
@@ -5489,7 +5681,7 @@ const NotifEngine = (() => {
     return out;
   }
 
-  return { CATS, TYPES, CHANNELS, defaults, prefsOf, calc, evaluate, seriesOf, variation, refOf, imgOf, eur, pctTxt, dnum, dstr, cents, qteOf, puOf, gameName };
+  return { CATS, TYPES, CHANNELS, defaults, prefsOf, calc, evaluate, seriesOf, variation, refOf, imgOf, eur, pctTxt, dnum, dstr, cents, qteOf, puOf, gameName, aboPrice, nextDue, addMonths, merchant, opsOf, recurrents, aboMatch, releveFlow, fold };
 })();
 
   // ======== v78 · Centre de notifications (cloche), push, liens directs
@@ -5649,7 +5841,8 @@ const NotifEngine = (() => {
     ncDeep(u.searchParams, true);
   }
   function ncDeep(p, fromPanel) {
-    const vue = p.get('vue'), e = p.get('e'), panel = p.get('panel'), cmd = p.get('commande');
+    const vue = p.get('vue'), e = p.get('e'), panel = p.get('panel'), cmd = p.get('commande'), onglet = p.get('onglet');
+    if (onglet && typeof goSec === 'function' && TB) { if (fromPanel) ncOpen(false); goSec(onglet); }
     if (vue && typeof setView === 'function' && S.view !== vue) setView(vue);
     if (e) { if (fromPanel) ncOpen(false); openFiche(e); }
     else if (panel === 'notifs') { if (!NX.open) ncOpen(true); }
@@ -7211,8 +7404,8 @@ const NotifEngine = (() => {
         L.push({ g: ab ? 'Abonnements' : 'Dépenses', id: id, t: x.libelle || (ab ? 'Abonnement' : 'Dépense'), s: ab ? (x.freq === 'annuel' ? 'Annuel' : 'Mensuel') + (x.actif === false ? ' · résilié' : ' · actif') : fdate(x.date), a: ckAmt(x.montant), kw: ab ? 'abonnement' : 'depense achat', run: function () { revealEntry(x0); }, d: x.date });
       } else if (x.kind === 'compte') {
         L.push({ g: 'Comptes', id: id, t: x.nom || 'Compte', s: x.type === 'espece' ? 'Espèces' : 'Compte', a: typeof soldeOf === 'function' ? ckAmt(soldeOf(x)) : '', kw: 'compte solde tresorerie', run: function () { revealEntry(x0); } });
-      } else if (x.kind === 'operation') {
-        L.push({ g: 'Opérations', id: id, t: x.libelle || 'Opération', s: fdate(x.date) + (x.categorie ? ' · ' + x.categorie : ''), a: (x.montant > 0 ? '+' : '') + ckAmt(x.montant), kw: 'operation banque releve ' + String(Math.abs(x.montant || 0)).replace('.', ','), run: function () { revealEntry(x0); }, d: x.date });
+      } else if (x.kind === 'releve' && Array.isArray(x.ops)) {
+        x.ops.slice(-600).forEach(function (o, i) { if (!o || !o.d) return; L.push({ g: 'Opérations', id: id + ':' + i, t: o.n || 'Opération', s: fdate(o.d) + ' · ' + ((typeof BCAT !== 'undefined' && BCAT[o.c]) ? BCAT[o.c][1] : 'relevé'), a: (o.m > 0 ? '+' : '') + ckAmt(o.m), kw: (o.l || '') + ' operation banque ' + String(Math.abs(o.m || 0)).replace('.', ','), run: function () { bvOpen(''); BV.q = o.n || ''; bvRender(); }, d: o.d }); });
       } else if (x.kind === 'vinted') {
         L.push({ g: 'Vinted', id: id, t: x.titre || 'Annonce', s: (x.statut === 'vendu' ? 'Vendu' : x.statut === 'reserve' ? 'Réservé' : 'En ligne') + (x.taille ? ' · ' + x.taille : ''), a: ckAmt(x.statut === 'vendu' && typeof x.pv === 'number' ? x.pv : x.prix), kw: 'vinted annonce ' + (x.marque || '') + ' ' + (x.cat || ''), run: function () { goSec('vinted'); setTimeout(function () { var b = document.querySelector('[data-vt-edit="' + id + '"]'); if (b) { b.click(); } }, 60); }, d: x.date });
       } else if (x.kind === 'whatnot') {
@@ -7856,6 +8049,469 @@ const NotifEngine = (() => {
     if (!HAS_SHOP) $('bulk').querySelectorAll('[data-bk="shop-on"],[data-bk="shop-off"]').forEach(function (x) { x.remove(); });
   })();
   { const k=$('ck-kbd'); if(k && !/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)) k.textContent='Ctrl K'; const b=$('ck-btn'); if(b) b.title = 'Rechercher (' + (k?k.textContent:'⌘K') + ')'; }
+
+  // ======== v83 · Relevés bancaires : import CSV, opérations, rapprochement, abonnements détectés
+  // Un import = une ligne « releve » (compte, période, opérations). Les opérations comptent dans le solde du compte,
+  // sauf celles déjà comptées par un achat, une vente ou un abonnement rattachés à un compte (x = 1).
+  var BK = { st: null, det: null, on: false };
+  var BCATS = [['abonnements', 'Abonnements', 'repeat'], ['tcg', 'Cartes et TCG', 'spade'], ['ventes', 'Ventes', 'hand-coins'], ['alimentation', 'Courses et restos', 'utensils'],
+    ['transport', 'Transport', 'car'], ['logement', 'Logement et factures', 'house'], ['loisirs', 'Loisirs', 'gamepad-2'], ['shopping', 'Shopping', 'shopping-bag'], ['sante', 'Santé', 'heart'],
+    ['retraits', 'Retraits', 'banknote'], ['revenus', 'Revenus', 'landmark'], ['virements', 'Virements', 'arrow-up-down'], ['interne', 'Virement interne', 'refresh-cw'], ['frais', 'Frais bancaires', 'receipt'], ['autre', 'Autre', 'circle-ellipsis']];
+  var BCAT = {}; BCATS.forEach(function (c) { BCAT[c[0]] = c; });
+  var BRULES = [
+    ['interne', /virement interne|vir(ement)?\.? (sepa )?(vers|de|a) (mon |ma |votre )?(livret|ldd|lddsd|lep|pel|cel|compte epargne|epargne|compte joint)|transfert (vers|de) (livret|epargne|compte)|\bvir\.? inter/, 0],
+    ['abonnements', /netflix|spotify|deezer|disney|canal\s?\+|canalplus|prime video|amazon prime|amzn prime|apple\.com|itunes|icloud|google (one|storage|play)|youtube|playstation|\bpsn\b|xbox|nintendo|adobe|openai|chatgpt|anthropic|claude\.ai|basic.?fit|fitness park|crunchyroll|twitch|patreon|dropbox|notion|canva|abonnement/, -1],
+    ['tcg', /cardmarket|sammelkartenmarkt|magic ?corner|ultra ?jeux|philibert|pokemon ?center|tcgplayer|whatnot|\bdisplay\b|\bbooster/, -1],
+    ['ventes', /vinted|cardmarket|sammelkartenmarkt|whatnot|stripe|leboncoin|ebay|paypal/, 1],
+    ['logement', /loyer|\bedf\b|engie|veolia|suez|eau de |assurance|maif|macif|\baxa\b|matmut|allianz|free mobile|free telecom|freebox|\bsfr\b|bouygues|\bsosh\b|\borange\b|red by sfr|b&you|electricite|\bgaz\b|habitation|syndic/, -1],
+    ['frais', /frais|commission|cotisation|agios|interets debiteurs|tenue de compte|offre groupee/, -1],
+    ['retraits', /retrait|\bdab\b|distributeur|withdrawal|\batm\b/, -1],
+    ['alimentation', /carrefour|leclerc|auchan|\blidl\b|\baldi\b|intermarche|monoprix|franprix|\bcasino\b|super ?u\b|hyper ?u\b|u express|picard|\bg20\b|naturalia|biocoop|mcdo|mcdonald|burger king|\bkfc\b|subway|uber ?eats|deliveroo|just ?eat|starbucks|boulangerie|restaurant|\bresto\b|sushi|pizza|tacos|domino|brasserie|boucherie|primeur|epicerie/, -1],
+    ['transport', /\bsncf|ouigo|\bratp\b|navigo|comutitres|\buber\b|\bbolt\b|heetch|blablacar|totalenergies|\besso\b|\bshell\b|\bbp\b|carburant|parking|autoroute|vinci|sanef|\blime\b|\bdott\b|velib|transavia|easyjet|ryanair|air france|peage/, -1],
+    ['sante', /pharmacie|doctolib|medecin|docteur|dentiste|ameli|cpam|mutuelle|optique|opticien|hopital|laboratoire|\bkine/, 0],
+    ['loisirs', /cinema|\bugc\b|pathe|gaumont|\bmk2\b|ticketmaster|see tickets|steam|epic games|bowling|concert|musee|theatre|escape|karting/, -1],
+    ['shopping', /amazon|amzn|zalando|\bfnac\b|darty|boulanger|cdiscount|ikea|decathlon|h&m|\bzara\b|uniqlo|sephora|primark|\bshein\b|\btemu\b|aliexpress|apple store|leroy merlin|\baction\b|vinted|ebay|leboncoin|\bnike\b|adidas|jd sports|foot locker|courir/, -1],
+    ['revenus', /salaire|\bpaie\b|\bcaf\b|crous|bourse|pole emploi|france travail|remboursement|indemnite|dividende|interets crediteurs|\bprime\b/, 1],
+    ['virements', /^vir|virement|transfert|lydia|sumeria|paylib|\bwero\b/, 0]
+  ];
+  var BANKCAT = [[/aliment|course|restau/, 'alimentation'], [/transport|carbur|vehicul|auto/, 'transport'], [/logement|loyer|energie|factur|telecom|assur/, 'logement'], [/loisir|sortie|voyage|culture/, 'loisirs'],
+    [/sante|medical/, 'sante'], [/abonnement/, 'abonnements'], [/retrait|especes/, 'retraits'], [/virement/, 'virements'], [/salaire|revenu/, 'revenus'], [/frais|banque|bancaire/, 'frais'], [/shopping|achat|habill|high.?tech/, 'shopping']];
+  function bkCat(label, m, bankCat) {
+    var s = NotifEngine.fold(label), sign = m < 0 ? -1 : 1;
+    for (var i = 0; i < BRULES.length; i++) { var r = BRULES[i]; if ((r[2] === 0 || r[2] === sign) && r[1].test(s)) return r[0]; }
+    if (bankCat) { var b = NotifEngine.fold(bankCat); for (var j = 0; j < BANKCAT.length; j++) if (BANKCAT[j][0].test(b)) return BANKCAT[j][1]; }
+    return m < 0 ? 'autre' : 'revenus';
+  }
+  // ---- Lecture du fichier : encodage, séparateur, guillemets
+  function bkDecode(buf) {
+    var u8 = new Uint8Array(buf), txt;
+    try { txt = new TextDecoder('utf-8', { fatal: true }).decode(u8); } catch (e) { txt = new TextDecoder('windows-1252').decode(u8); }
+    return txt.replace(/^﻿/, '');
+  }
+  function bkSplit(txt) {
+    var lines = txt.split(/\r\n|\n|\r/).slice(0, 40), best = ';', bestScore = -1;
+    [';', ',', '\t', '|'].forEach(function (d) {
+      var counts = lines.filter(function (l) { return l.trim(); }).map(function (l) { var n = 0, q = false; for (var i = 0; i < l.length; i++) { var c = l[i]; if (c === '"') q = !q; else if (c === d && !q) n++; } return n; });
+      var good = counts.filter(function (n) { return n > 0; }); if (!good.length) return;
+      var mode = good.sort(function (a, b) { return a - b; })[Math.floor(good.length / 2)], score = good.filter(function (n) { return n === mode; }).length * Math.min(mode, 12);
+      if (score > bestScore) { bestScore = score; best = d; }
+    });
+    var rows = [], row = [], f = '', q = false, i = 0;
+    for (; i < txt.length; i++) {
+      var c = txt[i];
+      if (q) { if (c === '"') { if (txt[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; continue; }
+      if (c === '"') { q = true; continue; }
+      if (c === best) { row.push(f); f = ''; continue; }
+      if (c === '\n' || c === '\r') { if (c === '\r' && txt[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; continue; }
+      f += c;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return { sep: best, rows: rows.map(function (r) { return r.map(function (x) { return String(x).trim(); }); }).filter(function (r) { return r.some(function (x) { return x; }); }) };
+  }
+  // ---- Colonnes : reconnaissance automatique d'après l'en-tête (modifiable ensuite)
+  var BROLES = [['', 'Ignorer'], ['date', 'Date'], ['dval', 'Date de valeur'], ['lib', 'Libellé'], ['det', 'Détail'], ['mt', 'Montant'], ['deb', 'Débit'], ['cre', 'Crédit'], ['solde', 'Solde'], ['cat', 'Catégorie de la banque'], ['etat', 'État'], ['dev', 'Devise']];
+  var BSYN = {
+    date: /^(date|date (de l'?)?operation|date op(eration)?|dateop|date comptable|date de comptabilisation|started date|completed date|booking date|transaction date|date operation)$/,
+    dval: /^(date (de )?valeur|dateval|value date)$/,
+    lib: /^(libelle|libellé|label|description|libelle simplifie|libelle operation|libelle de l'?operation|intitule|payee|beneficiaire|nom|operation|details?|merchant|tiers|libelles?)$/,
+    det: /^(detail de l'?ecriture|libelle complementaire|informations? complementaires?|payment reference|commentaire|comment|reference|motif|communication|detail)$/,
+    mt: /^(montant|amount|montant de l'?operation|montant \(eur\)|amount \(eur\)|montant\(euros\)|montant en euros|valeur|net|montant net|somme|montant eur)$/,
+    deb: /^(debit|debit euros|debit \(eur\)|debits?|sortie|sorties|depense|withdrawal|money out|debit en euros)$/,
+    cre: /^(credit|credit euros|credit \(eur\)|credits?|entree|entrees|recette|deposit|money in|credit en euros)$/,
+    solde: /^(solde|balance|accountbalance|solde \(eur\)|nouveau solde)$/,
+    cat: /^(categorie|category|categoryparent|categorie parent|sous-categorie)$/,
+    etat: /^(state|etat|statut|status)$/,
+    dev: /^(devise|currency)$/
+  };
+  var BFORMATS = [[/dateop.*dateval.*label.*category/, 'Boursorama'], [/date.*libelle.*debit euros.*credit euros/, 'Crédit Agricole'], [/type.*product.*started date.*completed date/, 'Revolut'],
+    [/date.*payee.*account number.*transaction type/, 'N26'], [/date de l'?operation.*libelle.*detail de l'?ecriture.*montant de l'?operation/, 'Société Générale'], [/date.*date de valeur.*debit.*credit.*libelle.*solde/, 'CIC / Crédit Mutuel'],
+    [/date.*numero d'?operation.*libelle.*debit.*credit/, 'Caisse d’Épargne'], [/date operation.*date valeur.*libelle.*debit.*credit/, 'Fortuneo'], [/date.*libelle.*montant\(euros\)/, 'La Banque Postale'], [/date;libelle;montant|date,libelle,montant/, 'BNP Paribas / Hello bank']];
+  function bkHeader(rows) {
+    var best = -1, bi = 0;
+    rows.slice(0, 25).forEach(function (r, i) {
+      var n = r.filter(function (c) { var f = NotifEngine.fold(c).replace(/\s+/g, ' ').trim(); return Object.keys(BSYN).some(function (k) { return BSYN[k].test(f); }); }).length;
+      if (n > best) { best = n; bi = i; }
+    });
+    return best >= 2 ? bi : -1;
+  }
+  function bkAutoMap(head) {
+    var used = {}, map = head.map(function (h) {
+      var f = NotifEngine.fold(h).replace(/\s+/g, ' ').trim();
+      var k = Object.keys(BSYN).find(function (r) { return !used[r] && BSYN[r].test(f); }) || '';
+      if (k === 'lib' && used.lib) k = 'det';
+      if (k) used[k] = 1; return k;
+    });
+    if (!used.lib && used.det) map = map.map(function (k) { return k === 'det' ? 'lib' : k; });
+    return map;
+  }
+  // Montants : 1 234,56 · 1.234,56 · 1,234.56 · -12,50 · 12,50- · (12,50) · 12,50 €
+  function bkAmt(s, dec) {
+    s = String(s || '').replace(/[€\s  ]|eur/gi, ''); if (!s) return null;
+    var neg = /^-|-$|^\(.*\)$|^−/.test(s); s = s.replace(/[()+\-−]/g, '');
+    if (!dec) dec = /,\d{1,2}$/.test(s) ? ',' : '.';
+    s = dec === ',' ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+    var n = parseFloat(s); if (!isFinite(n)) return null;
+    return Math.round((neg ? -n : n) * 100) / 100;
+  }
+  // Dates : jj/mm/aaaa, jj-mm-aa, aaaa-mm-jj(Thh:mm), jj.mm.aaaa — ordre jour/mois décidé sur tout le fichier
+  function bkDateFmt(vals) {
+    var dm = 0, md = 0;
+    vals.forEach(function (v) { var m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/.exec(String(v || '').trim()); if (!m) return; if (+m[1] > 12) dm++; if (+m[2] > 12) md++; });
+    return md > dm ? 'md' : 'dm';
+  }
+  function bkDate(s, fmt) {
+    s = String(s || '').trim(); var m = /^(\d{4})[\-\/.](\d{1,2})[\-\/.](\d{1,2})/.exec(s), y, mo, d;
+    if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else { m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/.exec(s); if (!m) return null; d = +m[1]; mo = +m[2]; y = +m[3]; if (fmt === 'md') { var t = d; d = mo; mo = t; } if (y < 100) y += 2000; }
+    if (mo < 1 || mo > 12 || d < 1 || d > 31 || y < 1990 || y > 2100) return null;
+    return y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  }
+  function bkHash(l, d, m) { return NotifEngine.fold(l).replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 60) + '|' + d + '|' + m.toFixed(2); }
+  // ---- Construction des lignes (avec états : nouvelle, doublon, rapprochée, virement interne, anomalie)
+  function bkBuild(st) {
+    var rows = st.rows.slice(st.head + 1), map = st.map, idx = function (k) { return map.indexOf(k); };
+    var iD = idx('date') >= 0 ? idx('date') : idx('dval'), iL = idx('lib'), iDet = idx('det'), iM = idx('mt'), iDb = idx('deb'), iCr = idx('cre'), iS = idx('solde'), iC = idx('cat'), iE = idx('etat');
+    var fmt = bkDateFmt(rows.map(function (r) { return r[iD]; }));
+    var decs = rows.map(function (r) { return [r[iM], r[iDb], r[iCr], r[iS]].filter(Boolean).join(' '); }).join(' '), dec = /\d,\d{2}(?!\d)/.test(decs) ? ',' : '.';
+    var seen = {}, out = [];
+    rows.forEach(function (r, n) {
+      if (r.length < 2) return;
+      var lab = [iL >= 0 ? r[iL] : '', iDet >= 0 && r[iDet] && r[iDet] !== r[iL] ? r[iDet] : ''].filter(Boolean).join(' · ').replace(/\s+/g, ' ').trim();
+      var first = NotifEngine.fold(r.join(' '));
+      if (/^(solde|total|ancien solde|nouveau solde)\b/.test(NotifEngine.fold(r[iD] || '') + ' ' + NotifEngine.fold(lab)) && !/\d/.test(r[iM] || r[iDb] || r[iCr] || '')) return;
+      if (!lab && !(r[iM] || r[iDb] || r[iCr])) return;
+      var d = bkDate(r[iD], fmt), m = null;
+      if (iM >= 0) m = bkAmt(r[iM], dec);
+      if (m == null && (iDb >= 0 || iCr >= 0)) { var db = iDb >= 0 ? bkAmt(r[iDb], dec) : null, cr = iCr >= 0 ? bkAmt(r[iCr], dec) : null; if (db != null || cr != null) m = Math.round(((cr ? Math.abs(cr) : 0) - (db ? Math.abs(db) : 0)) * 100) / 100; }
+      var warn = [];
+      if (!d) warn.push('date illisible');
+      if (m == null) warn.push('montant illisible'); else if (m === 0) warn.push('montant nul');
+      if (iE >= 0 && r[iE] && !/complet|termine|ok|valide|effectue/i.test(NotifEngine.fold(r[iE]))) warn.push('opération ' + r[iE].toLowerCase());
+      if (d && d > todayISO()) warn.push('date dans le futur');
+      var o = { n: n, d: d, m: m, l: (lab || 'Opération').slice(0, 160), bc: iC >= 0 ? r[iC] : '', s: iS >= 0 ? bkAmt(r[iS], dec) : null, warn: warn };
+      if (d && m != null) { var h0 = bkHash(o.l, d, m), k = (seen[h0] || 0) + 1; seen[h0] = k; o.h = h0 + '#' + k; }
+      o.nom = NotifEngine.merchant(o.l).n; o.c = m != null ? bkCat(o.l, m, o.bc) : 'autre';
+      out.push(o);
+    });
+    st.fmt = fmt; st.dec = dec; st.ops = out;
+    bkStatus(st);
+  }
+  // Doublons, virements internes, rapprochements avec le registre
+  function bkStatus(st) {
+    var cpt = st.compte, ex = new Set(), done = new Set(), other = [];
+    of('releve').forEach(function (r) { (r.ops || []).forEach(function (o) { if (r.compteId === cpt && o.h) ex.add(o.h); if (o.r) done.add(o.r); if (r.compteId !== cpt) other.push(o); }); });
+    var dn = function (s) { return NotifEngine.dnum(s); };
+    var cand = of('tcg').filter(function (t) { return !t.obtenu; }).concat(of('achat').filter(function (a) { return a.cat !== 'abonnement'; }));
+    var abos = of('achat').filter(function (a) { return a.cat === 'abonnement' && a.montant > 0; });
+    st.ops.forEach(function (o) {
+      o.st = o.warn.length && (o.d == null || o.m == null || o.m === 0) ? 'anomalie' : o.h && ex.has(o.h) ? 'doublon' : 'nouvelle';
+      o.r = null; o.x = 0; o.it = 0;
+      if (o.st !== 'nouvelle') { o.inc = false; return; }
+      o.inc = !o.warn.length;
+      if (o.c === 'interne') o.it = 1;
+      else if (Math.abs(o.m) >= 1) { var opp = other.find(function (p) { return Math.abs(p.m + o.m) < 0.005 && Math.abs(dn(p.d) - dn(o.d)) <= 3; }); if (opp && /vir|transf/.test(NotifEngine.fold(o.l + ' ' + (opp.l || '')))) { o.it = 1; o.c = 'interne'; } }
+      if (o.it) return;
+      // Achat, dépense ou vente déjà saisis : même montant, date proche
+      var hit = cand.find(function (t) {
+        if (done.has(t._id)) return false;
+        var v = t.kind === 'tcg' && t.sens === 'vente' ? t.montant : -t.montant, dd = dn(o.d) - dn(t.date);
+        return Math.abs(v - o.m) < 0.005 && dd >= -2 && dd <= (o.m > 0 ? 10 : 6);
+      });
+      if (hit) { o.r = hit._id; o.x = hit.compteId ? 1 : 0; o.rl = (hit.libelle || 'élément') + ' du ' + fdate(hit.date); done.add(hit._id); return; }
+      // Prélèvement d'un abonnement suivi : même marchand, prix du mois
+      if (o.m < 0) {
+        var ab = NotifEngine.aboMatch(abos, { nom: o.nom, key: NotifEngine.merchant(o.l).k });
+        if (ab && Math.abs(NotifEngine.aboPrice(ab, mkey(o.d)) + o.m) < 0.005 && (!ab.date || o.d >= ab.date)) { o.r = ab._id; o.x = ab.compteId ? 1 : 0; o.rl = 'abonnement ' + (ab.libelle || ''); if (o.c !== 'abonnements') o.c = 'abonnements'; }
+      }
+    });
+  }
+  function bkSum(st) {
+    var s = { nouvelle: 0, doublon: 0, anomalie: 0, rappro: 0, interne: 0, inc: 0, in: 0, out: 0, flow: 0 };
+    st.ops.forEach(function (o) { s[o.st]++; if (o.r) s.rappro++; if (o.it) s.interne++; if (o.inc) { s.inc++; if (o.m > 0) s.in += o.m; else s.out += o.m; if (!o.x) s.flow += o.m; } });
+    ['in', 'out', 'flow'].forEach(function (k) { s[k] = cents(s[k]); });
+    return s;
+  }
+  // ---- Fenêtre d'import
+  function bkOpen(compteId) {
+    BK.st = { step: 'file', compte: compteId || (of('compte').find(function (c) { return c.type !== 'espece'; }) || of('compte')[0] || {})._id || '', filt: 'tout', more: 0, solde: 'garder' };
+    $('bki').hidden = false; document.body.classList.add('ov-open'); bkRender();
+  }
+  function bkClose() { BK.st = null; $('bki').hidden = true; if ($('nset').hidden && $('fiche').hidden && $('studio').hidden && (!$('cmdv') || $('cmdv').hidden) && (!$('bkv') || $('bkv').hidden)) document.body.classList.remove('ov-open'); }
+  function bkRender() {
+    var st = BK.st; if (!st) return;
+    var cs = of('compte'), box = $('bki-in');
+    var h = '<div class="ov-bar"><button type="button" class="btn ov-back" data-bk-x>' + uiIcon('chevron-left', 16) + 'Retour</button><h2 id="bki-t">Importer un relevé bancaire</h2></div>';
+    h += '<section class="ns-sec"><h3>Compte</h3><div class="fs-grid"><label>Les opérations vont sur<select id="bki-cpt">' + cs.map(function (c) { return '<option value="' + nEsc(c._id) + '"' + (c._id === st.compte ? ' selected' : '') + '>' + nEsc(c.nom) + '</option>'; }).join('') + '<option value="__new">Nouveau compte…</option></select></label>' +
+      (st.compte === '__new' || !cs.length ? '<label>Nom du nouveau compte<input id="bki-new" maxlength="60" placeholder="Ex. Compte courant" value="' + nEsc(st.newName || '') + '"></label>' : '') + '</div></section>';
+    if (st.step === 'file') {
+      h += '<section class="ns-sec"><h3>Fichier</h3><label class="bki-drop" id="bki-drop">' + uiIcon('file-up', 26) + '<b>Choisis le fichier CSV de ta banque</b><span>ou dépose-le ici</span><input type="file" id="bki-file" accept=".csv,.txt,.tsv,text/csv,text/plain" class="vh"></label>' +
+        '<p class="hint">Dans l’appli ou le site de ta banque : Comptes → Opérations → Exporter ou Télécharger, format CSV. Les formats de BNP, Société Générale, Crédit Agricole, Caisse d’Épargne, LCL, La Banque Postale, CIC, Crédit Mutuel, Boursorama, Fortuneo, Revolut et N26 sont reconnus ; pour les autres, tu choisis les colonnes.</p>' +
+        (st.err ? '<p class="msg">' + nEsc(st.err) + '</p>' : '') + '</section>';
+      box.innerHTML = h; return;
+    }
+    // Colonnes
+    var head = st.rows[st.head] || [];
+    h += '<section class="ns-sec"><h3>Colonnes <span class="hint">' + nEsc(st.fmtName || 'Format générique') + ' · ' + nEsc(st.file) + '</span></h3><div class="bki-map">' + head.map(function (c, i) {
+      return '<label><span title="' + nEsc(c) + '">' + nEsc(c || 'colonne ' + (i + 1)) + '</span><select data-bkm="' + i + '">' + BROLES.map(function (r) { return '<option value="' + r[0] + '"' + (st.map[i] === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') + '</select></label>';
+    }).join('') + '</div><p class="hint">Dates lues en ' + (st.fmt === 'md' ? 'mois/jour' : 'jour/mois') + ', décimales avec « ' + st.dec + ' ».</p></section>';
+    if (!st.ops) { box.innerHTML = h; return; }
+    var S2 = bkSum(st), ops = st.ops, dates = ops.filter(function (o) { return o.d; }).map(function (o) { return o.d; }).sort();
+    var c = cs.find(function (x) { return x._id === st.compte; }), cur = c ? soldeOf(c) : 0, last = ops.filter(function (o) { return o.d && o.s != null; }).sort(function (a, b) { return a.d.localeCompare(b.d) || a.n - b.n; }).pop();
+    if (!last && ops.length && ops[0].s != null) last = ops[0];
+    var F = [['tout', 'Tout', ops.length], ['nouvelle', 'Nouvelles', S2.nouvelle], ['rappro', 'Rapprochées', S2.rappro], ['interne', 'Virements internes', S2.interne], ['doublon', 'Déjà importées', S2.doublon], ['anomalie', 'Anomalies', S2.anomalie]];
+    h += '<section class="ns-sec"><h3>Aperçu <span class="hint">' + ops.length + ' ligne' + (ops.length > 1 ? 's' : '') + (dates.length ? ' · du ' + fdate(dates[0]) + ' au ' + fdate(dates[dates.length - 1]) : '') + '</span></h3>' +
+      '<div class="filters" role="group" aria-label="Filtrer l’aperçu">' + F.filter(function (f) { return f[0] === 'tout' || f[2]; }).map(function (f) { return '<button type="button" class="fchip" data-bkf="' + f[0] + '" aria-pressed="' + (st.filt === f[0]) + '">' + f[1] + ' <span class="n">' + f[2] + '</span></button>'; }).join('') + '</div>';
+    var L = ops.filter(function (o) { return st.filt === 'tout' || (st.filt === 'rappro' ? o.r : st.filt === 'interne' ? o.it : o.st === st.filt); });
+    var lim = 150 + st.more * 300;
+    h += '<div class="bki-l" role="list">' + L.slice(0, lim).map(function (o) {
+      var chip = (o.st === 'doublon' ? '<span class="pill">Déjà importée</span>' : o.st === 'anomalie' ? '' : o.r ? '<span class="pill on" title="' + nEsc(o.rl || '') + '">Rapprochée</span>' : o.it ? '<span class="pill">Interne</span>' : '') + (o.warn.length ? '<span class="pill miss">' + nEsc(o.warn.join(', ')) + '</span>' : '');
+      return '<div class="bki-r' + (o.inc ? '' : ' off') + '" role="listitem"><label class="bki-ck"><input type="checkbox" data-bki="' + o.n + '"' + (o.inc ? ' checked' : '') + (o.st === 'anomalie' && (o.d == null || o.m == null) ? ' disabled' : '') + ' aria-label="Importer cette ligne"></label>' +
+        '<span class="bki-d">' + (o.d ? nEsc(fdate(o.d)) : '—') + '</span><span class="bki-t"><b>' + nEsc(o.nom) + '</b><small>' + nEsc(o.l) + (o.r ? ' · ' + nEsc(o.rl || '') : '') + '</small></span>' +
+        '<select class="bki-c" data-bkc="' + o.n + '" aria-label="Catégorie">' + BCATS.map(function (k) { return '<option value="' + k[0] + '"' + (o.c === k[0] ? ' selected' : '') + '>' + k[1] + '</option>'; }).join('') + '</select>' +
+        '<span class="bki-m ' + (o.m > 0 ? 'pos' : '') + '">' + (o.m == null ? '—' : (o.m > 0 ? '+' : '') + eur(o.m)) + '</span><span class="bki-s">' + chip + '</span></div>';
+    }).join('') + '</div>' + (L.length > lim ? '<button type="button" class="btn" data-bk-more>Afficher ' + Math.min(300, L.length - lim) + ' lignes de plus</button>' : '') + '</section>';
+    // Solde et validation
+    var keep = cur, add = cents(cur + S2.flow), stmt = last && last.s != null ? last.s : null;
+    if (st.solde === 'releve' && stmt == null) st.solde = 'garder';
+    h += '<section class="ns-sec"><h3>Solde du compte</h3><div class="bki-sol">' +
+      '<label class="ask-ck"><input type="radio" name="bki-sol" value="garder"' + (st.solde === 'garder' ? ' checked' : '') + '> Garder le solde actuel : <b>' + eur(keep) + '</b></label>' +
+      (stmt != null ? '<label class="ask-ck"><input type="radio" name="bki-sol" value="releve"' + (st.solde === 'releve' ? ' checked' : '') + '> Prendre le solde du relevé au ' + nEsc(fdate(last.d)) + ' : <b>' + eur(stmt) + '</b></label>' : '') +
+      '<label class="ask-ck"><input type="radio" name="bki-sol" value="ajouter"' + (st.solde === 'ajouter' ? ' checked' : '') + '> Ajouter ces opérations au solde : <b>' + eur(add) + '</b></label></div>' +
+      '<p class="hint">Les opérations rapprochées d’un achat, d’une vente ou d’un abonnement déjà rattachés à un compte ne sont pas comptées deux fois. Le reste de tes statistiques (ventes, bénéfices, stock) ne change pas : les relevés ont leur propre résumé dans Trésorerie.</p></section>';
+    h += '<div class="cn-sum"><span>' + S2.inc + ' opération' + (S2.inc > 1 ? 's' : '') + ' à importer</span><b>' + (S2.in ? '+' + eur(S2.in) : '') + (S2.in && S2.out ? ' · ' : '') + (S2.out ? eur(S2.out) : '') + '</b>' + (S2.doublon ? '<small>' + S2.doublon + ' déjà importée' + (S2.doublon > 1 ? 's' : '') + ', laissée' + (S2.doublon > 1 ? 's' : '') + ' de côté</small>' : '') + '</div>' +
+      '<div class="fi-acts"><button type="button" class="btn primary" data-bk-go' + (S2.inc ? '' : ' disabled') + '>Importer ' + S2.inc + ' opération' + (S2.inc > 1 ? 's' : '') + '</button><button type="button" class="btn" data-bk-x>Annuler</button><span class="hint" id="bki-say" aria-live="polite"></span></div>';
+    st.stmt = stmt; st.stmtDate = last && last.d;
+    box.innerHTML = h;
+  }
+  function bkFile(file) {
+    var st = BK.st; if (!st || !file) return;
+    if (file.size > 8 * 1024 * 1024) { st.err = 'Fichier trop gros (8 Mo maximum).'; bkRender(); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var txt = bkDecode(fr.result), sp = bkSplit(txt), head = bkHeader(sp.rows);
+        if (!sp.rows.length) throw new Error('Fichier vide');
+        st.rows = sp.rows; st.file = file.name; st.err = '';
+        st.head = head >= 0 ? head : 0; st.map = bkAutoMap(st.rows[st.head]);
+        var sig = NotifEngine.fold(st.rows[st.head].join(';'));
+        var f = BFORMATS.find(function (x) { return x[0].test(sig); }); st.fmtName = f ? 'Format ' + f[1] : head >= 0 ? 'Format reconnu' : 'Colonnes à choisir';
+        st.step = 'map';
+        if (head < 0 || st.map.indexOf('lib') < 0 || (st.map.indexOf('mt') < 0 && st.map.indexOf('deb') < 0 && st.map.indexOf('cre') < 0) || (st.map.indexOf('date') < 0 && st.map.indexOf('dval') < 0)) {
+          st.ops = null; st.fmtName = 'Colonnes à choisir : date, libellé et montant (ou débit et crédit)';
+          if (head < 0) { st.rows.unshift(st.rows[0].map(function (x, i) { return 'Colonne ' + (i + 1); })); st.head = 0; st.map = st.map.map(function () { return ''; }); }
+        } else bkBuild(st);
+      } catch (e) { st.err = 'Lecture impossible : ' + (e && e.message || e) + '. Vérifie que c’est bien un fichier CSV.'; st.step = 'file'; }
+      bkRender();
+    };
+    fr.onerror = function () { st.err = 'Lecture du fichier impossible.'; bkRender(); };
+    fr.readAsArrayBuffer(file);
+  }
+  async function bkGo() {
+    var st = BK.st; if (!st || !st.ops) return;
+    var say = $('bki-say'), cs = of('compte'), cpt = st.compte, map = {}, before;
+    if (cpt === '__new' || !cs.length) {
+      var nm = (st.newName || '').trim(); if (!nm) { say.textContent = 'Donne un nom au nouveau compte.'; var ni = $('bki-new'); if (ni) ni.focus(); return; }
+      cpt = 'cpt-' + Date.now().toString(36); map[cpt] = { kind: 'compte', nom: nm.slice(0, 60), type: 'banque', solde: 0, createdAt: Date.now() };
+    }
+    var ops = st.ops.filter(function (o) { return o.inc && o.d && o.m != null; }).sort(function (a, b) { return a.d.localeCompare(b.d) || a.n - b.n; });
+    if (!ops.length) { say.textContent = 'Aucune ligne cochée.'; return; }
+    var S2 = bkSum(st), rid = 'releve-' + Date.now().toString(36);
+    var doc = { kind: 'releve', compteId: cpt, fichier: String(st.file || '').slice(0, 120), banque: (st.fmtName || '').replace(/^Format /, '').slice(0, 60), importe: new Date().toISOString(), du: ops[0].d, au: ops[ops.length - 1].d,
+      solde: st.stmt != null ? st.stmt : null, soldeDate: st.stmtDate || null,
+      ops: ops.map(function (o) { var x = { d: o.d, m: o.m, l: o.l, n: o.nom.slice(0, 60), c: o.c, h: o.h }; if (o.r) x.r = o.r; if (o.x) x.x = 1; if (o.it) x.it = 1; if (o.s != null) x.s = o.s; return x; }) };
+    map[rid] = doc;
+    // Solde : on garde, on aligne sur le relevé, ou on ajoute (le solde de base absorbe la différence)
+    var c = cs.find(function (x) { return x._id === cpt; });
+    if (c && st.solde !== 'ajouter') {
+      var target = st.solde === 'releve' && st.stmt != null ? st.stmt : soldeOf(c);
+      var flowNew = cents(ops.reduce(function (s, o) { return s + (o.x ? 0 : o.m); }, 0));
+      var base = cents(target - (soldeOf(c) - (c.solde || 0)) - flowNew), cd = strip(c); cd.solde = base; map[c._id] = cd;
+    }
+    before = snapUndo(Object.keys(map));
+    try { await putDocs(map); } catch (e) { say.textContent = 'Pas enregistré : ' + errText(e); return; }
+    bkClose();
+    undoToast('Relevé importé : ' + ops.length + ' opération' + (ops.length > 1 ? 's' : '') + (S2.rappro ? ' (' + S2.rappro + ' rapprochée' + (S2.rappro > 1 ? 's' : '') + ')' : ''), before);
+    goSec('tresorerie'); setTimeout(function () { var b = $('bank-box'); if (b) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
+  }
+
+  // ---- Trésorerie : résumé des relevés
+  function bankStats(k) {
+    var ops = NotifEngine.opsOf(S.raw).filter(function (o) { return mkey(o.d) === k && !o.it; });
+    var cat = {}, inn = 0, out = 0;
+    ops.forEach(function (o) { if (o.m > 0) inn += o.m; else { out += o.m; cat[o.c || 'autre'] = (cat[o.c || 'autre'] || 0) - o.m; } });
+    return { n: ops.length, in: cents(inn), out: cents(out), cats: Object.keys(cat).map(function (c) { return [c, cents(cat[c])]; }).sort(function (a, b) { return b[1] - a[1]; }) };
+  }
+  function renderBank() {
+    if (!BK || !BK.on) return;
+    var box = $('bank-box'); if (!box) return;
+    var R = of('releve').sort(function (a, b) { return String(b.importe || '').localeCompare(String(a.importe || '')); });
+    var h = '<div class="list-head"><h3>Relevés bancaires</h3><button type="button" class="btn" data-bk-open>' + uiIcon('file-up', 15) + ' Importer un relevé</button></div>';
+    if (!R.length) { box.innerHTML = h + '<p class="hint bank-e">Importe le fichier CSV de ta banque : les opérations sont classées par catégorie, rapprochées de tes achats et ventes, et tes abonnements sont repérés tout seuls.</p>'; return; }
+    var k = NOWK, s = bankStats(k), p = bankStats(k - 1), mx = s.cats.length ? s.cats[0][1] : 1;
+    h += '<div class="bank-k"><div><span>Entrées ' + nEsc(MOIS[k % 12].toLowerCase()) + '</span><b class="pos">+' + eur(s.in) + '</b><small>' + (p.n ? (p.in ? 'mois dernier ' + eur(p.in) : '') : '') + '</small></div>' +
+      '<div><span>Sorties ' + nEsc(MOIS[k % 12].toLowerCase()) + '</span><b>' + eur(Math.abs(s.out)) + '</b><small>' + (p.n ? 'mois dernier ' + eur(Math.abs(p.out)) : '') + '</small></div>' +
+      '<div><span>Opérations</span><b>' + s.n + '</b><small>hors virements internes</small></div></div>';
+    if (s.cats.length) h += '<ul class="bank-cats">' + s.cats.slice(0, 7).map(function (c) { var d = BCAT[c[0]] || BCAT.autre; return '<li><span class="bc-n">' + uiIcon(d[2], 14) + nEsc(d[1]) + '</span><span class="bc-b"><i style="width:' + Math.max(3, Math.round(c[1] / mx * 100)) + '%"></i></span><span class="bc-v">' + eur(c[1]) + '</span></li>'; }).join('') + '</ul>';
+    else h += '<p class="hint">Pas encore d’opération ce mois-ci dans tes relevés.</p>';
+    h += '<ul class="bank-r">' + R.slice(0, 6).map(function (r) { var c = of('compte').find(function (x) { return x._id === r.compteId; }); return '<li><span><b>' + nEsc(c ? c.nom : 'Compte') + '</b><small>' + (r.ops || []).length + ' opérations · du ' + nEsc(fdate(r.du)) + ' au ' + nEsc(fdate(r.au)) + ' · importé le ' + nEsc(new Date(r.importe || Date.now()).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })) + '</small></span><span class="bank-ra"><button type="button" class="linkbtn" data-bkv="' + nEsc(r._id) + '">Voir</button><button type="button" class="linkbtn danger" data-bkdel="' + nEsc(r._id) + '">Supprimer</button></span></li>'; }).join('') + '</ul>' +
+      '<button type="button" class="btn" data-bkv="">' + uiIcon('list', 15) + ' Toutes les opérations</button>';
+    box.innerHTML = h;
+  }
+  // ---- Liste des opérations (catégorie modifiable, virement interne, suppression d'une ligne)
+  var BV = { rid: '', q: '', cat: '', cpt: '', lim: 200 };
+  function bvOpen(rid) { BV.rid = rid || ''; BV.q = ''; BV.cat = ''; BV.cpt = ''; BV.lim = 200; $('bkv').hidden = false; document.body.classList.add('ov-open'); bvRender(); }
+  function bvClose() { $('bkv').hidden = true; if ($('nset').hidden && $('fiche').hidden && $('studio').hidden && (!$('cmdv') || $('cmdv').hidden) && $('bki').hidden) document.body.classList.remove('ov-open'); }
+  function bvRender() {
+    if ($('bkv').hidden) return;
+    var q = fold(BV.q).trim(), all = NotifEngine.opsOf(S.raw).filter(function (o) { return (!BV.rid || o.rid === BV.rid) && (!BV.cat || o.c === BV.cat) && (!BV.cpt || o.compteId === BV.cpt) && (!q || fold(o.l + ' ' + o.n).indexOf(q) >= 0); }).sort(function (a, b) { return b.d.localeCompare(a.d); });
+    var h = '<div class="ov-bar"><button type="button" class="btn ov-back" data-bv-x>' + uiIcon('chevron-left', 16) + 'Retour</button><h2 id="bkv-t">Opérations bancaires</h2></div>' +
+      '<div class="bkv-f"><div class="search">' + uiIcon('search', 16) + '<input id="bv-q" type="search" placeholder="Rechercher une opération" value="' + nEsc(BV.q) + '" autocomplete="off"></div>' +
+      '<select id="bv-cat" aria-label="Catégorie"><option value="">Toutes les catégories</option>' + BCATS.map(function (c) { return '<option value="' + c[0] + '"' + (BV.cat === c[0] ? ' selected' : '') + '>' + c[1] + '</option>'; }).join('') + '</select>' +
+      '<select id="bv-cpt" aria-label="Compte"><option value="">Tous les comptes</option>' + of('compte').map(function (c) { return '<option value="' + nEsc(c._id) + '"' + (BV.cpt === c._id ? ' selected' : '') + '>' + nEsc(c.nom) + '</option>'; }).join('') + '</select></div>';
+    var month = '', shown = all.slice(0, BV.lim);
+    h += '<div class="bkv-l">' + (shown.length ? shown.map(function (o) {
+      var mk = o.d.slice(0, 7), head = '';
+      if (mk !== month) { month = mk; var inM = all.filter(function (x) { return x.d.slice(0, 7) === mk; }), i2 = cents(inM.filter(function (x) { return x.m > 0 && !x.it; }).reduce(function (s, x) { return s + x.m; }, 0)), o2 = cents(inM.filter(function (x) { return x.m < 0 && !x.it; }).reduce(function (s, x) { return s + x.m; }, 0));
+        head = '<div class="bkv-m"><b>' + nEsc(MOIS[(+mk.slice(5, 7)) - 1] + ' ' + mk.slice(0, 4)) + '</b><span>+' + eur(i2) + ' · ' + eur(o2) + '</span></div>'; }
+      return head + '<div class="bki-r" data-op="' + nEsc(o.rid) + ':' + o.i + '"><span class="bki-d">' + nEsc(fdate(o.d)) + '</span><span class="bki-t"><b>' + nEsc(o.n || 'Opération') + '</b><small>' + nEsc(o.l || '') + (o.r ? ' · rapprochée' : '') + (o.it ? ' · virement interne' : '') + '</small></span>' +
+        '<select class="bki-c" data-bvc aria-label="Catégorie">' + BCATS.map(function (k) { return '<option value="' + k[0] + '"' + (o.c === k[0] ? ' selected' : '') + '>' + k[1] + '</option>'; }).join('') + '</select>' +
+        '<span class="bki-m ' + (o.m > 0 ? 'pos' : '') + '">' + (o.m > 0 ? '+' : '') + eur(o.m) + '</span><button type="button" class="ov-x" data-bvd aria-label="Supprimer cette opération" title="Supprimer cette opération">' + uiIcon('trash', 15) + '</button></div>';
+    }).join('') : '<p class="hint">Aucune opération avec ces filtres.</p>') + '</div>' + (all.length > BV.lim ? '<button type="button" class="btn" data-bv-more>Afficher plus (' + (all.length - BV.lim) + ')</button>' : '');
+    $('bkv-in').innerHTML = h;
+  }
+  async function bvSetOp(key, fn, label) {
+    var p = key.split(':'), r = S.raw.find(function (x) { return x._id === p[0]; }); if (!r) return;
+    var d = strip(JSON.parse(JSON.stringify(r))), i = +p[1]; if (!d.ops || !d.ops[i]) return;
+    var before = snapUndo([r._id]), res = fn(d.ops, i, d); if (res === false) return;
+    if (!d.ops.length) { await trashDelete([r._id], 'Relevé supprimé'); return; }
+    var m = {}; m[r._id] = d; await putDocs(m); undoToast(label, before);
+  }
+
+  // ---- Abonnements détectés (relevés) : à confirmer, modifier ou ignorer ; prix à mettre à jour
+  var ABO_DOC = 'reglages-abos';
+  function aboIgn() { var d = S.raw.find(function (x) { return x._id === ABO_DOC; }); return (d && d.ignore) || {}; }
+  function aboDetect() {
+    var abos = of('achat').filter(function (a) { return a.cat === 'abonnement'; }), act = abos.filter(function (a) { return a.actif !== false; }), ign = aboIgn(), out = { nouveaux: [], hausses: [] };
+    NotifEngine.recurrents(S.raw, todayISO()).forEach(function (r) {
+      var a = NotifEngine.aboMatch(abos, r);
+      if (!a) { if (!ign[r.key]) out.nouveaux.push(r); return; }
+      if (a.actif === false) return;
+      var cur = NotifEngine.aboPrice(a, mkey(r.lastDate));
+      if (Math.abs(r.last - cur) >= Math.max(0.5, cur * 0.02) && ign['prix:' + a._id] !== r.lastDate) out.hausses.push({ r: r, a: a, cur: cur });
+    });
+    return out;
+  }
+  function renderAboDet() {
+    if (!BK || !BK.on) return;
+    var box = $('abo-det'); if (!box) return;
+    var D = aboDetect();
+    if (!D.nouveaux.length && !D.hausses.length) { box.hidden = true; box.innerHTML = ''; return; }
+    var cpt = function (id) { var c = of('compte').find(function (x) { return x._id === id; }); return c ? c.nom : ''; };
+    var h = '<div class="list-head"><h3>' + uiIcon('sparkles', 16) + ' Repérés dans tes relevés</h3><span class="num">' + (D.nouveaux.length + D.hausses.length) + '</span></div><ul class="abo-l">';
+    D.hausses.forEach(function (x) {
+      h += '<li><span class="abo-t"><b>' + nEsc(x.a.libelle) + ' : ' + eur(x.r.last) + ' au lieu de ' + eur(x.cur) + '</b><small>Prélèvement du ' + nEsc(fdate(x.r.lastDate)) + ' · ' + (x.r.last > x.cur ? '+' : '') + eur(cents(x.r.last - x.cur)) + ' par ' + (x.r.freq === 'annuel' ? 'an' : 'mois') + ' · ' + eur(cents((x.r.last - x.cur) * (x.r.freq === 'annuel' ? 1 : 12))) + ' sur un an</small></span>' +
+        '<span class="abo-a"><button type="button" class="btn primary" data-abp="' + nEsc(x.a._id) + '" data-abv="' + x.r.last + '" data-abd="' + x.r.lastDate + '">Mettre à jour le prix</button><button type="button" class="linkbtn" data-abip="' + nEsc(x.a._id) + '" data-abd="' + x.r.lastDate + '">Ignorer</button></span></li>';
+    });
+    D.nouveaux.forEach(function (r, i) {
+      h += '<li><span class="abo-t"><b>' + nEsc(r.nom) + ' · ' + eur(r.last) + (r.freq === 'annuel' ? ' / an' : ' / mois') + '</b><small>' + (r.conf === 'sure' ? r.n + ' prélèvements réguliers' : '2 prélèvements, à confirmer') + ' · dernier le ' + nEsc(fdate(r.lastDate)) + ' · prochain vers le ' + nEsc(fdate(r.next)) + ' · ' + eur(r.annuel) + ' par an' +
+        (r.var ? ' · ' + (r.var > 0 ? 'hausse de ' : 'baisse de ') + eur(Math.abs(r.var)) : '') + (cpt(r.compteId) ? ' · ' + nEsc(cpt(r.compteId)) : '') + '</small></span>' +
+        '<span class="abo-a"><button type="button" class="btn primary" data-abn="' + i + '">Ajouter</button><button type="button" class="btn" data-abm="' + i + '">Modifier</button><button type="button" class="linkbtn" data-abi="' + nEsc(r.key) + '">Ignorer</button></span></li>';
+    });
+    box.innerHTML = h + '</ul>'; box.hidden = false; BK.det = D;
+  }
+  async function aboIgnore(key, val) {
+    var d = S.raw.find(function (x) { return x._id === ABO_DOC; }), nd = d ? strip(JSON.parse(JSON.stringify(d))) : { kind: 'reglages-abos', ignore: {} };
+    nd.ignore = nd.ignore || {}; nd.ignore[key] = val || 1;
+    var before = snapUndo([ABO_DOC]), m = {}; m[ABO_DOC] = nd; await putDocs(m); undoToast('Ignoré', before);
+  }
+
+  (function v83Init() {
+    BK.on = true;
+    $('bank-box').addEventListener('click', async function (e) {
+      if (e.target.closest('[data-bk-open]')) { bkOpen(); return; }
+      var v = e.target.closest('[data-bkv]'); if (v) { bvOpen(v.dataset.bkv); return; }
+      var del = e.target.closest('[data-bkdel]'); if (del) {
+        var r = S.raw.find(function (x) { return x._id === del.dataset.bkdel; }); if (!r) return;
+        if (await askSheet({ title: 'Supprimer ce relevé ?', body: (r.ops || []).length + ' opérations seront retirées (corbeille 30 jours). Le solde du compte reprend sa valeur sans elles.', ok: 'Supprimer', danger: true })) await trashDelete([r._id], 'Relevé supprimé');
+      }
+    });
+    $('bki').addEventListener('click', function (e) {
+      if (e.target.closest('[data-bk-x]')) { bkClose(); return; }
+      if (e.target.closest('[data-bk-go]')) { bkGo(); return; }
+      if (e.target.closest('[data-bk-more]')) { BK.st.more++; bkRender(); return; }
+      var f = e.target.closest('[data-bkf]'); if (f) { BK.st.filt = f.dataset.bkf; BK.st.more = 0; bkRender(); }
+    });
+    $('bki').addEventListener('change', function (e) {
+      var st = BK.st; if (!st) return; var t = e.target;
+      if (t.id === 'bki-file') { bkFile(t.files[0]); return; }
+      if (t.id === 'bki-cpt') { st.compte = t.value; if (st.ops) bkStatus(st); bkRender(); return; }
+      if (t.id === 'bki-new') { st.newName = t.value; return; }
+      if (t.dataset.bkm !== undefined) { st.map[+t.dataset.bkm] = t.value; var ok = st.map.indexOf('lib') >= 0 && (st.map.indexOf('date') >= 0 || st.map.indexOf('dval') >= 0) && (st.map.indexOf('mt') >= 0 || st.map.indexOf('deb') >= 0 || st.map.indexOf('cre') >= 0); if (ok) bkBuild(st); else st.ops = null; bkRender(); return; }
+      if (t.dataset.bki !== undefined) { var o = st.ops.find(function (x) { return x.n === +t.dataset.bki; }); if (o) o.inc = t.checked; bkRender(); return; }
+      if (t.dataset.bkc !== undefined) { var o2 = st.ops.find(function (x) { return x.n === +t.dataset.bkc; }); if (o2) { o2.c = t.value; o2.it = t.value === 'interne' ? 1 : 0; } return; }
+      if (t.name === 'bki-sol') { st.solde = t.value; return; }
+    });
+    $('bki').addEventListener('input', function (e) { if (e.target.id === 'bki-new' && BK.st) BK.st.newName = e.target.value; });
+    var drop = function (e) { var z = e.target.closest && e.target.closest('#bki-drop'); if (!z) return; e.preventDefault(); z.classList.toggle('over', e.type === 'dragover'); if (e.type === 'drop' && e.dataTransfer.files[0]) bkFile(e.dataTransfer.files[0]); };
+    ['dragover', 'dragleave', 'drop'].forEach(function (ev) { $('bki').addEventListener(ev, drop); });
+    // Liste des opérations
+    $('bkv').addEventListener('click', async function (e) {
+      if (e.target.closest('[data-bv-x]')) { bvClose(); return; }
+      if (e.target.closest('[data-bv-more]')) { BV.lim += 300; bvRender(); return; }
+      var d = e.target.closest('[data-bvd]'); if (d) { var key = d.closest('[data-op]').dataset.op; await bvSetOp(key, function (ops, i) { ops.splice(i, 1); }, 'Opération supprimée'); }
+    });
+    $('bkv').addEventListener('change', async function (e) {
+      if (e.target.id === 'bv-cat') { BV.cat = e.target.value; bvRender(); return; }
+      if (e.target.id === 'bv-cpt') { BV.cpt = e.target.value; bvRender(); return; }
+      if (e.target.matches('[data-bvc]')) { var key = e.target.closest('[data-op]').dataset.op, v = e.target.value; await bvSetOp(key, function (ops, i) { ops[i].c = v; if (v === 'interne') ops[i].it = 1; else delete ops[i].it; }, 'Catégorie modifiée'); }
+    });
+    $('bkv').addEventListener('input', function (e) { if (e.target.id === 'bv-q') { BV.q = e.target.value; clearTimeout(BV.t); BV.t = setTimeout(function () { var p = e.target.selectionStart; bvRender(); var i = $('bv-q'); if (i) { i.focus(); try { i.setSelectionRange(p, p); } catch (_) { } } }, 160); } });
+    // Abonnements repérés
+    $('abo-det').addEventListener('click', async function (e) {
+      var D = BK.det || aboDetect(), b;
+      if ((b = e.target.closest('[data-abn]'))) {
+        var r = D.nouveaux[+b.dataset.abn]; if (!r) return;
+        var id = 'abo-' + Date.now().toString(36), m = {}; m[id] = { kind: 'achat', cat: 'abonnement', libelle: r.nom, montant: r.last, freq: r.freq, date: r.first, actif: true, moyen: 'carte', createdAt: Date.now() };
+        if (r.compteId) m[id].compteId = r.compteId;
+        // ses prélèvements déjà importés : rapprochés, pour ne pas les compter deux fois
+        var rel = {}; r.ops.forEach(function (o) { var R = rel[o.rid] || (rel[o.rid] = strip(JSON.parse(JSON.stringify(S.raw.find(function (x) { return x._id === o.rid; }) || {})))); if (R.ops && R.ops[o.i]) { R.ops[o.i].r = id; if (m[id].compteId) R.ops[o.i].x = 1; R.ops[o.i].c = 'abonnements'; } });
+        Object.keys(rel).forEach(function (k) { if (rel[k].ops) m[k] = rel[k]; });
+        var before = snapUndo(Object.keys(m)); await putDocs(m); undoToast('Abonnement « ' + r.nom + ' » ajouté', before);
+        return;
+      }
+      if ((b = e.target.closest('[data-abm]'))) {
+        var r2 = D.nouveaux[+b.dataset.abm]; if (!r2) return;
+        if (typeof resetAchat === 'function') resetAchat();
+        $('a-lib').value = r2.nom; $('a-cat').value = 'abonnement'; $('a-cat').dispatchEvent(new Event('change', { bubbles: true }));
+        $('a-montant').value = String(r2.last).replace('.', ','); $('a-freq').value = r2.freq; $('a-date').value = r2.first;
+        if (r2.compteId && $('a-compte')) { fillComptes($('a-compte'), r2.compteId); }
+        $('f-achat').scrollIntoView({ block: 'start', behavior: 'smooth' }); $('a-lib').focus({ preventScroll: true });
+        toast('Vérifie puis enregistre l’abonnement'); return;
+      }
+      if ((b = e.target.closest('[data-abi]'))) { await aboIgnore(b.dataset.abi, todayISO()); return; }
+      if ((b = e.target.closest('[data-abip]'))) { await aboIgnore('prix:' + b.dataset.abip, b.dataset.abd); return; }
+      if ((b = e.target.closest('[data-abp]'))) {
+        var a = S.raw.find(function (x) { return x._id === b.dataset.abp; }); if (!a) return;
+        var nv = +b.dataset.abv, k = mkey(b.dataset.abd), d2 = strip(JSON.parse(JSON.stringify(a)));
+        var avant = Array.isArray(d2.avant) ? d2.avant.filter(function (x) { return x.k !== k; }) : [];
+        avant.push({ k: k, m: NotifEngine.aboPrice(a, k - 1) }); d2.avant = avant.sort(function (x, y) { return x.k - y.k; }); d2.montant = nv;
+        var before2 = snapUndo([a._id]), m2 = {}; m2[a._id] = d2; await putDocs(m2);
+        undoToast('Prix de « ' + (a.libelle || 'abonnement') + ' » passé à ' + eur(nv) + ' (les mois d’avant gardent l’ancien prix)', before2);
+      }
+    });
+    // À faire : abonnements repérés, prix à mettre à jour
+    TD.extra.push(function () {
+      var D = aboDetect(), L = [];
+      if (D.hausses.length) L.push({ k: 'abohausse:' + D.hausses.map(function (x) { return x.a._id + x.r.lastDate; }).join(','), ic: 'trending-up', w: 3, t: D.hausses.length > 1 ? D.hausses.length + ' abonnements plus chers' : D.hausses[0].a.libelle + ' passe à ' + eur(D.hausses[0].r.last), s: 'Repéré dans tes relevés · prix à mettre à jour', go: function () { goSec('abonnements'); setTimeout(function () { var b2 = $('abo-det'); if (b2) b2.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 100); } });
+      if (D.nouveaux.length) L.push({ k: 'abonew:' + D.nouveaux.map(function (r) { return r.key; }).join(','), hide: true, ic: 'repeat', w: 2, t: D.nouveaux.length > 1 ? D.nouveaux.length + ' abonnements repérés à vérifier' : 'Abonnement repéré : ' + D.nouveaux[0].nom, s: D.nouveaux.slice(0, 3).map(function (r) { return r.nom + ' ' + eur(r.last); }).join(' · '), go: function () { goSec('abonnements'); setTimeout(function () { var b2 = $('abo-det'); if (b2) b2.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 100); } });
+      return L;
+    });
+    // Palette : action d'import
+    TD.ckActions = TD.ckActions || [];
+    TD.ckActions.push(function () { return [{ t: 'Importer un relevé bancaire', s: 'Fichier CSV de ta banque', ic: 'file-up', kw: 'releve banque csv import operations compte bancaire', run: function () { goSec('tresorerie', { scroll: false }); bkOpen(); } }]; });
+    (S.onData = S.onData || []).push(function () { if (!$('bkv').hidden) bvRender(); });
+    if (S.tab === 'tresorerie') renderBank(); if (S.tab === 'abonnements') renderAboDet();
+  })();
 
   // ---- Application installable (fonctionne hors connexion)
   if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ try{ r.update(); }catch(e){} }).catch(()=>{}); }); }
