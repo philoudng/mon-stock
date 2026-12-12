@@ -78,7 +78,13 @@ async function userFrom(req) {
   const r = await fetch(SB_URL + '/auth/v1/user', { headers: { apikey: key, Authorization: 'Bearer ' + tok } });
   if (!r.ok) return null;
   const u = await r.json().catch(() => null);
-  return u && u.id ? u : null;
+  if (!u || !u.id) return null;
+  // Double authentification : si le compte a un facteur vérifié, le jeton doit être de niveau aal2
+  if (Array.isArray(u.factors) && u.factors.some(f => f && f.status === 'verified') && jwtAal(tok) !== 'aal2') return null;
+  return u;
+}
+function jwtAal(tok) {
+  try { const p = tok.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(atob(p + '='.repeat((4 - p.length % 4) % 4))).aal || 'aal1'; } catch (_) { return ''; }
 }
 async function userEmail(uid) {
   const key = serviceKey(); const h = { apikey: key }; if (!key.startsWith('sb_')) h.Authorization = 'Bearer ' + key;
@@ -237,6 +243,7 @@ const NotifEngine = (() => {
       th: { jours: 2 }, f: [{ k: 'jours', l: 'Prévenir', u: 'jour(s) avant', min: 0, max: 10, step: 1 }] },
     abonnement_hausse: { cat: 'finances', l: 'Hausse de prix d’un abonnement', d: 'Un prélèvement de ton relevé bancaire est plus cher que le prix enregistré', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 * 300 },
 
+    connexion: { cat: 'systeme', l: 'Nouvelle connexion à ton compte', d: 'Un appareil vient de se connecter à ton compte en ligne (appareil, adresse IP, heure)', ch: ['app', 'push'], mode: 'instant', prio: 3, cd: 1 },
     sync_erreur: { cat: 'systeme', l: 'Erreur de synchronisation', d: 'Tes changements n’arrivent pas au serveur', ch: ['app'], mode: 'instant', prio: 2, cd: 24 },
     api_erreur: { cat: 'systeme', l: 'Problème de connexion à une API', d: 'Stripe, Whatnot, Cardmarket… ne répond pas', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 },
     integration: { cat: 'systeme', l: 'Intégration en panne', d: 'Discord, e-mail ou push n’arrivent plus à envoyer', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 },
@@ -923,10 +930,36 @@ async function daily(force) {
   return { ok: true, refs: refs.length, market: mkt ? mkt.updated : null, proposed: props.length, created };
 }
 
+// Alertes de nouvelle connexion (v84) : chaque nouvelle session du compte est signalée une fois
+function uaLabel(ua) {
+  ua = String(ua || '');
+  const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /CrOS/.test(ua) ? 'Chromebook' : /Mac OS X|Macintosh/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : '';
+  const br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\/|FxiOS/.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : /Deno|node|curl|python|okhttp/i.test(ua) ? 'outil automatique' : '';
+  return br && os ? br + ' sur ' + os : (os ? 'Appli sur ' + os : br) || 'Appareil inconnu';
+}
+async function loginAlerts() {
+  let rows = [];
+  try { rows = (await rpc('secu_nouvelles_sessions', {})) || []; } catch (e) { console.error('secu_nouvelles_sessions', e); return 0; }
+  let n = 0;
+  for (const s of rows) {
+    if (s.premiere) continue;   // premier passage : les sessions déjà ouvertes ne sont pas signalées
+    try {
+      const S = await settingsOf(s.user_id); const t = S.prefs.types.connexion;
+      if (t && !t.on) continue;
+      const when = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(s.cree));
+      await create(s.user_id, { cat: 'systeme', type: 'connexion', prio: 3, title: 'Nouvelle connexion à ton compte',
+        body: `${uaLabel(s.appareil)}${s.ip ? ' · adresse IP ' + s.ip : ''} · le ${when}. Si ce n’est pas toi : Réglages → Sécurité → Appareils connectés pour le déconnecter, puis change ton mot de passe.`,
+        link: SITE + '?onglet=reglages&ancre=secu', data: { session: s.id }, dedupe: 'connexion:' + s.id, cd: 1 });
+      n++;
+    } catch (e) { console.error('connexion', e); }
+  }
+  return n;
+}
 async function tick() {
+  const logins = await loginAlerts();
   const routed = await route();
   const sent = await dispatch();
-  return { ok: true, routed, sent };
+  return { ok: true, logins, routed, sent };
 }
 // Sécurité des tâches programmées : clé partagée gardée dans bot_config (lue par pg_cron)
 async function cronOk(req) {

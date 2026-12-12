@@ -22,7 +22,7 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1206x2622.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="icons/splash-1320x2868.png">
 <script>if(location.protocol==="http:"&&location.hostname==="stock.philoudng.fr")location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script>
-<script>try{var C={"":["#f9fafa","#0a0b0c"],"vert":["#f3f5f4","#0f1513"],"philou":["#f8f4f3","#150d0d"],"holo":["#f6f4fb","#100d17"],"ocean":["#f2f5f9","#0a111d"],"or":["#f6f3eb","#0c0b09"],"kraft":["#f3ede2","#15110c"]},F={"holo":"Space+Grotesk:wght@500;700","or":"Fraunces:opsz,wght@9..144,500;9..144,700","kraft":"Bitter:wght@500;700"},P=localStorage.getItem("stock-palette")||"",T=localStorage.getItem("stock-mode"),R=document.documentElement;if(localStorage.getItem("stock-discret")==="1"||localStorage.getItem("stock-discret-auto")==="1")R.setAttribute("data-dz","1");if(localStorage.getItem("stock-da")!=="2"){if(P)localStorage.removeItem("stock-palette");P="";localStorage.setItem("stock-da","2");}if(!C[P])P="";if(P)R.dataset.palette=P;if(T==="light"||T==="dark")R.dataset.mode=T;else T="";if(F[P]){var l=document.createElement("link");l.rel="stylesheet";l.id="pal-font-"+P;l.href="https://fonts.googleapis.com/css2?family="+F[P]+"&display=swap";document.head.appendChild(l);}if(P||T)document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var d=T?T==="dark":/dark/.test(m.media);m.content=C[P][d?1:0];});}catch(e){}</script>
+<script>try{var C={"":["#f9fafa","#0a0b0c"],"vert":["#f3f5f4","#0f1513"],"philou":["#f8f4f3","#150d0d"],"holo":["#f6f4fb","#100d17"],"ocean":["#f2f5f9","#0a111d"],"or":["#f6f3eb","#0c0b09"],"kraft":["#f3ede2","#15110c"]},F={"holo":"Space+Grotesk:wght@500;700","or":"Fraunces:opsz,wght@9..144,500;9..144,700","kraft":"Bitter:wght@500;700"},P=localStorage.getItem("stock-palette")||"",T=localStorage.getItem("stock-mode"),R=document.documentElement;if(localStorage.getItem("stock-discret")==="1"||localStorage.getItem("stock-discret-auto")==="1")R.setAttribute("data-dz","1");try{var V=JSON.parse(localStorage.getItem("monstock-verrou")||"null");if(V&&V.on&&V.q&&V.q.o&&(V.cred||V.code))R.setAttribute("data-lock","1");}catch(e){}if(localStorage.getItem("stock-da")!=="2"){if(P)localStorage.removeItem("stock-palette");P="";localStorage.setItem("stock-da","2");}if(!C[P])P="";if(P)R.dataset.palette=P;if(T==="light"||T==="dark")R.dataset.mode=T;else T="";if(F[P]){var l=document.createElement("link");l.rel="stylesheet";l.id="pal-font-"+P;l.href="https://fonts.googleapis.com/css2?family="+F[P]+"&display=swap";document.head.appendChild(l);}if(P||T)document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){var d=T?T==="dark":/dark/.test(m.media);m.content=C[P][d?1:0];});}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/logo-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/logo-192.png">
@@ -1600,6 +1600,55 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 .hx-det > summary::-webkit-details-marker{display:none}
 .hx-det > summary::before{content:"";width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);margin-right:2px;transition:transform var(--t) var(--ease);align-self:center}
 .hx-det[open] > summary::before{transform:rotate(45deg)}
+
+/* ===== v84 · Sécurité */
+#lock{display:none;position:fixed;inset:0;z-index:2147483000;background:var(--bg);align-items:center;justify-content:center;padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+html[data-lock] #lock{display:flex}
+html[data-lock] body > :not(#lock):not(.ask):not(script),html[data-veil] body > :not(#lock):not(script){visibility:hidden!important}
+html[data-veil] body{background:var(--bg)}
+html[data-lock] .ask{z-index:2147483600}
+.lk-in{width:min(340px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.lk-logo{width:56px;height:56px;border-radius:14px;box-shadow:var(--sh-1)}
+.lk-in h2{font-size:1.05rem;font-weight:600;letter-spacing:-.011em;margin:4px 0 0}
+.lk-in .hint{margin:0}
+.lk-in .btn.primary{width:100%;justify-content:center;gap:8px;min-height:44px}
+#lock-code{display:flex;gap:8px;width:100%}
+#lock-code[hidden]{display:none}
+#lock-in{flex:1;min-width:0;text-align:center;letter-spacing:.3em;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.lk-alt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px}
+.lk-alt .linkbtn{font-size:.8125rem}
+#lock-msg{margin:0;font-size:.8125rem}
+.sec-b{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.sec-b:first-child{border-top:0;padding-top:4px}
+.sec-b > .hint,.sec-b > .msg{margin:0}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec-h b{font-weight:600;font-size:.9rem}
+.pill-s{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;border:1px solid var(--line);font-size:.72rem;font-weight:500;color:var(--muted);white-space:nowrap;vertical-align:1px}
+.pill-s.on{color:var(--fg);border-color:color-mix(in srgb,var(--fg) 28%,var(--line))}
+.sec-opts{margin-top:2px}
+.sec-sel{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.875rem;font-weight:400;color:var(--fg);text-transform:none;letter-spacing:0;margin:0}
+.sec-sel select{width:auto;min-width:130px}
+.sec-dev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sec-dev li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sec-dev li:last-child{border-bottom:0}
+.sec-ic{display:inline-flex;color:var(--muted);flex:none}
+.sec-dt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sec-dt b{font-weight:500;font-size:.875rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sec-dt small{color:var(--muted);font-size:.75rem;overflow-wrap:anywhere}
+.sec-lim summary{cursor:pointer;font-size:.8125rem;color:var(--muted);padding:6px 0}
+.sec-lim ul{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.8125rem;line-height:1.5}
+.ask .sec-code,.ask .sec-pin{width:100%;text-align:center;letter-spacing:.25em;font-size:1.1rem;font-variant-numeric:tabular-nums;margin-top:4px}
+.ask .sec-err{margin:8px 0 0}
+.ask .linkbtn[data-sw]{margin-top:10px;font-size:.8125rem;align-self:flex-start}
+.ask label{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.sec-steps{margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:.8125rem}
+.sec-qr{display:flex;justify-content:center;margin:6px 0 8px}
+.sec-qr img{background:#fff;border-radius:10px;padding:8px;border:1px solid var(--line)}
+.sec-key{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.sec-key code{font-size:.8rem;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow-wrap:anywhere}
+.sec-codes{list-style:none;margin:8px 0;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:.9rem;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){#lock{animation:none}}
+#lock-code .btn{width:auto;min-height:0}
 </style>
 </head>
 <body>
@@ -2077,6 +2126,10 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
         <label class="vt-sw"><input type="checkbox" id="dz-auto"><span class="vt-sw-k" aria-hidden="true"></span><span class="vt-sw-t"><b>L’activer à chaque ouverture</b><small>Les montants restent masqués tant que tu ne les affiches pas</small></span></label>
       </div>
     </section>
+    <section class="backup" id="secu" aria-label="Sécurité">
+      <div class="bk-row"><strong>Sécurité</strong><span class="hint">verrouillage, double authentification, appareils connectés</span></div>
+      <div id="secu-box"></div>
+    </section>
     <details class="backup hx-det" id="hx-det">
       <summary><strong>Historique et corbeille</strong><span class="hint">annuler une modification, restaurer un élément supprimé (gardé 30 jours)</span></summary>
       <div class="hx" id="hx-box"></div>
@@ -2146,8 +2199,9 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
       </details>
     </section>
     <details id="footer-details">
-      <summary>Version 83 · <span class="u">Mises à jour</span></summary>
+      <summary>Version 84 · <span class="u">Mises à jour</span></summary>
       <ol class="log">
+        <li><span class="v">v84</span><span>Sécurité, dans Réglages → Sécurité : verrouillage de l’appli avec Face ID, Touch ID, Windows Hello ou l’empreinte, et un code en secours (à l’ouverture, au retour dans l’appli, après une inactivité, avant les opérations sensibles) ; double authentification avec une application de codes à 6 chiffres, exigée aussi par la base de données, et 10 codes de secours ; liste des appareils connectés, déconnexion d’un appareil ou de tous les autres ; notification à chaque nouvelle connexion ; confirmation d’identité avant sauvegarde, restauration, export et corbeille vidée ; numéros de compte et de carte masqués dans les relevés importés.</span></li>
         <li><span class="v">v83</span><span>Import des relevés bancaires (CSV) dans Trésorerie : formats des banques françaises, de Revolut et de N26 reconnus, colonnes modifiables, aperçu avec doublons, virements internes, rapprochements avec tes achats, ventes et abonnements, et anomalies ; tu coches, corriges les catégories et choisis le solde du compte avant d’importer. Résumé des relevés par mois et par catégorie, liste des opérations modifiable. Abonnements repérés tout seuls dans les relevés (montant, fréquence, dernier et prochain prélèvement, coût par mois et par an, hausses) : tu les ajoutes, les modifies ou les ignores. Nouvelles notifications : prélèvement d’abonnement à venir et hausse de prix ; le prix d’un abonnement peut changer sans réécrire les mois passés.</span></li>
         <li><span class="v">v82</span><span>Recherche globale et palette de commandes (⌘K ou Ctrl+K, loupe en haut) : cartes, stock, ventes, commandes, dépenses, abonnements, comptes, Vinted, Whatnot, pages et actions, tolérante aux fautes de frappe, au clavier. Bouton « + » flottant pour créer en deux gestes (achat, vente, dépense, carte, article Vinted, scan, commande, abonnement). « Annuler » pendant 10 secondes après une suppression ou une modification, corbeille de 30 jours et historique (Réglages → Historique et corbeille). Vue galerie du stock avec tri, filtres, taille des vignettes et détails, mémorisés. Sélection multiple (appui long ou « Sélectionner ») et actions groupées : mise en vente, prix (fixe, %, cote), caractéristiques, visuels Instagram, alertes, export CSV, archivage, suppression. Commande manuelle pour les ventes directes (Instagram, main propre). </span></li>
         <li><span class="v">v81</span><span>Nouvelle navigation sur téléphone : une barre en bas (Accueil, Stock, Boutique, Notifications, Plus), une section par onglet qui garde ta position de défilement, les licences regroupées dans Stock avec un sélecteur, et une feuille « Plus » (Trésorerie, Abonnements, Bilan, Balance, Whatnot, Vinted, thème, réglages). Accueil plus calme : les objectifs atteints sont rangés dans une ligne repliable et un bloc « À faire » liste ce qui demande une action (commandes à expédier, alertes de prix, synchronisation, paiements en attente, fiches à compléter, sauvegarde), chaque ligne mène au bon endroit. Filtre « À compléter » dans les registres. Icônes fines à la place des emojis. Mode discret (œil en haut de page) : tous les montants sont masqués à l’écran, sans décalage, avec l’option de l’activer à chaque ouverture.</span></li>
@@ -2264,6 +2318,15 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 </div>
 <div class="ov" id="bki" hidden role="dialog" aria-modal="true" aria-labelledby="bki-t"><div class="ov-in" id="bki-in"></div></div>
 <div class="ov" id="bkv" hidden role="dialog" aria-modal="true" aria-labelledby="bkv-t"><div class="ov-in" id="bkv-in"></div></div>
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lock-t"><div class="lk-in">
+  <img class="lk-logo" src="icons/logo-192.png" alt="" width="56" height="56">
+  <h2 id="lock-t">Stock Philou est verrouillé</h2>
+  <p class="hint">Identifie-toi pour continuer.</p>
+  <button type="button" class="btn primary" id="lock-bio"><span id="lock-bio-t">Déverrouiller</span></button>
+  <form id="lock-code" hidden novalidate><input id="lock-in" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Code de l’appli" placeholder="Code"><button type="submit" class="btn primary">Valider</button></form>
+  <p class="msg" id="lock-msg" role="alert" hidden></p>
+  <div class="lk-alt"><button type="button" class="linkbtn" id="lock-use-code">Utiliser mon code</button><button type="button" class="linkbtn" id="lock-use-pw">Mot de passe du compte</button></div>
+</div></div>
 <div class="ck" id="ck" hidden>
   <div class="ck-bd"></div>
   <div class="ck-in" role="dialog" aria-modal="true" aria-label="Rechercher et agir">
@@ -4704,6 +4767,7 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
     if(rem) rem.hidden = online || !(n>0 && (!lb || Date.now()-lb > 14*86400000));
   }
   async function doBackup(){
+    if(!(await vrAsk('Créer un fichier avec toutes tes données : confirme que c’est toi.'))) return;
     const data=S.col?S.col.readAll():{};
     const payload={app:'mon-stock', format:1, exportedAt:new Date().toISOString(), count:Object.keys(data).length, data};
     const name=`stock-philou-sauvegarde-${todayISO()}.json`;
@@ -4739,6 +4803,7 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
   document.querySelectorAll('[data-backup]').forEach(b=>b.addEventListener('click',doBackup));
   document.querySelectorAll('input[data-restore]').forEach(inp=>inp.addEventListener('change',async e=>{
     const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+    if(!(await vrAsk('Restaurer une sauvegarde remplace tes données : confirme que c’est toi.'))) return;
     try{ const clean=await readBackupFile(f); $('footer-details').open=true; askRestore(clean); }catch(err){ $('footer-details').open=true; showBkMsg(String(err),true); }
   }));
   renderBackup();
@@ -4876,7 +4941,9 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
   function sbCfg(){ if(SUPA_CFG.url && SUPA_CFG.key) return {url:SUPA_CFG.url, key:SUPA_CFG.key, fixed:true}; const c=lsGet(CFG_KEY); return c && c.url && c.key ? c : null; }
   function getSes(){ const s=lsGet(SES_KEY); return s && s.access_token && s.user && s.user.id ? s : null; }
   function setSes(j){ if(!j){ lsSet(SES_KEY,null); return null; }
-    const s={ access_token:j.access_token, refresh_token:j.refresh_token, expires_at: +j.expires_at || Math.floor(Date.now()/1000)+(+j.expires_in||3600), user:{ id:j.user&&j.user.id, email:j.user&&j.user.email } };
+    const prev=lsGet(SES_KEY)||{}, uid=j.user&&j.user.id;
+    const mfa = j.user&&Array.isArray(j.user.factors) ? j.user.factors.filter(f=>f&&f.status==='verified').length : (prev.user&&prev.user.id===uid ? +prev.mfa||0 : 0);
+    const s={ access_token:j.access_token, refresh_token:j.refresh_token, expires_at: +j.expires_at || Math.floor(Date.now()/1000)+(+j.expires_in||3600), user:{ id:uid, email:j.user&&j.user.email }, mfa };
     lsSet(SES_KEY,s); return s; }
   function isIn(){ return !!(sbCfg() && getSes()); }
   function syncState(){ const s=lsGet(SYNC_KEY)||{}; return { uid:s.uid||null, lastPull:s.lastPull||null, lastOk:+s.lastOk||0, dirty:s.dirty&&typeof s.dirty==='object'?s.dirty:{}, dels:s.dels&&typeof s.dels==='object'?s.dels:{}, n:+s.n||0 }; }
@@ -4922,6 +4989,7 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
   function scheduleSync(ms){ if(!isIn()) return; clearTimeout(SY.timer); SY.timer=setTimeout(syncNow, ms||0); }
   async function syncNow(){
     if(!S.col || !isIn()){ renderAcct(); return; }
+    if(MF && mfaNeed()){ SY.state='err'; SY.err='Synchronisation en pause : code de double authentification à valider (Réglages → Sécurité).'; renderAcct(); mfaStepUp(true); return; }
     if(SY.busy){ SY.again=true; return; }
     SY.busy=true; SY.state='sync'; SY.last=Date.now(); renderAcct();
     try{
@@ -4955,6 +5023,7 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
       setTimeout(()=>fillOldImages().catch(()=>{}), 1500);
     }catch(e){
       SY.state='err'; SY.err=syncErrText(e);
+      if(e && e.kind==='http' && (e.status===401 || e.status===403 || /42501/.test(e.code||''))) mfaRecheck(true);
       if(e && e.kind==='expired'){ SY.state=''; acMsg(SY.err,true); SY.err=''; }
     }finally{
       SY.busy=false; renderAcct(); renderBackup();
@@ -4990,6 +5059,7 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
   let lastShownErr='';
   function renderAcct(){
     const c=sbCfg(), ses=getSes(), st=$('ac-state'); if(!st) return;
+    if(VR) setTimeout(secMaybe, 0);
     $('ac-setup').hidden=!!c;
     $('ac-login').hidden=!c || !!ses || SY.recovery;
     $('ac-newpass').hidden=!SY.recovery;
@@ -5132,7 +5202,7 @@ li.item.sel .sel-ck{background:var(--fg);border-color:var(--fg);color:var(--bg)}
   $('ac-login').addEventListener('submit', async ev=>{ ev.preventDefault();
     const cr=readCreds(false); if(!cr) return; const b=ev.submitter||$('ac-login').querySelector('[type=submit]');
     busyBtn(b,true,'Connexion…'); acMsg('');
-    try{ const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST', body:{email:cr.email, password:cr.pass}}); setSes(j); await afterLogin('Connecté ✓'); }
+    try{ const j=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST', body:{email:cr.email, password:cr.pass}}); if(await mfaGate(j)) await afterLogin('Connecté ✓'); }
     catch(e){ acMsg(authErrText(e,'Connexion'),true); }
     finally{ busyBtn(b,false); }
   });
@@ -5261,6 +5331,7 @@ const NotifEngine = (() => {
       th: { jours: 2 }, f: [{ k: 'jours', l: 'Prévenir', u: 'jour(s) avant', min: 0, max: 10, step: 1 }] },
     abonnement_hausse: { cat: 'finances', l: 'Hausse de prix d’un abonnement', d: 'Un prélèvement de ton relevé bancaire est plus cher que le prix enregistré', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 * 300 },
 
+    connexion: { cat: 'systeme', l: 'Nouvelle connexion à ton compte', d: 'Un appareil vient de se connecter à ton compte en ligne (appareil, adresse IP, heure)', ch: ['app', 'push'], mode: 'instant', prio: 3, cd: 1 },
     sync_erreur: { cat: 'systeme', l: 'Erreur de synchronisation', d: 'Tes changements n’arrivent pas au serveur', ch: ['app'], mode: 'instant', prio: 2, cd: 24 },
     api_erreur: { cat: 'systeme', l: 'Problème de connexion à une API', d: 'Stripe, Whatnot, Cardmarket… ne répond pas', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 },
     integration: { cat: 'systeme', l: 'Intégration en panne', d: 'Discord, e-mail ou push n’arrivent plus à envoyer', ch: ['app', 'push'], mode: 'instant', prio: 2, cd: 24 },
@@ -5843,6 +5914,7 @@ const NotifEngine = (() => {
   function ncDeep(p, fromPanel) {
     const vue = p.get('vue'), e = p.get('e'), panel = p.get('panel'), cmd = p.get('commande'), onglet = p.get('onglet');
     if (onglet && typeof goSec === 'function' && TB) { if (fromPanel) ncOpen(false); goSec(onglet); }
+    const anc = p.get('ancre'); if (anc && /^[a-z-]{2,20}$/.test(anc)) { if (fromPanel) ncOpen(false); setTimeout(() => { const el = document.getElementById(anc); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350); }
     if (vue && typeof setView === 'function' && S.view !== vue) setView(vue);
     if (e) { if (fromPanel) ncOpen(false); openFiche(e); }
     else if (panel === 'notifs') { if (!NX.open) ncOpen(true); }
@@ -7282,11 +7354,13 @@ const NotifEngine = (() => {
       var r = e.target.closest('[data-tr]'); if (r) { await trashRestore(r.dataset.tr); return; }
       var x = e.target.closest('[data-trx]'); if (x) {
         var t = S.raw.find(function (y) { return y._id === x.dataset.trx; }); if (!t) return;
+        if (!(await vrAsk('Effacer définitivement : confirme que c’est toi.'))) return;
         if (await askSheet({ title: 'Supprimer définitivement ?', body: '« ' + (t.label || 'Élément') + ' » sera effacé pour de bon, sans retour possible.', ok: 'Supprimer définitivement', danger: true })) { var m = {}; m[t._id] = null; await putDocs(m); toast('Supprimé définitivement'); }
         return;
       }
       if (e.target.closest('[data-trall]')) {
         var all = trashList(); if (!all.length) return;
+        if (!(await vrAsk('Vider la corbeille : confirme que c’est toi.'))) return;
         if (await askSheet({ title: 'Vider la corbeille ?', body: all.length + ' éléments seront effacés pour de bon, sans retour possible.', ok: 'Vider la corbeille', danger: true })) { var m2 = {}; all.forEach(function (t) { m2[t._id] = null; }); await putDocs(m2); toast('Corbeille vidée'); }
       }
     });
@@ -7997,6 +8071,7 @@ const NotifEngine = (() => {
     }, { done: function (n) { return n + ' élément' + (n > 1 ? 's' : '') + ' modifié' + (n > 1 ? 's' : ''); } });
   }
   async function bulkExport(items) {
+    if (!(await vrAsk('Exporter des données : confirme que c’est toi.'))) return;
     var sold = soldMap(), f = function (n) { return typeof n === 'number' && isFinite(n) ? String(cents(n)).replace('.', ',') : ''; }, q = function (s) { s = String(s == null ? '' : s); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     var L = ['jeu;article;reference;categorie;type;date;quantite;reste;prix_unitaire;montant;cote;valeur_stock;rentabilite_pct;en_boutique;prix_boutique;plateforme;archive'];
     items.forEach(function (t) {
@@ -8188,8 +8263,8 @@ const NotifEngine = (() => {
       if (m == null) warn.push('montant illisible'); else if (m === 0) warn.push('montant nul');
       if (iE >= 0 && r[iE] && !/complet|termine|ok|valide|effectue/i.test(NotifEngine.fold(r[iE]))) warn.push('opération ' + r[iE].toLowerCase());
       if (d && d > todayISO()) warn.push('date dans le futur');
-      var o = { n: n, d: d, m: m, l: (lab || 'Opération').slice(0, 160), bc: iC >= 0 ? r[iC] : '', s: iS >= 0 ? bkAmt(r[iS], dec) : null, warn: warn };
-      if (d && m != null) { var h0 = bkHash(o.l, d, m), k = (seen[h0] || 0) + 1; seen[h0] = k; o.h = h0 + '#' + k; }
+      var o = { n: n, d: d, m: m, l: bkMask(lab || 'Opération').slice(0, 160), bc: iC >= 0 ? r[iC] : '', s: iS >= 0 ? bkAmt(r[iS], dec) : null, warn: warn };
+      if (d && m != null) { var h0 = bkHash((lab || 'Opération').slice(0, 160), d, m), k = (seen[h0] || 0) + 1; seen[h0] = k; o.h = h0 + '#' + k; }
       o.nom = NotifEngine.merchant(o.l).n; o.c = m != null ? bkCat(o.l, m, o.bc) : 'autre';
       out.push(o);
     });
@@ -8511,6 +8586,556 @@ const NotifEngine = (() => {
     TD.ckActions.push(function () { return [{ t: 'Importer un relevé bancaire', s: 'Fichier CSV de ta banque', ic: 'file-up', kw: 'releve banque csv import operations compte bancaire', run: function () { goSec('tresorerie', { scroll: false }); bkOpen(); } }]; });
     (S.onData = S.onData || []).push(function () { if (!$('bkv').hidden) bvRender(); });
     if (S.tab === 'tresorerie') renderBank(); if (S.tab === 'abonnements') renderAboDet();
+  })();
+
+  // ======== v84 · Sécurité : verrouillage de l'appli (Face ID, Touch ID, Windows Hello, empreinte ou code),
+  // double authentification (application TOTP) avec codes de secours, appareils connectés, ré-authentification
+  // avant les opérations sensibles, numéros bancaires masqués. Aucune donnée biométrique n'est lue ni gardée :
+  // le téléphone ou l'ordinateur vérifie lui-même le visage ou l'empreinte et renvoie seulement une signature.
+  var VR_KEY = 'monstock-verrou';
+  var VR = null;          // état du verrou en mémoire (rempli par v84Init)
+  var MF = null;          // état de la double authentification en mémoire
+  var SEC_LITE = typeof getSes !== 'function';   // version sans compte en ligne (version Claude)
+
+  function vrGet() { try { var o = JSON.parse(localStorage.getItem(VR_KEY) || 'null'); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+  function vrSet(o) { try { if (o) localStorage.setItem(VR_KEY, JSON.stringify(o)); else localStorage.removeItem(VR_KEY); return true; } catch (e) { return false; } }
+  function vrOn() { var o = vrGet(); return !!(o && o.on && (o.cred || o.code)); }
+  function vrQ() { var o = vrGet(); return (o && o.q) || {}; }
+
+  // ---- Outils (octets, base64url, empreintes)
+  function b64u(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function ub64u(str) { str = String(str || '').replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; var b = atob(str), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+  function sha256(buf) { return crypto.subtle.digest('SHA-256', buf).then(function (h) { return new Uint8Array(h); }); }
+  function eqBytes(a, b) { if (!a || !b || a.length !== b.length) return false; var d = 0; for (var i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; }
+  function derToRaw(der) {   // signature ECDSA (format DER) → r||s sur 64 octets, attendu par WebCrypto
+    var p = 2; if (der[1] & 0x80) p += der[1] & 0x7f;
+    function int() { p++; var len = der[p++], v = der.slice(p, p + len); p += len; while (v.length > 32 && v[0] === 0) v = v.slice(1); var o = new Uint8Array(32); o.set(v, 32 - v.length); return o; }
+    var r = int(), s = int(), out = new Uint8Array(64); out.set(r, 0); out.set(s, 32); return out;
+  }
+  function jwtOf(t) { try { return JSON.parse(new TextDecoder().decode(ub64u(String(t).split('.')[1]))); } catch (e) { return {}; } }
+  function uaLabel(ua) {
+    ua = String(ua || '');
+    var os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /CrOS/.test(ua) ? 'Chromebook' : /Mac OS X|Macintosh/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : '';
+    var br = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox\/|FxiOS/.test(ua) ? 'Firefox' : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : /Deno|node|curl|python|okhttp/i.test(ua) ? 'outil automatique' : '';
+    return br && os ? br + ' sur ' + os : (os ? 'Appli sur ' + os : br) || 'Appareil inconnu';
+  }
+  function secAgo(t) { var s = (Date.now() - t) / 1000; if (!isFinite(s)) return ''; return s < 90 ? 'à l’instant' : s < 3600 ? 'il y a ' + Math.round(s / 60) + ' min' : s < 86400 ? 'il y a ' + Math.round(s / 3600) + ' h' : 'le ' + new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }); }
+
+  // ---- Passkey de l'appareil (WebAuthn) : Face ID, Touch ID, Windows Hello, empreinte Android
+  function waOk() { return !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext && window.crypto && crypto.subtle); }
+  function waAvail() { if (!waOk()) return Promise.resolve(false); try { return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; }); } catch (e) { return Promise.resolve(false); } }
+  function waTxt() { return waName() || 'la clé d’accès de l’appareil'; }
+  function waName() { var u = navigator.userAgent; return /iPhone|iPad/.test(u) ? 'Face ID ou Touch ID' : /Mac/.test(u) ? 'Touch ID' : /Windows/.test(u) ? 'Windows Hello' : /Android/.test(u) ? 'empreinte ou visage' : ''; }
+  async function waCreate() {
+    var ses = SEC_LITE ? null : getSes();
+    var c = await navigator.credentials.create({ publicKey: {
+      rp: { name: 'Stock Philou', id: location.hostname },
+      user: { id: rnd(16), name: (ses && ses.user && ses.user.email) || 'Stock Philou', displayName: 'Stock Philou · verrou de cet appareil' },
+      challenge: rnd(32), pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
+      timeout: 60000, attestation: 'none' } });
+    var r = c && c.response, pk = r && r.getPublicKey && r.getPublicKey(), alg = r && r.getPublicKeyAlgorithm ? r.getPublicKeyAlgorithm() : -7;
+    if (!pk || (alg !== -7 && alg !== -257)) throw new Error('clé non prise en charge');
+    return { id: b64u(c.rawId), pk: b64u(pk), alg: alg, n: 0, at: Date.now() };
+  }
+  // Appelée directement dans le geste (clic) : navigator.credentials.get part avant toute attente (exigé par Safari)
+  function waCheck(cred) {
+    var chal = rnd(32);
+    var p = navigator.credentials.get({ publicKey: { challenge: chal, rpId: location.hostname, allowCredentials: [{ type: 'public-key', id: ub64u(cred.id) }], userVerification: 'required', timeout: 60000 } });
+    return p.then(async function (a) {
+      if (!a || !a.response) return false;
+      var r = a.response, cd = new Uint8Array(r.clientDataJSON), ad = new Uint8Array(r.authenticatorData), sig = new Uint8Array(r.signature);
+      var cj = JSON.parse(new TextDecoder().decode(cd));
+      if (cj.type !== 'webauthn.get' || cj.challenge !== b64u(chal) || cj.origin !== location.origin) return false;
+      if (!eqBytes(ad.slice(0, 32), await sha256(new TextEncoder().encode(location.hostname)))) return false;
+      if (!(ad[32] & 1) || !(ad[32] & 4)) return false;   // présence et identification (visage, empreinte ou code de l'appareil)
+      var data = new Uint8Array(ad.length + 32); data.set(ad, 0); data.set(await sha256(cd), ad.length);
+      var ok;
+      if (cred.alg === -257) { var k = await crypto.subtle.importKey('spki', ub64u(cred.pk), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']); ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', k, sig, data); }
+      else { var k2 = await crypto.subtle.importKey('spki', ub64u(cred.pk), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']); ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, k2, derToRaw(sig), data); }
+      if (!ok) return false;
+      var cnt = ((ad[33] << 24) | (ad[34] << 16) | (ad[35] << 8) | ad[36]) >>> 0;
+      if (cnt && cred.n && cnt <= cred.n) return false;   // compteur qui recule : clé copiée
+      if (cnt) { var o = vrGet(); if (o && o.cred && o.cred.id === cred.id) { o.cred.n = cnt; vrSet(o); } }
+      return true;
+    });
+  }
+
+  // ---- Code de secours de l'appareil (jamais gardé en clair : empreinte PBKDF2, 310 000 tours)
+  async function pbk(code, salt, it) { var k = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(code)), 'PBKDF2', false, ['deriveBits']); return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: it }, k, 256)); }
+  async function codeMake(code) { var s = rnd(16), it = 310000; return { s: b64u(s), h: b64u(await pbk(code, s, it)), it: it }; }
+  async function codeTest(code) {
+    var o = vrGet(); if (!o || !o.code) return { ok: false };
+    var now = Date.now();
+    if (o.until && now < o.until) return { ok: false, wait: o.until - now, fails: o.fails || 0 };
+    if ((o.fails || 0) >= 10) return { ok: false, blocked: true, fails: o.fails };
+    var ok = eqBytes(await pbk(code, ub64u(o.code.s), o.code.it || 310000), ub64u(o.code.h));
+    o = vrGet() || o;
+    if (ok) { o.fails = 0; o.until = 0; }
+    else { o.fails = (o.fails || 0) + 1; if (o.fails >= 5) o.until = now + Math.min(15 * 60000, 30000 * Math.pow(2, o.fails - 5)); }
+    vrSet(o);
+    return { ok: ok, fails: o.fails, wait: !ok && o.until > now ? o.until - now : 0, blocked: !ok && o.fails >= 10 };
+  }
+  function vrResetFails() { var o = vrGet(); if (o && (o.fails || o.until)) { o.fails = 0; o.until = 0; vrSet(o); } }
+  function codeValid(c) { return /^\d{6,12}$/.test(String(c || '')); }
+
+  // ---- Compte en ligne : double authentification (TOTP de Supabase Auth)
+  function factorsOf(u) { return (u && Array.isArray(u.factors) ? u.factors : []).filter(function (f) { return f && f.factor_type === 'totp'; }); }
+  function verifiedOf(u) { return factorsOf(u).filter(function (f) { return f.status === 'verified'; }); }
+  function sesAal() { var s = SEC_LITE ? null : getSes(); return s ? (jwtOf(s.access_token).aal || 'aal1') : ''; }
+  function mfaNeed() { if (SEC_LITE) return false; var s = getSes(); return !!(s && +s.mfa > 0 && sesAal() !== 'aal2'); }
+  async function mfaVerify(token, fid, code) {
+    var ch = await sbFetch('/auth/v1/factors/' + fid + '/challenge', { method: 'POST', token: token, body: {} });
+    return sbFetch('/auth/v1/factors/' + fid + '/verify', { method: 'POST', token: token, body: { challenge_id: ch.id, code: String(code) } });
+  }
+  function dropSes(j) { if (j && j.access_token) sbFetch('/auth/v1/logout?scope=local', { method: 'POST', token: j.access_token, timeout: 6000 }).catch(function () { }); }
+  function mfaErr(e) {
+    var c = String((e && e.code) || '') + ' ' + String((e && e.msg) || '');
+    if (e && (e.kind === 'offline' || e.kind === 'network')) return 'Pas de connexion avec le serveur. Réessaie dans un instant.';
+    if (/invalid.*(code|totp)|mfa_verification_failed|totp/i.test(c)) return 'Code incorrect ou expiré : écris le code affiché en ce moment.';
+    if (/expired|challenge/i.test(c)) return 'Le code a expiré : écris le nouveau code affiché.';
+    if (/too_many|rate|429/i.test(c) || (e && e.status === 429)) return 'Trop d’essais : attends une minute.';
+    return 'Vérification impossible' + (e && e.msg ? ' (' + String(e.msg).slice(0, 100) + ')' : '') + '.';
+  }
+  function codeInput(name, ph, mode) {
+    return '<input name="' + name + '" class="sec-code" inputmode="' + (mode || 'numeric') + '" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="' + (mode === 'text' ? 14 : 6) + '" placeholder="' + ph + '">';
+  }
+  function sheetErr(t) { return t ? '<p class="msg sec-err" role="alert">' + nEsc(t) + '</p>' : ''; }
+  // Demande le code à 6 chiffres (ou un code de secours) — renvoie {code} ou {secours} ou false
+  async function askTotp(o) {
+    var err = o.err || '', rec = !!o.rec;
+    for (;;) {
+      var v = await askSheet({ title: o.title || 'Double authentification', ok: rec ? 'Utiliser ce code de secours' : 'Valider', cancel: o.cancel || 'Annuler',
+        html: '<p class="hint">' + (rec ? 'Écris un de tes codes de secours (format XXXXX-XXXXX). Il ne servira qu’une fois et retirera la double authentification : tu pourras la réactiver ensuite.' : nEsc(o.body || 'Ouvre ton application d’authentification et écris le code à 6 chiffres affiché pour Stock Philou.')) + '</p>' +
+          (rec ? codeInput('c', 'XXXXX-XXXXX', 'text') : codeInput('c', '123 456')) + sheetErr(err) +
+          (o.secours ? '<button type="button" class="linkbtn" data-a="1" data-sw>' + (rec ? 'J’ai mon application : écrire le code à 6 chiffres' : 'Je n’ai plus mon téléphone : utiliser un code de secours') + '</button>' : ''),
+        onInit: function (ov) { var b = ov.querySelector('[data-sw]'); if (b) b.addEventListener('click', function () { ov.dataset.sw = '1'; }); var i = ov.querySelector('.sec-code'); if (i && !rec) i.addEventListener('input', function () { var d = i.value.replace(/\D/g, ''); if (d.length === 6) { i.value = d; } }); },
+        collect: function (ov) { return { c: (ov.querySelector('.sec-code') || {}).value || '', sw: ov.dataset.sw === '1' }; } });
+      if (!v) return false;
+      if (v.sw) { rec = !rec; err = ''; continue; }
+      var c = String(v.c || '').trim();
+      if (rec) { if (c.replace(/[^A-Za-z0-9]/g, '').length < 10) { err = 'Un code de secours a 10 caractères.'; continue; } return { secours: c }; }
+      c = c.replace(/\D/g, ''); if (c.length !== 6) { err = 'Le code a 6 chiffres.'; continue; }
+      return { code: c };
+    }
+  }
+  // Connexion : si le compte a la double authentification, demande le code avant d'enregistrer la session
+  async function mfaGate(j, label) {
+    var vf = verifiedOf(j && j.user);
+    if (!vf.length) { setSes(j); return true; }
+    var err = '', rec = false;
+    for (var i = 0; i < 6; i++) {
+      var a = await askTotp({ title: 'Code de vérification', body: 'Ton compte est protégé par la double authentification. Écris le code à 6 chiffres de ton application d’authentification.', secours: true, err: err, rec: rec, cancel: 'Annuler la connexion' });
+      if (!a) { dropSes(j); acMsg('Connexion annulée.'); return false; }
+      rec = !!a.secours;
+      try {
+        if (a.secours) {
+          var ok = await sbFetch('/rest/v1/rpc/secours_utiliser', { method: 'POST', token: j.access_token, body: { code: a.secours } });
+          if (ok !== true) { err = 'Code de secours incorrect ou déjà utilisé.'; continue; }
+          var u = await sbFetch('/auth/v1/user', { token: j.access_token });
+          setSes(Object.assign({}, j, { user: u }));
+          setTimeout(function () { toast('Code de secours utilisé : la double authentification est retirée. Réactive-la dans Réglages → Sécurité.', true); }, 600);
+          return true;
+        }
+        var j2 = await mfaVerify(j.access_token, vf[0].id, a.code);
+        setSes(Object.assign({}, j2, { user: j2.user || j.user })); return true;
+      } catch (e) { err = (e && e.code === '42501') || /essais/i.test((e && e.msg) || '') ? String(e.msg || 'Trop d’essais.') : mfaErr(e); }
+    }
+    dropSes(j); acMsg('Trop d’essais : reconnecte-toi.', true); return false;
+  }
+  // Session sans le 2e facteur (ex. double authentification activée depuis un autre appareil) : on demande le code
+  async function mfaStepUp(quiet) {
+    if (SEC_LITE || !isIn() || !MF || MF.asking) return false;
+    var s = getSes(); var vf = [];
+    try { var u = await sbApi('/auth/v1/user'); vf = verifiedOf(u); s = getSes(); if (s) { s.mfa = vf.length; lsSet(SES_KEY, s); } } catch (e) { return false; }
+    if (!vf.length || sesAal() === 'aal2') return false;
+    if (quiet && MF.later && Date.now() - MF.later < 30 * 60000) return false;
+    MF.asking = true; var err = '';
+    try {
+      for (var i = 0; i < 6; i++) {
+        var a = await askTotp({ title: 'Confirme avec ton code', body: 'La double authentification est active sur ton compte : écris le code à 6 chiffres pour reprendre la synchronisation sur cet appareil.', secours: false, err: err, cancel: 'Plus tard' });
+        if (!a) { MF.later = Date.now(); SY.state = 'err'; SY.err = 'Synchronisation en pause : code de double authentification à valider (Réglages → Sécurité).'; renderAcct(); secRender(); return false; }
+        try { var t = await sbToken(); var j2 = await mfaVerify(t, vf[0].id, a.code); setSes(Object.assign({}, j2, { user: j2.user })); SY.err = ''; toast('Vérifié ✓'); scheduleSync(0); secRender(); return true; }
+        catch (e) { err = mfaErr(e); }
+      }
+    } finally { MF.asking = false; }
+    return false;
+  }
+  // Vérifie l'état du compte (2e facteur, session révoquée ailleurs) — au démarrage et après un refus du serveur
+  async function mfaRecheck(quiet) {
+    if (SEC_LITE || !isIn() || navigator.onLine === false) return;
+    try {
+      var u = await sbApi('/auth/v1/user'), s = getSes();
+      if (s) { s.mfa = verifiedOf(u).length; lsSet(SES_KEY, s); }
+      if (mfaNeed()) mfaStepUp(quiet);
+      if (MF) MF.user = u;
+    } catch (e) {
+      if (e && e.kind === 'http' && (e.status === 403 || e.status === 401) && /session|not.?found|jwt|bad_jwt/i.test(String(e.code) + String(e.msg))) {
+        setSes(null); clearTimeout(SY.timer); SY.state = ''; SY.err = '';
+        acMsg('Cet appareil a été déconnecté de ton compte (depuis un autre appareil ou après un changement de sécurité). Tes données restent ici : reconnecte-toi.', true);
+        renderAcct(); secRender();
+      }
+    }
+  }
+
+  // ---- Ré-authentification avant une opération sensible : passkey de l'appareil → code → mot de passe (+ code 2FA)
+  function secReauth(why) {
+    var o = vrGet();
+    if (o && o.on && o.cred && VR && VR.wa) {
+      VR.busy = Date.now();
+      return waCheck(o.cred).catch(function () { return false; }).then(function (ok) { VR.busy = 0; if (ok) { vrResetFails(); return true; } return reauthSheet(why); });
+    }
+    return reauthSheet(why);
+  }
+  async function reauthSheet(why, forcePw) {
+    var o = vrGet(), ses = SEC_LITE || !isIn() ? null : getSes();
+    var useCode = !forcePw && !!(o && o.on && o.code), err = '';
+    for (var tries = 0; tries < 8; tries++) {
+      var mode = useCode ? 'code' : (ses && ses.user && ses.user.email ? 'pw' : '');
+      if (!mode) return true;   // rien à vérifier : pas de verrou ni de compte sur cet appareil
+      var html = mode === 'code'
+        ? '<label>Code de l’appli<input name="a" type="password" inputmode="numeric" autocomplete="off" maxlength="12" class="sec-pin"></label>'
+        : '<label>Mot de passe du compte (' + nEsc(ses.user.email) + ')<input name="a" type="password" autocomplete="current-password"></label>' + (+ses.mfa > 0 ? '<label>Code à 6 chiffres de ton application d’authentification' + codeInput('b', '123 456') + '</label>' : '');
+      var alt = mode === 'code' && ses ? 'Utiliser le mot de passe du compte' : (mode === 'pw' && o && o.on && o.code ? 'Utiliser le code de l’appli' : '');
+      var v = await askSheet({ title: 'Confirme que c’est toi', body: why || 'Cette action est protégée.', ok: 'Valider',
+        html: html + sheetErr(err) + (alt ? '<button type="button" class="linkbtn" data-a="1" data-sw>' + alt + '</button>' : ''),
+        onInit: function (ov) { var b = ov.querySelector('[data-sw]'); if (b) b.addEventListener('click', function () { ov.dataset.sw = '1'; }); },
+        collect: function (ov) { return { a: (ov.querySelector('[name=a]') || {}).value || '', b: (ov.querySelector('[name=b]') || {}).value || '', sw: ov.dataset.sw === '1' }; } });
+      if (!v) return false;
+      if (v.sw) { useCode = !useCode; err = ''; continue; }
+      if (mode === 'code') {
+        var r = await codeTest(v.a); if (r.ok) return true;
+        err = r.blocked ? 'Trop d’essais : utilise le mot de passe du compte.' : r.wait ? 'Trop d’essais : réessaie dans ' + Math.ceil(r.wait / 1000) + ' s.' : 'Code incorrect.';
+        if (r.blocked && ses) useCode = false;
+        continue;
+      }
+      if (!v.a) { err = 'Écris ton mot de passe.'; continue; }
+      var j = null, j2 = null;
+      try {
+        j = await sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: ses.user.email, password: v.a } });
+        var vf = verifiedOf(j.user);
+        if (vf.length) { var c = String(v.b || '').replace(/\D/g, ''); if (c.length !== 6) { err = 'Écris aussi le code à 6 chiffres.'; continue; } j2 = await mfaVerify(j.access_token, vf[0].id, c); }
+        vrResetFails(); return true;
+      } catch (e) {
+        var t = String((e && e.code) || '') + String((e && e.msg) || '');
+        err = /invalid_credentials|invalid login|invalid_grant/i.test(t) ? 'Mot de passe incorrect.' : (j ? mfaErr(e) : authErrText(e, 'Vérification'));
+      } finally { dropSes(j2); dropSes(j); }
+    }
+    return false;
+  }
+  // Garde des opérations sensibles (sauvegarde, restauration, exports, corbeille) si l'option est active
+  function vrAsk(why) {
+    var o = vrGet();
+    if (!o || !o.on || !(o.q && o.q.s)) return Promise.resolve(true);
+    if (VR && VR.pass && Date.now() - VR.pass < 120000) return Promise.resolve(true);
+    return secReauth(why || 'Cette action touche à tes données : confirme que c’est toi.').then(function (ok) { if (ok && VR) VR.pass = Date.now(); else if (!ok) toast('Vérification annulée'); return ok; });
+  }
+
+  // ---- Écran de verrouillage
+  function vrShow() {
+    var o = vrGet(), L = $('lock'); if (!L || !o) return;
+    var bio = !!(o.cred && VR.wa);
+    $('lock-bio').hidden = !bio;
+    $('lock-bio-t').textContent = waName() ? 'Déverrouiller (' + waName() + ')' : 'Déverrouiller';
+    $('lock-code').hidden = bio && !VR.showCode;
+    $('lock-use-code').hidden = !bio || VR.showCode || !o.code;
+    $('lock-use-pw').hidden = SEC_LITE || !isIn();
+    $('lock-msg').hidden = true;
+  }
+  function vrLock(why) {
+    if (!vrOn() || (VR && VR.locked)) return;
+    VR.locked = true; VR.showCode = false;
+    document.documentElement.setAttribute('data-lock', '1'); document.documentElement.removeAttribute('data-veil');
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) { }
+    vrShow();
+    setTimeout(function () { var b = !$('lock-bio').hidden ? $('lock-bio') : $('lock-in'); try { b.focus({ preventScroll: true }); } catch (e) { } }, 30);
+  }
+  function vrUnlock() {
+    VR.locked = false; VR.last = Date.now(); VR.pass = Date.now();
+    document.documentElement.removeAttribute('data-lock'); document.documentElement.removeAttribute('data-veil');
+    $('lock-in').value = ''; $('lock-msg').hidden = true;
+  }
+  function lockMsg(t) { var m = $('lock-msg'); m.textContent = t || ''; m.hidden = !t; }
+
+  // ---- Réglages → Sécurité
+  function secRender() {
+    var box = $('secu-box'); if (!box) return;
+    var o = vrGet(), on = vrOn(), q = (o && o.q) || {}, h = '';
+    if (SEC_LITE) {
+      h += '<div class="sec-b"><div class="sec-h"><b>Accès</b><span class="hint">Cette version s’ouvre avec ton compte Claude, qui la protège déjà.</span></div>' +
+        '<p class="hint">Le verrouillage par Face ID ou code, la double authentification et la liste des appareils connectés concernent le site stock.philoudng.fr et ton compte en ligne : ils ne s’appliquent pas ici (le navigateur bloque Face ID à l’intérieur de Claude).</p></div>';
+    } else {
+      var lockState = on ? (o.cred ? (waName() || 'clé d’accès') + ' + code' : 'code') : 'désactivé';
+      h += '<div class="sec-b" id="secu-lock"><div class="sec-h"><b>Verrouillage de l’appli</b><span class="pill-s' + (on ? ' on' : '') + '">' + nEsc(lockState) + '</span></div>';
+      if (!on) {
+        h += '<p class="hint">Demande ' + (VR.wa ? nEsc(waTxt()) + ' ou un code' : 'un code') + ' pour ouvrir Stock Philou sur cet appareil. Le visage ou l’empreinte est vérifié par l’appareil lui-même : rien n’est envoyé ni enregistré ici.</p>' +
+          '<div class="actions"><button type="button" class="btn primary" data-sx="lock-on">Activer le verrouillage</button></div>';
+      } else {
+        h += '<div class="dz-opts sec-opts">' +
+          '<label class="vt-sw"><input type="checkbox" data-sq="o"' + (q.o ? ' checked' : '') + '><span class="vt-sw-k" aria-hidden="true"></span><span class="vt-sw-t"><b>À chaque ouverture</b><small>Quand tu lances l’appli ou recharges la page</small></span></label>' +
+          '<label class="vt-sw"><input type="checkbox" data-sq="r"' + (q.r ? ' checked' : '') + '><span class="vt-sw-k" aria-hidden="true"></span><span class="vt-sw-t"><b>Au retour dans l’appli</b><small>Après être passé sur une autre appli ou un autre onglet ; le contenu est masqué dans l’aperçu des applis</small></span></label>' +
+          '<label class="vt-sw"><input type="checkbox" data-sq="s"' + (q.s ? ' checked' : '') + '><span class="vt-sw-k" aria-hidden="true"></span><span class="vt-sw-t"><b>Avant les opérations sensibles</b><small>Sauvegarde, restauration, export, corbeille vidée, sécurité</small></span></label>' +
+          '<label class="sec-sel">Verrouiller après une inactivité de<select data-sq="i">' + [[0, 'jamais'], [1, '1 minute'], [5, '5 minutes'], [15, '15 minutes'], [30, '30 minutes'], [60, '1 heure']].map(function (x) { return '<option value="' + x[0] + '"' + ((+q.i || 0) === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' +
+          '</div><div class="actions">' +
+          '<button type="button" class="btn" data-sx="lock-now">Verrouiller maintenant</button>' +
+          (!o.cred && VR.wa ? '<button type="button" class="btn" data-sx="bio-add">Ajouter ' + nEsc(waTxt()) + '</button>' : '') +
+          (o.cred ? '<button type="button" class="btn" data-sx="bio-del">Retirer ' + nEsc(waTxt()) + '</button>' : '') +
+          '<button type="button" class="btn" data-sx="code-new">Changer le code</button>' +
+          '<button type="button" class="linkbtn danger" data-sx="lock-off">Désactiver</button></div>';
+      }
+      h += '</div>';
+      // Double authentification et appareils : seulement avec le compte en ligne
+      if (isIn()) {
+        var s = getSes(), n2 = +s.mfa || 0, aal = sesAal();
+        h += '<div class="sec-b" id="secu-mfa"><div class="sec-h"><b>Double authentification</b><span class="pill-s' + (n2 ? ' on' : '') + '">' + (n2 ? 'activée' : 'désactivée') + '</span></div>';
+        if (!n2) h += '<p class="hint">À la connexion sur un nouvel appareil, ton mot de passe ne suffit plus : il faut aussi le code à 6 chiffres d’une application d’authentification (Google Authenticator, Microsoft Authenticator, 1Password, Authy…). Tu reçois des codes de secours au cas où tu perdrais ton téléphone.</p><div class="actions"><button type="button" class="btn primary" data-sx="mfa-on">Activer la double authentification</button></div>';
+        else {
+          h += '<p class="hint">Mot de passe + code à 6 chiffres à chaque nouvelle connexion. La base de données refuse toute lecture ou écriture tant que le code n’est pas validé.' + (MF.left != null ? ' Codes de secours restants : <b class="num">' + MF.left + '</b>' + (MF.left <= 2 ? ' — pense à en générer de nouveaux.' : '.') : '') + '</p>';
+          if (aal !== 'aal2') h += '<p class="msg">Cet appareil n’a pas encore validé le code : la synchronisation est en pause.</p><div class="actions"><button type="button" class="btn primary" data-sx="mfa-step">Écrire le code</button></div>';
+          else h += '<div class="actions"><button type="button" class="btn" data-sx="mfa-codes">Nouveaux codes de secours</button><button type="button" class="linkbtn danger" data-sx="mfa-off">Désactiver</button></div>';
+        }
+        h += '</div>';
+        h += '<div class="sec-b" id="secu-dev"><div class="sec-h"><b>Appareils connectés</b><span class="hint">' + (MF.devs ? MF.devs.length + ' session' + (MF.devs.length > 1 ? 's' : '') : '') + '</span></div>';
+        if (!MF.devs) h += '<p class="hint">Les appareils où ton compte est ouvert. Tu reçois une notification à chaque nouvelle connexion.</p><div class="actions"><button type="button" class="btn" data-sx="dev-load">Voir les appareils connectés</button></div>';
+        else {
+          h += '<ul class="sec-dev">' + MF.devs.map(function (d) {
+            var vu = Date.parse(d.vu), cr = Date.parse(d.cree);
+            return '<li><span class="sec-ic" aria-hidden="true">' + uiIcon(/iPhone|Android/.test(d.appareil) ? 'smartphone' : 'monitor', 18) + '</span><span class="sec-dt"><b>' + nEsc(uaLabel(d.appareil)) + (d.actuelle ? ' <span class="pill-s on">cet appareil</span>' : '') + '</b><small>' +
+              (d.ip ? 'IP ' + nEsc(d.ip) + ' · ' : '') + 'connecté ' + secAgo(cr) + ' · actif ' + secAgo(vu) + (d.niveau === 'aal2' ? ' · code validé' : '') + '</small></span>' +
+              (d.actuelle ? '' : '<button type="button" class="btn" data-sx="dev-out" data-sid="' + nEsc(d.id) + '">Déconnecter</button>') + '</li>';
+          }).join('') + '</ul><div class="actions"><button type="button" class="btn" data-sx="dev-load">Actualiser</button>' + (MF.devs.length > 1 ? '<button type="button" class="linkbtn danger" data-sx="dev-others">Déconnecter tous les autres appareils</button>' : '') + '</div>' +
+            '<p class="hint">Un appareil déconnecté perd tout de suite l’accès à tes données en ligne ; il garde la copie locale déjà présente sur lui.</p>';
+        }
+        h += '</div>';
+      } else h += '<div class="sec-b"><div class="sec-h"><b>Double authentification et appareils</b></div><p class="hint">Connecte-toi au compte en ligne (plus bas) pour activer la double authentification et voir les appareils connectés.</p></div>';
+    }
+    // Numéros de compte et de carte dans les relevés importés
+    var nm = bkMaskCount();
+    h += '<div class="sec-b"><div class="sec-h"><b>Données bancaires</b></div><p class="hint">Les numéros de compte (IBAN) et de carte présents dans les libellés des relevés sont masqués à l’import (seuls les 4 derniers chiffres restent).' +
+      (nm ? ' <b class="num">' + nm + '</b> libellé' + (nm > 1 ? 's' : '') + ' déjà importé' + (nm > 1 ? 's' : '') + ' en contien' + (nm > 1 ? 'nent' : 't') + ' encore.</p><div class="actions"><button type="button" class="btn" data-sx="bk-mask">Masquer ces numéros</button></div>' : '</p>') + '</div>';
+    if (!SEC_LITE) h += '<details class="sec-lim"><summary>Ce que ça protège, et ce que ça ne protège pas</summary><ul class="hint">' +
+      '<li>Le verrouillage empêche quelqu’un qui prend ton téléphone ou ton ordinateur déverrouillé d’ouvrir l’appli. Il ne chiffre pas les données gardées par le navigateur : une personne qui a ton appareil et les outils de développeur peut les lire. Garde aussi un code sur ton téléphone.</li>' +
+      '<li>Face ID, Touch ID, Windows Hello et l’empreinte sont vérifiés par l’appareil ; l’appli ne reçoit qu’une signature. Le code de l’appli n’est jamais gardé en clair, et les essais ratés font attendre de plus en plus longtemps.</li>' +
+      '<li>Code de l’appli oublié : utilise le mot de passe du compte. Sans compte en ligne, il faut effacer les données du site dans le navigateur (d’où l’intérêt d’une sauvegarde récente).</li>' +
+      '<li>La double authentification protège ton compte en ligne : sans le code, la base de données refuse l’accès, même avec le bon mot de passe. Les codes de secours sont gardés hachés et ne servent qu’une fois.</li>' +
+      '<li>Le verrouillage est propre à chaque appareil et chaque navigateur : active-le aussi sur ton téléphone.</li></ul></details>';
+    box.innerHTML = h;
+  }
+
+  // ---- Masquage des numéros bancaires (IBAN, cartes, comptes)
+  var BKN_RE = /\b([A-Z]{2}\d{2})(?:[ -]?[A-Z0-9]{4}){2,7}(?:[ -]?[A-Z0-9]{1,4})?\b|\b\d(?:[ -]?\d){10,22}\b/g;
+  function bkMask(s) {
+    return String(s || '').replace(BKN_RE, function (m, cc) {
+      var digits = m.replace(/[^0-9A-Z]/g, ''); if (!cc && digits.length < 11) return m;
+      return (cc ? cc + ' ' : '') + '•••• ' + digits.slice(-4);
+    });
+  }
+  function bkMaskCount() {
+    var n = 0; (S.raw || []).forEach(function (r) { if (r.kind === 'releve' && Array.isArray(r.ops)) r.ops.forEach(function (o) { if (o && o.l && bkMask(o.l) !== o.l) n++; }); }); return n;
+  }
+  async function bkMaskAll() {
+    var ids = [], m = {};
+    (S.raw || []).forEach(function (r) {
+      if (r.kind !== 'releve' || !Array.isArray(r.ops)) return; var ch = false;
+      var ops = r.ops.map(function (o) { if (o && o.l) { var l = bkMask(o.l); if (l !== o.l) { ch = true; return Object.assign({}, o, { l: l }); } } return o; });
+      if (ch) { ids.push(r._id); var d = Object.assign({}, r, { ops: ops }); delete d._id; m[r._id] = d; }
+    });
+    if (!ids.length) return;
+    var before = snapUndo(ids); await putDocs(m); undoToast('Numéros masqués', before); secRender();
+  }
+
+  // ---- Actions des réglages
+  async function lockSetup(o) {   // choisir un code puis (si possible) relier Face ID / Touch ID / Windows Hello
+    var err = '', code = null;
+    while (!code) {
+      var v = await askSheet({ title: o && o.change ? 'Nouveau code de l’appli' : 'Choisis un code pour l’appli', ok: 'Continuer',
+        html: '<p class="hint">De 6 à 12 chiffres. Il sert si ' + (VR.wa ? nEsc(waTxt()) + ' ne marche pas' : 'tu n’as pas de déverrouillage biométrique') + '. Il est propre à cet appareil.</p>' +
+          '<label>Code<input name="a" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" class="sec-pin"></label><label>Encore une fois<input name="b" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12" class="sec-pin"></label>' + sheetErr(err),
+        collect: function (ov) { return { a: ov.querySelector('[name=a]').value, b: ov.querySelector('[name=b]').value }; } });
+      if (!v) return false;
+      if (!codeValid(v.a)) { err = 'Le code doit faire de 6 à 12 chiffres.'; continue; }
+      if (/^(\d)\1+$/.test(v.a) || '0123456789012'.indexOf(v.a) >= 0 || '9876543210987'.indexOf(v.a) >= 0) { err = 'Code trop facile à deviner : évite les suites et les chiffres répétés.'; continue; }
+      if (v.a !== v.b) { err = 'Les deux codes ne sont pas pareils.'; continue; }
+      code = v.a;
+    }
+    var cur = vrGet() || {}, rec = await codeMake(code);
+    var next = Object.assign({}, cur, { on: true, code: rec, fails: 0, until: 0, q: cur.q || { o: true, r: true, s: true, i: 5 } });
+    if (!(o && o.change) && VR.wa && !cur.cred) {
+      try { VR.busy = Date.now(); next.cred = await waCreate(); }
+      catch (e) { toast(waTxt() + ' n’a pas été ajouté : le code seul servira. Tu pourras réessayer dans Réglages → Sécurité.'); }
+      finally { VR.busy = 0; }
+    }
+    if (!vrSet(next)) { toast('Impossible d’enregistrer le verrouillage sur cet appareil (stockage bloqué).', true); return false; }
+    VR.last = Date.now(); VR.pass = Date.now();
+    toast(o && o.change ? 'Code changé ✓' : 'Verrouillage activé ✓'); secRender(); return true;
+  }
+  async function mfaEnroll() {
+    if (!(await secReauth('Avant d’activer la double authentification, confirme que c’est toi.'))) return;
+    var f;
+    try {
+      var u = await sbApi('/auth/v1/user');
+      for (var x of factorsOf(u).filter(function (y) { return y.status !== 'verified'; })) { try { await sbApi('/auth/v1/factors/' + x.id, { method: 'DELETE' }); } catch (e) { } }
+      f = await sbApi('/auth/v1/factors', { method: 'POST', body: { factor_type: 'totp', friendly_name: 'Stock Philou ' + new Date().toISOString().slice(0, 16).replace('T', ' '), issuer: 'Stock Philou' } });
+    } catch (e) { toast(mfaErr(e), true); return; }
+    var t = f.totp || {}, err = '';
+    for (var i = 0; i < 8; i++) {
+      var v = await askSheet({ title: 'Relie ton application d’authentification', ok: 'Activer',
+        html: '<ol class="hint sec-steps"><li>Ouvre ton application d’authentification (Google Authenticator, Microsoft Authenticator, 1Password, Authy…).</li><li>Ajoute un compte en scannant ce code, ou en copiant la clé.</li><li>Écris le code à 6 chiffres qu’elle affiche.</li></ol>' +
+          '<div class="sec-qr"><img alt="Code QR à scanner avec ton application d’authentification" width="168" height="168" src="' + nEsc(t.qr_code || '') + '"></div>' +
+          '<p class="sec-key"><code class="num">' + nEsc(String(t.secret || '').replace(/(.{4})/g, '$1 ').trim()) + '</code><button type="button" class="btn" data-copy>Copier la clé</button>' + (/iPhone|iPad|Android/.test(navigator.userAgent) && t.uri ? '<a class="btn" href="' + nEsc(t.uri) + '">Ouvrir l’application</a>' : '') + '</p>' +
+          codeInput('c', '123 456') + sheetErr(err),
+        onInit: function (ov) { var b = ov.querySelector('[data-copy]'); if (b) b.addEventListener('click', function (e) { e.stopPropagation(); try { navigator.clipboard.writeText(String(t.secret || '')); b.textContent = 'Copiée ✓'; } catch (x) { } }); },
+        collect: function (ov) { return { c: ov.querySelector('.sec-code').value }; } });
+      if (!v) { try { await sbApi('/auth/v1/factors/' + f.id, { method: 'DELETE' }); } catch (e) { } toast('Double authentification non activée'); return; }
+      var c = String(v.c || '').replace(/\D/g, ''); if (c.length !== 6) { err = 'Le code a 6 chiffres.'; continue; }
+      try { var tok = await sbToken(); var j2 = await mfaVerify(tok, f.id, c); setSes(Object.assign({}, j2, { user: j2.user })); break; }
+      catch (e) { err = mfaErr(e); if (i === 7) { toast('Trop d’essais : recommence plus tard.', true); return; } }
+    }
+    await mfaCodes(true);
+    secRender();
+  }
+  function genCodes() {
+    var A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', out = [];
+    for (var n = 0; n < 10; n++) { var b = rnd(10), s = ''; for (var i = 0; i < 10; i++) { s += A[b[i] % 32]; if (i === 4) s += '-'; } out.push(s); }
+    return out;
+  }
+  async function mfaCodes(first) {
+    if (!first && !(await secReauth('Les anciens codes de secours ne marcheront plus. Confirme que c’est toi.'))) return;
+    var codes = genCodes();
+    try { await sbApi('/rest/v1/rpc/secours_generer', { method: 'POST', body: { codes: codes } }); }
+    catch (e) { toast('Codes de secours non créés' + (e && e.msg ? ' (' + String(e.msg).slice(0, 80) + ')' : '') + '. Réessaie depuis Réglages → Sécurité.', true); return; }
+    MF.left = codes.length;
+    var txt = 'Stock Philou — codes de secours de la double authentification\nCréés le ' + new Date().toLocaleString('fr-FR') + '\nChaque code ne sert qu’une fois.\n\n' + codes.join('\n') + '\n';
+    await askSheet({ title: first ? 'Double authentification activée ✓' : 'Nouveaux codes de secours', ok: 'J’ai mis mes codes à l’abri', cancel: 'Fermer',
+      html: '<p class="hint">Garde ces 10 codes dans un endroit sûr (gestionnaire de mots de passe, papier). Si tu perds ton téléphone, un code te permet de te connecter. Ils ne seront plus affichés.</p><ul class="sec-codes num">' + codes.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>' +
+        '<div class="actions"><button type="button" class="btn" data-copy>Copier</button><button type="button" class="btn" data-dl>Télécharger (.txt)</button></div>',
+      onInit: function (ov) {
+        ov.querySelector('[data-copy]').addEventListener('click', function (e) { e.stopPropagation(); try { navigator.clipboard.writeText(txt); e.target.textContent = 'Copiés ✓'; } catch (x) { } });
+        ov.querySelector('[data-dl]').addEventListener('click', function (e) { e.stopPropagation(); var u = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })), a = document.createElement('a'); a.href = u; a.download = 'stock-philou-codes-de-secours.txt'; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); });
+      } });
+  }
+  async function mfaOff() {
+    if (!(await secReauth('Sans double authentification, ton mot de passe suffira pour ouvrir ton compte.'))) return;
+    if (!(await askSheet({ title: 'Désactiver la double authentification ?', body: 'Ton compte ne sera plus protégé que par ton mot de passe. Les codes de secours seront effacés.', ok: 'Désactiver', danger: true }))) return;
+    try {
+      if (sesAal() !== 'aal2' && !(await mfaStepUp(false))) return;
+      try { await sbApi('/rest/v1/rpc/secours_effacer', { method: 'POST', body: {} }); } catch (e) { }
+      var u = await sbApi('/auth/v1/user');
+      for (var f of factorsOf(u)) await sbApi('/auth/v1/factors/' + f.id, { method: 'DELETE' });
+      var s = getSes(); if (s) { s.mfa = 0; lsSet(SES_KEY, s); }
+      MF.left = null; toast('Double authentification désactivée'); secRender();
+    } catch (e) { toast(mfaErr(e), true); }
+  }
+  async function devLoad() {
+    try { var L = await sbApi('/rest/v1/rpc/mes_sessions', { method: 'POST', body: {} }); MF.devs = Array.isArray(L) ? L : []; }
+    catch (e) { toast('Liste des appareils indisponible' + (e && e.status === 404 ? ' (script SQL v84 à installer)' : '') + '.', true); MF.devs = null; }
+    secRender();
+  }
+  async function devOut(sid) {
+    var d = (MF.devs || []).find(function (x) { return x.id === sid; });
+    if (!(await secReauth('Déconnecter « ' + (d ? uaLabel(d.appareil) : 'cet appareil') + ' » de ton compte.'))) return;
+    try { await sbApi('/rest/v1/rpc/revoquer_session', { method: 'POST', body: { sid: sid } }); toast('Appareil déconnecté ✓'); }
+    catch (e) { toast('Déconnexion impossible' + (e && e.msg ? ' (' + String(e.msg).slice(0, 80) + ')' : '') + '.', true); }
+    devLoad();
+  }
+  async function devOthers() {
+    if (!(await secReauth('Tous tes autres appareils seront déconnectés de ton compte (celui-ci reste connecté).'))) return;
+    try { await sbApi('/auth/v1/logout?scope=others', { method: 'POST', body: {} }); toast('Autres appareils déconnectés ✓'); }
+    catch (e) { toast('Déconnexion impossible' + (e && e.msg ? ' (' + String(e.msg).slice(0, 80) + ')' : '') + '.', true); }
+    devLoad();
+  }
+  async function mfaLeft() {
+    if (SEC_LITE || !isIn() || !(+getSes().mfa > 0)) { if (MF) MF.left = null; return; }
+    try { var n = await sbApi('/rest/v1/rpc/secours_restants', { method: 'POST', body: {} }); MF.left = typeof n === 'number' ? n : null; } catch (e) { MF.left = null; }
+  }
+
+  // Appelée par renderAcct : rafraîchit Réglages → Sécurité quand l'état du compte change (connexion, 2FA)
+  function secMaybe() {
+    if (!VR || SEC_LITE) return;
+    var s = getSes(), k = isIn() + ':' + (s ? (+s.mfa || 0) + ':' + sesAal() + ':' + s.user.id : '');
+    if (k === VR.k) return; var was = VR.k; VR.k = k; if (MF) MF.devs = null;
+    secRender(); if (was !== undefined && isIn()) mfaLeft().then(secRender);
+  }
+
+  (function v84Init() {
+    VR = { wa: false, locked: false, last: Date.now(), hid: 0, busy: 0, pass: 0, pick: 0, showCode: false };
+    MF = { asking: false, later: 0, devs: null, left: null, user: null };
+    // Verrou dès l'ouverture : l'attribut data-lock est posé dans <head> avant l'affichage
+    if (document.documentElement.hasAttribute('data-lock')) { if (vrOn() && vrQ().o) { VR.locked = false; vrLock('ouverture'); } else document.documentElement.removeAttribute('data-lock'); }
+    waAvail().then(function (ok) { VR.wa = !!ok; if (VR.locked) vrShow(); secRender(); });
+    var lk = $('lock');
+    if (lk) {
+      $('lock-bio').insertAdjacentHTML('afterbegin', uiIcon('lock', 18));
+      $('lock-bio').addEventListener('click', function () {
+        var o = vrGet(); if (!o || !o.cred) return; VR.busy = Date.now(); lockMsg('');
+        waCheck(o.cred).then(function (ok) { VR.busy = 0; if (ok) { vrResetFails(); vrUnlock(); } else lockMsg('Pas reconnu. Réessaie ou utilise ton code.'); },
+          function (e) { VR.busy = 0; lockMsg(e && e.name === 'NotAllowedError' ? 'Annulé. Réessaie ou utilise ton code.' : waTxt() + ' indisponible : utilise ton code.'); VR.showCode = true; vrShow(); });
+      });
+      $('lock-use-code').addEventListener('click', function () { VR.showCode = true; vrShow(); setTimeout(function () { $('lock-in').focus(); }, 20); });
+      $('lock-code').addEventListener('submit', async function (e) {
+        e.preventDefault(); var v = $('lock-in').value.trim(); if (!v) return;
+        var b = $('lock-code').querySelector('button'); b.disabled = true;
+        try { var r = await codeTest(v); $('lock-in').value = '';
+          if (r.ok) { vrUnlock(); return; }
+          lockMsg(r.blocked ? 'Trop d’essais : utilise le mot de passe du compte.' : r.wait ? 'Trop d’essais : réessaie dans ' + Math.ceil(r.wait / 1000) + ' s.' : 'Code incorrect' + (r.fails >= 3 ? ' (' + r.fails + ' essais)' : '') + '.');
+        } finally { b.disabled = false; }
+      });
+      $('lock-use-pw').addEventListener('click', async function () { VR.busy = Date.now(); var ok = await reauthSheet('Déverrouille avec le mot de passe de ton compte en ligne.', true); VR.busy = 0; if (ok) { vrResetFails(); vrUnlock(); } });
+      // Rien ne passe sous l'écran de verrouillage (raccourcis clavier, recherche…)
+      window.addEventListener('keydown', function (e) {
+        if (!VR.locked) return;
+        var inside = e.target && e.target.closest && (e.target.closest('#lock') || e.target.closest('.ask'));
+        if (e.metaKey || e.ctrlKey || e.altKey || (!inside && e.key !== 'Tab')) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
+    }
+    // Inactivité et retour dans l'appli
+    var touch = function () { VR.last = Date.now(); };
+    ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(function (ev) { document.addEventListener(ev, touch, { passive: true, capture: true }); });
+    document.addEventListener('click', function (e) { var t = e.target; if (!t.closest) return; var lb = t.closest('label'); if (t.closest('input[type=file],label.filebtn,[data-scan],[data-bk-open]') || (lb && lb.querySelector('input[type=file]'))) VR.pick = Date.now(); }, true);
+    setInterval(function () { if (!vrOn() || VR.locked || VR.busy) return; var m = +vrQ().i || 0; if (m && Date.now() - VR.last > m * 60000) vrLock('inactif'); }, 15000);
+    document.addEventListener('visibilitychange', function () {
+      if (!vrOn()) return; var q = vrQ();
+      if (document.visibilityState === 'hidden') { VR.hid = Date.now(); if ((q.r || q.i) && !VR.busy && !VR.locked) document.documentElement.setAttribute('data-veil', '1'); return; }
+      document.documentElement.removeAttribute('data-veil');
+      var away = Date.now() - (VR.hid || Date.now()); VR.hid = 0;
+      if (VR.busy && Date.now() - VR.busy < 120000) return;
+      if (VR.pick && Date.now() - VR.pick < 180000) { VR.pick = 0; return; }   // retour d'un choix de fichier ou de photo
+      if ((q.r && away > 5000) || (q.i && away > q.i * 60000)) vrLock('retour');
+    });
+    window.addEventListener('pagehide', function () { if (vrOn() && (vrQ().r || vrQ().i)) document.documentElement.setAttribute('data-veil', '1'); });
+    window.addEventListener('pageshow', function (e) { document.documentElement.removeAttribute('data-veil'); if (e.persisted && vrOn() && vrQ().o) vrLock('ouverture'); });
+    // Réglages → Sécurité
+    var box = $('secu-box');
+    if (box) {
+      box.addEventListener('change', async function (e) {
+        var k = e.target.dataset.sq; if (!k) return; var o = vrGet(); if (!o) return;
+        var val = k === 'i' ? +e.target.value : e.target.checked;
+        var oq = o.q || {}, weaker = (k === 'i' ? (val === 0 || (+oq.i && val > +oq.i)) : !val);
+        if (weaker && !(await secReauth('Ce réglage protège moins l’appli : confirme que c’est toi.'))) { secRender(); return; }
+        o = vrGet(); o.q = Object.assign({}, o.q || {}); o.q[k] = val; vrSet(o); toast('Réglage enregistré');
+      });
+      box.addEventListener('click', async function (e) {
+        var b = e.target.closest('[data-sx]'); if (!b) return; var a = b.dataset.sx;
+        if (a === 'lock-on') { await lockSetup(); return; }
+        if (a === 'lock-now') { vrLock('manuel'); return; }
+        if (a === 'code-new') { if (await secReauth('Changer le code de l’appli.')) await lockSetup({ change: true }); return; }
+        if (a === 'bio-add') { try { VR.busy = Date.now(); var c = await waCreate(); var o = vrGet(); o.cred = c; vrSet(o); toast(waTxt() + ' ajouté ✓'); } catch (x) { toast(waTxt() + ' n’a pas été ajouté.', true); } finally { VR.busy = 0; } secRender(); return; }
+        if (a === 'bio-del') { if (await secReauth('Retirer ' + waTxt() + ' : seul le code ouvrira l’appli.')) { var o2 = vrGet(); delete o2.cred; vrSet(o2); toast(waTxt() + ' retiré'); secRender(); } return; }
+        if (a === 'lock-off') { if (await secReauth('Désactiver le verrouillage de l’appli sur cet appareil.')) { vrSet(null); toast('Verrouillage désactivé'); secRender(); } return; }
+        if (a === 'mfa-on') { await mfaEnroll(); return; }
+        if (a === 'mfa-step') { await mfaStepUp(false); secRender(); return; }
+        if (a === 'mfa-codes') { await mfaCodes(false); secRender(); return; }
+        if (a === 'mfa-off') { await mfaOff(); return; }
+        if (a === 'dev-load') { b.disabled = true; await devLoad(); return; }
+        if (a === 'dev-out') { await devOut(b.dataset.sid); return; }
+        if (a === 'dev-others') { await devOthers(); return; }
+        if (a === 'bk-mask') { await bkMaskAll(); return; }
+      });
+    }
+    (S.onData = S.onData || []).push(function () { secRender(); });
+    secRender();
+    if (!SEC_LITE && isIn()) setTimeout(function () { mfaRecheck(true).then(function () { return mfaLeft(); }).then(secRender); }, 2500);
   })();
 
   // ---- Application installable (fonctionne hors connexion)

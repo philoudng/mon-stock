@@ -53,7 +53,14 @@ async function callerId(req: Request) {
   const r = await fetch(SB_URL + '/auth/v1/user', { headers: keyHeaders({ Authorization: 'Bearer ' + m[1] }) });
   if (!r.ok) return null;
   const u = await r.json().catch(() => null);
-  return u && u.id ? String(u.id) : null;
+  if (!u || !u.id) return null;
+  // Double authentification (v84) : compte avec facteur vérifié → jeton aal2 obligatoire
+  if (Array.isArray(u.factors) && u.factors.some((f: any) => f && f.status === 'verified')) {
+    let aal = '';
+    try { const p = m[1].split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); aal = JSON.parse(atob(p + '='.repeat((4 - p.length % 4) % 4))).aal || ''; } catch (_) { aal = ''; }
+    if (aal !== 'aal2') return null;
+  }
+  return String(u.id);
 }
 async function ownerId() {
   const rows = await db('bot_config?select=value&key=eq.owner_user_id');
