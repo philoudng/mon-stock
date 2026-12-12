@@ -1,5 +1,5 @@
 // Stock Philou — fonctionnement hors connexion. Changer VERSION à chaque mise à jour.
-const VERSION = 'v84';
+const VERSION = 'v85';
 const CACHE = 'monstock-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/logo-32.png', './icons/logo-192.png', './icons/logo-512.png', './icons/logo-apple-180.png', './icons/badge-96.png'];
 
@@ -14,10 +14,16 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin && url.pathname.includes('/boutique/')) return;   // vitrine publique : réseau direct
-  // La page : réseau d'abord (pour recevoir les mises à jour), sinon la copie locale
+  // La page : réseau d'abord pour recevoir les mises à jour (requête conditionnelle : rien n'est retéléchargé si la page n'a pas changé).
+  // Si le réseau met plus de 3 s (connexion faible), la copie locale s'affiche tout de suite et la nouvelle version est gardée pour la prochaine ouverture.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req.url, { cache: 'no-store' }).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return r; })
-      .catch(() => caches.match('./index.html')));
+    const net = fetch(req.url, { cache: 'no-cache' }).then(r => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); } return r; });
+    e.waitUntil(net.then(() => {}, () => {}));
+    e.respondWith(caches.match('./index.html').then(hit => {
+      if (!hit) return net;
+      const slow = new Promise(res => setTimeout(() => res(hit), 3000));
+      return Promise.race([net.catch(() => hit), slow]);
+    }));
     return;
   }
   // Polices Google : copie locale, rafraîchie en arrière-plan

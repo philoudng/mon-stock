@@ -4,7 +4,7 @@ Site personnel de suivi : trésorerie (comptes et espèces), abonnements, achats
 
 - Adresse : https://stock.philoudng.fr
 - Les données sont enregistrées **dans le navigateur de l'appareil** (aucune donnée dans ce dépôt). Copie en ligne facultative avec un compte Supabase (voir plus bas), et « Sauvegarder mes données » en bas de page pour un fichier de sauvegarde.
-- Fichiers : `index.html` (tout le site), `sw.js` (hors connexion), `manifest.webmanifest` + `icons/` (installation sur l'écran d'accueil), `CNAME` (domaine).
+- Fichiers : `src/index.html` (tout le site, code lisible : c'est lui qu'on modifie), `index.html` (version allégée servie en ligne, fabriquée par `npm run build` avec `tools/build.mjs`), `sw.js` (hors connexion), `manifest.webmanifest` + `icons/` (installation sur l'écran d'accueil), `CNAME` (domaine).
 
 ## Listes de cartes (`data/`)
 
