@@ -1,4 +1,4 @@
-// Stock Philou — import des lives Whatnot (Supabase Edge Function « whatnot »)
+// Vault Philou — import des lives Whatnot (Supabase Edge Function « whatnot »)
 // Appelée par stock.philoudng.fr (onglet Whatnot → « Importer depuis Whatnot »), avec la session du compte en ligne.
 // Seul le propriétaire (owner_user_id dans bot_config) peut l'utiliser.
 // Le jeton Whatnot (token d'accès personnel, lecture seule) est dans le secret WHATNOT_TOKEN : il ne quitte jamais le serveur.

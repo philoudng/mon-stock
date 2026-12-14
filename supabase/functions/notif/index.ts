@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Stock Philou — centre de notifications (Supabase Edge Function « notif »)
+// Vault Philou — centre de notifications (Supabase Edge Function « notif »)
 // Crée, range et envoie les notifications : dans l'appli (table notifications), sur Discord (bot), par e-mail
 // (Resend, si le secret RESEND_API_KEY existe) et en push sur téléphone/ordinateur (Web Push, clés VAPID créées
 // toutes seules et gardées dans bot_config). Réglages : table notif_settings. « Verify JWT » désactivé :
@@ -15,7 +15,7 @@
 const SB_URL = (Deno.env.get('SUPABASE_URL') || '').replace(/\/+$/, '');
 const SITE = 'https://stock.philoudng.fr/';
 const COLOR = 0x3c69aa, GOOD = 0x3d8f5f, BAD = 0xb54d43, WARN = 0xa8772a;
-const FOOT = { text: 'Stock Philou · stock.philoudng.fr' };
+const FOOT = { text: 'Vault Philou · stock.philoudng.fr' };
 
 function serviceKey() {
   const k = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
@@ -188,7 +188,7 @@ async function pushToUser(uid, payload, cat, urgent, onlyId) {
   }
   return { sent, devices: elig.length, errors };
 }
-// ===== Stock Philou · moteur des notifications (v78, abonnements et relevés bancaires : v83)
+// ===== Vault Philou · moteur des notifications (v78, abonnements et relevés bancaires : v83)
 // Même code côté serveur (fonction Supabase « notif ») et dans la version Claude : à partir des données du stock,
 // des réglages et de l'historique des prix, il propose des notifications. Il ne les envoie pas : chaque
 // proposition porte une clé anti-doublon (dedupe) et un délai minimal (cooldown, en heures).
@@ -706,7 +706,7 @@ async function emailSend(to, subject, html, text) {
   if (!to) throw new Error('aucune adresse e-mail');
   const c = await config();
   const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: c.email_from || 'Stock Philou <onboarding@resend.dev>', to: [to], subject: clip(subject, 140), html, text }) });
+    body: JSON.stringify({ from: c.email_from || 'Vault Philou <onboarding@resend.dev>', to: [to], subject: clip(subject, 140), html, text }) });
   if (!r.ok) throw new Error(`Resend ${r.status} ${(await r.text().catch(() => '')).slice(0, 160)}`);
 }
 function emailHtml(title, items) {
@@ -717,7 +717,7 @@ function emailHtml(title, items) {
     <a href="${esc(abs(n.link))}" style="display:inline-block;margin-top:8px;font:600 13px -apple-system,Segoe UI,Inter,Arial,sans-serif;color:#3c69aa;text-decoration:none">Ouvrir →</a></td></tr>`;
   return `<!doctype html><html><body style="margin:0;background:#f6f7f8;padding:24px 12px">
   <table role="presentation" width="100%" style="max-width:560px;margin:0 auto;background:#fff;border:1px solid #e6e7e9;border-radius:12px;padding:20px 22px">
-  <tr><td style="font:600 12px -apple-system,Segoe UI,Inter,Arial,sans-serif;color:#8a8e95;letter-spacing:.02em">STOCK PHILOU</td></tr>
+  <tr><td style="font:600 12px -apple-system,Segoe UI,Inter,Arial,sans-serif;color:#8a8e95;letter-spacing:.02em">VAULT PHILOU</td></tr>
   <tr><td style="font:600 19px/1.3 -apple-system,Segoe UI,Inter,Arial,sans-serif;color:#1b1d20;padding:6px 0 4px">${esc(title)}</td></tr>
   ${items.map(row).join('')}
   <tr><td style="padding-top:16px;border-top:1px solid #e6e7e9;font:12px -apple-system,Segoe UI,Inter,Arial,sans-serif;color:#8a8e95">
@@ -1012,7 +1012,7 @@ Deno.serve(async req => {
     if (task === 'test') {
       const b = await req.json().catch(() => ({}));
       const ch = b.channel || 'push'; const S = await settingsOf(user.id);
-      const n = { cat: 'systeme', type: 'test', prio: 2, title: 'Test des notifications ✓', body: ch === 'push' ? 'Si tu lis ceci sur ton téléphone, le push fonctionne.' : `Envoyé sur ${ch === 'discord' ? 'Discord' : 'e-mail'} depuis Stock Philou.`,
+      const n = { cat: 'systeme', type: 'test', prio: 2, title: 'Test des notifications ✓', body: ch === 'push' ? 'Si tu lis ceci sur ton téléphone, le push fonctionne.' : `Envoyé sur ${ch === 'discord' ? 'Discord' : 'e-mail'} depuis Vault Philou.`,
         link: SITE + '?vue=stock&panel=notifs', data: { channel: ch } };
       const id = await create(user.id, { ...n, dedupe: null, cd: 0 });
       await db(`notifications?id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ routed: true }) });

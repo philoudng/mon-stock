@@ -1,4 +1,4 @@
-# Stock Philou
+# Vault Philou
 
 Site personnel de suivi : trésorerie (comptes et espèces), abonnements, achats / ventes / cartes obtenues par jeu (Pokémon, One Piece, Lorcana, Riftbound, Babaticket, Divers), cotes Cardmarket, objectifs financiers, bilan mensuel et annuel.
 
@@ -38,7 +38,7 @@ Pour chaque live : ventes, frais (ventes − gains estimés), durée, pic de spe
 
 ## Ventes Stripe (facultatif)
 
-Les paiements reçus par lien de paiement Stripe deviennent des ventes dans Stock Philou, via la fonction `supabase/functions/stripe` (webhook).
+Les paiements reçus par lien de paiement Stripe deviennent des ventes dans Vault Philou, via la fonction `supabase/functions/stripe` (webhook).
 
 1. Stripe → clés API → clé restreinte avec la lecture des Checkout Sessions et des Products → secret Supabase `STRIPE_API_KEY`.
 2. Déploie la fonction `stripe` avec « Verify JWT » désactivé.

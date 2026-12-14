@@ -1,6 +1,6 @@
-// Stock Philou — ventes Stripe (Supabase Edge Function « stripe »)
+// Vault Philou — ventes Stripe (Supabase Edge Function « stripe »)
 // Webhook Stripe : à chaque paiement réussi d'un lien de paiement (Payment Link / Checkout),
-// ajoute une vente par article dans Stock Philou (table stock_entries du propriétaire).
+// ajoute une vente par article dans Vault Philou (table stock_entries du propriétaire).
 // Événements à cocher dans Stripe : checkout.session.completed, checkout.session.async_payment_succeeded,
 //   checkout.session.async_payment_failed, checkout.session.expired et charge.refunded (boutique, v79).
 // Secrets Supabase : STRIPE_WEBHOOK_SECRET (whsec_…, donné par Stripe à la création du webhook)
@@ -66,7 +66,7 @@ function parisDate(unix: number) {
 }
 const cents = (n: number) => Math.round(n) / 100;
 
-// Construit les ventes Stock Philou d'une Checkout Session payée
+// Construit les ventes Vault Philou d'une Checkout Session payée
 export function ventesFrom(session: any, items: any[]) {
   const date = parisDate(session.created || Math.floor(Date.now() / 1000));
   const who = session.customer_details && (session.customer_details.name || session.customer_details.email) || '';

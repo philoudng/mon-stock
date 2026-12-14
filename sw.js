@@ -1,5 +1,5 @@
-// Stock Philou — fonctionnement hors connexion. Changer VERSION à chaque mise à jour.
-const VERSION = 'v85';
+// Vault Philou — fonctionnement hors connexion. Changer VERSION à chaque mise à jour.
+const VERSION = 'v86';
 const CACHE = 'monstock-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/logo-32.png', './icons/logo-192.png', './icons/logo-512.png', './icons/logo-apple-180.png', './icons/badge-96.png'];
 
@@ -47,8 +47,8 @@ self.addEventListener('fetch', e => {
 const NOTIF_FN = 'https://xeptwyjpeidmfxqvbpay.supabase.co/functions/v1/notif';
 self.addEventListener('push', e => {
   let d = {};
-  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: 'Stock Philou', body: e.data ? e.data.text() : '' }; }
-  const title = d.title || 'Stock Philou';
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { title: 'Vault Philou', body: e.data ? e.data.text() : '' }; }
+  const title = d.title || 'Vault Philou';
   const opts = { body: d.body || '', icon: 'icons/logo-192.png', badge: 'icons/badge-96.png', tag: d.tag || undefined, renotify: !!d.tag,
     timestamp: d.ts || Date.now(), data: { url: d.url || './', id: d.id || null, k: d.k || null }, lang: 'fr' };
   if (d.image) opts.image = d.image;

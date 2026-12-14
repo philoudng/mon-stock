@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Stock Philou — boutique en ligne publique (Supabase Edge Function « boutique »)
+// Vault Philou — boutique en ligne publique (Supabase Edge Function « boutique »)
 // Vitrine (stock.philoudng.fr/boutique/) : liste des articles mis en vente, panier → paiement Stripe Checkout.
 // Les articles payés sont réservés le temps du paiement (table shop_reservations) : deux clients ne peuvent pas
 // acheter le même dernier exemplaire. La vente est enregistrée par la fonction « stripe » (webhook signé).

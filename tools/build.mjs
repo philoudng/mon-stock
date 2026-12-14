@@ -1,4 +1,4 @@
-// Stock Philou — fabrique index.html (servi par GitHub Pages) à partir de src/index.html (le code lisible à modifier).
+// Vault Philou — fabrique index.html (servi par GitHub Pages) à partir de src/index.html (le code lisible à modifier).
 // Réduit le JavaScript (terser) et le CSS (csso) : même comportement, fichier plus léger à télécharger et à lire.
 // Utilisation : npm install puis npm run build (ou : node tools/build.mjs)
 import { readFile, writeFile } from 'node:fs/promises';

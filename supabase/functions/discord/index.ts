@@ -1,4 +1,4 @@
-// Stock Philou — bot Discord (Supabase Edge Function « discord »)
+// Vault Philou — bot Discord (Supabase Edge Function « discord »)
 // Commandes : /tresorerie /mois /carte /objectifs /reglage — et un récap automatique le 1er du mois (?task=recap)
 // Discord envoie chaque commande ici (Interactions Endpoint URL). La signature Ed25519 de Discord est vérifiée,
 // puis les chiffres sont calculés comme sur stock.philoudng.fr à partir de la copie en ligne (table stock_entries).
@@ -185,7 +185,7 @@ async function loadData(uid) {
 // ---- Réponses Discord
 // Couleurs de la DA « Ardoise » du site : accent bleu ardoise, vert et rouge adoucis
 const COLOR = 0x3c69aa, GOOD = 0x3d8f5f, BAD = 0xb54d43;
-const FOOT = { text: 'Stock Philou · stock.philoudng.fr' };
+const FOOT = { text: 'Vault Philou · stock.philoudng.fr' };
 function reply(content, eph, embeds, components) {
   const data = { content: content || '', embeds: embeds || [], flags: eph ? 64 : 0, allowed_mentions: { parse: [] } };
   if (components) data.components = components;
@@ -542,7 +542,7 @@ function access(it, cfg) {
   if (!guilds.length) return { ok: false, msg: 'Pas encore de serveur choisi : un administrateur doit d’abord faire /reglage.' };
   const roleId = cfg['role:' + g], roles = (it.member && it.member.roles) || [];
   if (!(isAdmin(it) || (roleId && roles.includes(roleId)))) return { ok: false, msg: roleId ? `Commande réservée aux membres qui ont le rôle <@&${roleId}>.` : 'Pas encore de rôle choisi : un administrateur doit d’abord faire /reglage.' };
-  if (!cfg.owner_user_id) return { ok: false, msg: 'Le bot n’est pas encore relié à ton compte Stock Philou.' };
+  if (!cfg.owner_user_id) return { ok: false, msg: 'Le bot n’est pas encore relié à ton compte Vault Philou.' };
   const salon = cfg['salon:' + g];
   return { ok: true, eph: !!salon && it.channel_id !== salon };
 }
@@ -683,7 +683,7 @@ function recapEmbed(C, k) {
   return { title: `🗓️ Récap de ${MOIS[M].toLowerCase()} ${Y}`, color: COLOR, fields, footer: FOOT, timestamp: new Date().toISOString() };
 }
 async function recapTask() {
-  const page = (msg, ok) => new Response(`${ok ? '✅' : 'ℹ️'} Stock Philou · ${msg}`, { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  const page = (msg, ok) => new Response(`${ok ? '✅' : 'ℹ️'} Vault Philou · ${msg}`, { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   const cfg = await config(true);
   const g = String(cfg.guilds || '').split(',').filter(Boolean)[0];
   const salon = g && cfg['salon:' + g];
@@ -724,7 +724,7 @@ const COMMANDS = [
 
 async function setup(key) {
   const cfg = await config(true);
-  const page = (msg, ok) => new Response(`${ok ? '✅' : '⚠️'} Stock Philou · ${msg}`, { status: ok ? 200 : 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  const page = (msg, ok) => new Response(`${ok ? '✅' : '⚠️'} Vault Philou · ${msg}`, { status: ok ? 200 : 400, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   if (!cfg.setup_key || key !== cfg.setup_key) return page('Clé de réglage incorrecte.', false);
   const token = String(Deno.env.get('DISCORD_BOT_TOKEN') || '').trim().replace(/^Bot\s+/i, '').replace(/^["'`]+|["'`]+$/g, '').trim();
   if (!token) return page('Il manque le secret DISCORD_BOT_TOKEN dans Supabase (Edge Functions → Secrets).', false);
@@ -750,7 +750,7 @@ Deno.serve(async req => {
   const url = new URL(req.url);
   if (req.method === 'GET' && url.searchParams.has('setup')) return setup(url.searchParams.get('setup'));
   if (url.searchParams.get('task') === 'recap') { try { return await recapTask(); } catch (_) { return new Response('récap : erreur', { status: 500 }); } }
-  if (req.method !== 'POST') return new Response('Stock Philou · bot Discord', { status: 200 });
+  if (req.method !== 'POST') return new Response('Vault Philou · bot Discord', { status: 200 });
   const body = await req.text();
   let cfg;
   try { cfg = await config(); } catch (_) { return new Response('config', { status: 500 }); }
